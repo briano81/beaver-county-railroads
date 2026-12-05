@@ -8,18 +8,44 @@
   const TOUCH = window.matchMedia("(pointer: coarse)").matches;
   const NARROW = () => window.matchMedia("(max-width: 900px)").matches;
 
+  const C = R.CONFIG;
   const state = {
-    year: 1895,
+    year: C.defaultYear,
     mode: "operator",
     stations: true,
     labels: false,
-    undated: false,
+    undated: C.showUndated,
     unverified: false,
     historic: false,
     historicOpacity: 0.65,
     basemap: "light",
     selected: null,
   };
+
+  // ---------------------------------------------------------------- page setup for this exhibit
+  document.title = `${C.title} — Working Map`;
+  document.querySelector("h1").textContent = C.title;
+  $(`tab-${R.NETWORK}`).classList.add("active");
+  $("poster-link").href = R.NETWORK === "trolley" ? "poster.html?network=trolley" : "poster.html";
+  $("timeline-title").textContent = C.timelineTitle;
+  $("year").min = R.FIRST_YEAR;
+  $("year").max = R.LAST_YEAR;
+  $("year").value = state.year;
+  $("show-undated").checked = state.undated;
+  if (!C.historic) $("historic-section").hidden = true;
+  if (R.NETWORK === "trolley") {
+    const o = $("mode").options;
+    o[0].text = "Company running the cars";
+    o[1].text = "Company that owned the line";
+  }
+  {
+    const span = R.LAST_YEAR - R.FIRST_YEAR;
+    const step = span > 120 ? 50 : 20;
+    const ticks = [R.FIRST_YEAR];
+    for (let y = Math.ceil((R.FIRST_YEAR + 1) / step) * step; y < R.LAST_YEAR - step / 3; y += step) ticks.push(y);
+    ticks.push(R.LAST_YEAR);
+    $("ticks").innerHTML = ticks.map((y) => `<span>${y}</span>`).join("");
+  }
 
   // ---------------------------------------------------------------- map + backgrounds
   const map = L.map("map", { zoomSnap: 0.25, preferCanvas: false });
@@ -188,13 +214,14 @@
       if (g) select({ type: "segment", id: g.dataset.segment }, true);
       return;
     }
-    setYear(Math.max(R.FIRST_YEAR, Math.min(R.NOW, tl.yearAt(px))));
+    setYear(Math.max(R.FIRST_YEAR, Math.min(R.LAST_YEAR, tl.yearAt(px))));
   });
 
   // ---------------------------------------------------------------- details panel
   function select(sel, zoom) {
     state.selected = sel;
     if (NARROW()) setTimeout(() => $("details").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    if (sel.type === "station" && stationLayers[sel.id]) map.setView(stationLayers[sel.id].getLatLng(), Math.max(map.getZoom(), 14));
     if (zoom && sel.type === "segment" && segLayers[sel.id]) map.fitBounds(segLayers[sel.id].line.getBounds(), { padding: [60, 60], maxZoom: 13 });
     redraw();
   }
@@ -256,6 +283,51 @@
     }
   }
 
+  function drawStories() {
+    const list = D.stories || [];
+    $("stories").hidden = !list.length;
+    $("story-list").innerHTML = list
+      .map(
+        (s, i) => `<div class="story" data-i="${i}">
+          <div class="story-year">${s.year ?? ""}</div>
+          <div class="story-body"><div class="story-title">${esc(s.title)}</div>
+          ${s.photo ? `<img class="photo" src="../photos/${esc(s.photo)}" alt="">` : ""}
+          <div class="story-text">${esc(s.text)}</div>
+          <div class="src ${R.isYes(s.verified) ? "ok" : "todo"}">${R.isYes(s.verified) ? "✔ Verified" : "⚠ Not yet verified"}${s.source ? " · " + esc(s.source) : ""}</div></div>
+        </div>`
+      )
+      .join("");
+    $("story-list").querySelectorAll(".story").forEach((el) =>
+      el.addEventListener("click", () => {
+        const s = list[+el.dataset.i];
+        if (s.year != null) {
+          let y = s.year;
+          // a story about a line's last year should still show that line (closed years are not drawn)
+          const segs = s.link_type === "segment" ? [R.segments[s.link_id]] : s.link_type === "line" ? D.segments.filter((g) => g.line_id === s.link_id) : [];
+          const closes = segs.filter(Boolean).map((g) => g.closed).filter((c) => c != null);
+          if (closes.length && closes.every((c) => y >= c)) y = Math.max(...closes) - 1;
+          const st = s.link_type === "station" && D.stations.find((x) => x.station_id === s.link_id);
+          if (st && st.closed != null && y >= st.closed) y = st.closed - 1;
+          state.year = Math.max(R.FIRST_YEAR, Math.min(R.LAST_YEAR, y));
+        }
+        $("year").value = state.year;
+        $("story-list").querySelectorAll(".story").forEach((x) => x.classList.toggle("active", x === el));
+        if (s.link_type === "station") select({ type: "station", id: s.link_id });
+        else if (s.link_type === "segment") select({ type: "segment", id: s.link_id }, true);
+        else if (s.link_type === "line") {
+          const segs = D.segments.filter((g) => g.line_id === s.link_id && segLayers[g.segment_id]);
+          if (segs.length) {
+            const b = L.latLngBounds([]);
+            segs.forEach((g) => b.extend(segLayers[g.segment_id].line.getBounds()));
+            map.fitBounds(b, { padding: [40, 40], maxZoom: 14 });
+            select({ type: "segment", id: segs[0].segment_id });
+          } else redraw();
+        } else redraw();
+        if (!NARROW()) el.scrollIntoView({ block: "nearest" });
+      })
+    );
+  }
+
   function drawProgress() {
     const s = R.researchStats();
     const bar = (label, x) =>
@@ -271,7 +343,7 @@
     redraw();
   }
   $("year").addEventListener("input", (e) => setYear(+e.target.value));
-  $("year").max = R.NOW;
+  $("year").max = R.LAST_YEAR;
   $("mode").addEventListener("change", (e) => { state.mode = e.target.value; redraw(); });
   const check = (id, key) => $(id).addEventListener("change", (e) => { state[key] = e.target.checked; redraw(); });
   check("show-stations", "stations");
@@ -293,10 +365,10 @@
       $("play").textContent = "▶";
       return;
     }
-    if (state.year >= R.NOW) state.year = R.FIRST_YEAR;
+    if (state.year >= R.LAST_YEAR) state.year = R.FIRST_YEAR;
     $("play").textContent = "❚❚";
     timer = setInterval(() => {
-      if (state.year >= R.NOW) {
+      if (state.year >= R.LAST_YEAR) {
         $("play").click();
         return;
       }
@@ -313,7 +385,15 @@
   }
   $("built").textContent = `Map data last built ${D.built}`;
 
+  // the trolleys cover only the valley, so zoom in to them
+  if (R.NETWORK !== "railroad") {
+    const b = L.latLngBounds([]);
+    Object.values(segLayers).forEach((l) => b.extend(l.line.getBounds()));
+    if (b.isValid()) map.fitBounds(b, { padding: [30, 30] });
+  }
+
   setBasemap(state.basemap);
   drawProgress();
+  drawStories();
   redraw();
 })();

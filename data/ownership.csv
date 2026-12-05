@@ -36,7 +36,6 @@ dar,dccr,owner+operator,1883,1888,,Starter guess (Claude) - needs verification,n
 dar,pmc,owner+operator,1888,1911,,Starter guess (Claude) - needs verification,no
 dar,plw,owner+operator,1911,1962,,Starter guess (Claude) - needs verification,no
 dar,yse,owner+operator,1962,,,Starter guess (Claude) - needs verification,no
-phb,phbnc,owner+operator,1908,1931,,Starter guess (Claude) - needs verification,no
 prr_br,prr,owner+operator,,,,Starter guess (Claude) - needs verification,no
 unid,unknown,owner+operator,,,,,
 as,as,owner+operator,1910,2002,,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
@@ -61,3 +60,18 @@ rbfw,pennco,owner,1904,1916,,"Milestones Vol. 24 No. 4 (1999), 'Rochester, Beave
 rbfw,pftwc,owner,1916,,"Deeded to PFtW&C June 30, 1916; later history unknown","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
 pswr,mtc,owner+operator,,2003,Earlier history unknown,"Progressive Railroading, 25 Apr 2003; american-rails.com",no
 pswr,pswr,operator,2003,,"Leased from J&L Specialty Steel; Watco began April 1, 2003","Progressive Railroading, 25 Apr 2003; american-rails.com",no
+phb,phbnc,owner+operator,1914,1931,Beaver County section opened 1914,"Wikipedia: Pittsburgh, Harmony, Butler and New Castle Railway",no
+bvsr,bvsr,owner+operator,1885,1891,,"Milestones Vol. 26 No. 1 (2001), 'The Trolley Trail' (James T. Reidel series)",no
+bvt,bvt,owner+operator,1891,1937,,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",no
+bvt-vp,bvesr,owner,1898,1937,Working agreement with BVT; how long B&V stayed separate is unknown,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",no
+bvt-vp,bvt,operator,1898,1937,,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",no
+pesr,pesr,owner+operator,,1900,,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",no
+pesr,bvt,owner+operator,1900,1937,,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",no
+bvt_s,bvt,owner+operator,1912,1934,,"Milestones Vol. 22 No. 1 (1997), 'Leetsdale to Sewickley' (Ambridge Citizen, 1912)",no
+bvt_mo,bvt,owner+operator,,1937,,"Milestones Vol. 3 No. 2 (1977), 'Trolleys - Pictorial'",no
+rvsr,rvsr,owner+operator,1892,1903,,"Milestones Vol. 26 No. 4 (2001), 'The Riverview Street Railway Company', Walter W. Warren",no
+rvsr,bvt,owner+operator,1903,1924,BVT gained control in 1903,"Milestones Vol. 26 No. 4 (2001), 'The Riverview Street Railway Company', Walter W. Warren",no
+phi,phsr,owner+operator,1897,1927,Run by Patterson Heights residents from 1921,"Milestones Vol. 8 No. 1 (1983), 'Patterson Heights Incline', Edwin R. Weeber",no
+selbv,orpr,owner+operator,1908,1917,Early owner uncertain: Ohio River Passenger Ry franchise (1906) and/or East Liverpool Traction & Light,"Milestones Vol. 13 No. 2 (1988), 'Trolly Ordinance, Boro of Glasgow'",no
+selbv,selbv,owner+operator,1917,1939,,"american-rails.com, Ohio interurbans; chicagorailfan.com",no
+wss,wss,owner+operator,,,,"Milestones Vol. 3 No. 2 (1977), 'Trolleys - Pictorial'",no

@@ -15,8 +15,10 @@ spreadsheets, rebuild, and tell him in one or two sentences what changed on the 
 data/*.csv           <- THE SOURCE OF TRUTH. Every historical fact lives here.
 data/osm/*.json      <- track routes, county outline and rivers downloaded from OpenStreetMap (rarely changes)
 tools/build.py       <- reads data/, writes app/data.js (run after ANY change in data/)
-app/index.html       <- interactive map (year slider, click lines/stations, 1895 overlay, timeline)
-app/poster.html      <- printable 24x36 poster built from the same data, with style options; exports SVG
+app/index.html       <- interactive map (year slider, click lines/stations, 1895 overlay, timeline, stories)
+                        index.html = Railroads exhibit; index.html?network=trolley = Trolleys exhibit
+app/poster.html      <- printable 24x36 poster built from the same data (also ?network=trolley); exports SVG
+tools/streets.py     <- traces routes along streets (for trolleys): find street corners, trace waypoints
 photos/              <- station photos; file names referenced from stations.csv "photo" column
 historic-maps/       <- scanned old maps (overlays), placed via data/historic-maps.csv
 ```
@@ -52,7 +54,9 @@ donor information, etc.). Ask first if a photo or document might have copyright 
 
 ## The spreadsheets (data/)
 
-- **lines.csv**: a railroad *route* (e.g. `ple` = P&LE main line). Columns that pick which OpenStreetMap tracks
+- **lines.csv**: a railroad or trolley *route* (e.g. `ple` = P&LE main line). `network` is `railroad` or
+  `trolley`, and decides which exhibit (tab) the line, its segments, stations and ownership rows appear in.
+  The two exhibits are deliberately kept separate (the museum plans a separate trolley exhibit). Columns that pick which OpenStreetMap tracks
   belong to the line (rows are checked in order, first match wins, so the catch-alls `prr_br` and `unid` stay last):
   - `match_osm_ids`: exact OSM way ids (space-separated). When set, nothing else is checked. Best for small lines.
   - `match_osm_name` / `match_osm_historic_operator` / `match_osm_railway_type`: regexes on OSM `name`,
@@ -78,6 +82,12 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   and set `place` (from places.csv), and the build moves it onto the nearest track of its line and writes the
   coordinates back. If the user gives a better location, overwrite lat/lon. `label_position` (right/left/above/
   below/hide) controls the poster label. `photo` is a file name inside `photos/`.
+- **stories.csv**: short illustrated history notes shown in the "Stories" panel (`network`, `year`, `title`,
+  `text`, `photo`, and `link_type`/`link_id` = segment, line or station to show when clicked). Write the text in
+  your own words (don't copy published articles) and always fill in `source`.
+- **street-routes.csv**: waypoints for routes that followed streets. Run `python3 tools/streets.py trace` (it fills
+  hand-drawn-routes.csv) and then build. `python3 tools/streets.py find "7th Avenue" "17th Street"` gives
+  street-corner coordinates. Use `how = straight` for off-street stretches.
 - **places.csv**: named points used for segment ends and station locations.
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).
 
@@ -107,8 +117,12 @@ bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&
   Connoquenessing line, the Darlington line companies, and the Ohio River Secondary (Shippingport branch).
 - Exact P&LE route history around the Ohio River crossing (the 1895 map shows a Beaver station on the west bank).
 - Station locations marked "Location is a rough guess" in places.csv.
-- Trolley lines (e.g. Beaver Valley Traction, 1885–1937) are not in yet. OpenStreetMap only had the PHB&NC
-  interurban. Trace them in hand-drawn-routes.csv (street geometry can be fetched from OSM via Overpass).
+- Trolleys (added Dec 2026, all unverified): routes come mainly from Milestones articles (BVT 1968 centennial
+  history, Walter W. Warren's Riverview article, the "Trolley Trail" series, Patterson Heights Incline by
+  Edwin R. Weeber) and are traced along today's streets, so they're approximate. Open questions: Monaca line,
+  People's Electric (St. Clair, Bolesville), Woodlawn & Southern, Central Electric and College & Grandview lines,
+  the Riverview hilltop line, opening dates for the river line to Ambridge/Leetsdale, the Junction Park location,
+  and who ran the "yellow car" before 1917.
 - The 1895 map placement is a straight north-up fit and is off by up to ~2 km in places.
 
 ## Conventions

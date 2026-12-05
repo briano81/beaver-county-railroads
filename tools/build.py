@@ -380,6 +380,25 @@ if os.path.exists(cfg_path):
             continue
         historic.append(r)
 
+# stories (short illustrated history notes shown beside the map)
+stories = []
+if os.path.exists(os.path.join(DATA, "stories.csv")):
+    station_ids = {st["station_id"] for st in stations}
+    for r in read_csv("stories.csv"):
+        w = f"stories.csv '{r.get('story_id')}'"
+        r["year"] = year(r.get("year", ""), w)
+        ids = {"segment": seg_ids, "line": line_ids, "station": station_ids}.get(r.get("link_type", ""))
+        if r.get("link_id") and ids is not None and r["link_id"] not in ids:
+            warn(f"{w}: link_id '{r['link_id']}' is not a known {r['link_type']}")
+        if r.get("photo") and not os.path.exists(os.path.join(ROOT, "photos", r["photo"])):
+            warn(f"{w}: photo '{r['photo']}' was not found in the photos folder")
+        stories.append(r)
+    stories.sort(key=lambda r: (r["year"] is None, r["year"] or 0))
+
+for l in lines:
+    if l.get("network", "railroad") not in ("railroad", "trolley"):
+        warn(f"lines.csv '{l['line_id']}': network should be 'railroad' or 'trolley'")
+
 out = {
     "built": __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M"),
     "lines": [{k: v for k, v in l.items() if not k.startswith("_")} for l in lines],
@@ -390,6 +409,7 @@ out = {
     "county": [[round(lat, 5), round(lon, 5)] for lon, lat in county_poly],
     "rivers": river_lines,
     "historicMaps": historic,
+    "stories": stories,
     "warnings": warnings,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

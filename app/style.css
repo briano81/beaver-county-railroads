@@ -118,3 +118,20 @@ td.yrs { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--m
   #timeline-wrap { max-height: none; }
   .photo { max-width: 480px; }
 }
+
+/* exhibit tabs */
+nav { display: flex; gap: 6px; align-items: center; }
+nav a.tab {
+  padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 18px; color: var(--ink); font-weight: 600;
+}
+nav a.tab.active { background: var(--ink); color: var(--paper); }
+nav #poster-link { margin-left: 10px; }
+
+/* stories */
+.story { display: flex; gap: 10px; padding: 8px 6px; border-radius: 6px; cursor: pointer; }
+.story:hover { background: #efe8d8; }
+.story.active { background: #fff6d6; }
+.story-year { font-family: "Iowan Old Style", Georgia, serif; font-weight: 700; font-size: 18px; min-width: 44px; color: var(--accent); }
+.story-title { font-weight: 700; margin-bottom: 2px; }
+.story-text { color: #3c3832; line-height: 1.4; }
+@media (max-width: 900px) { #stories { order: 2; } nav a.tab { padding: 6px 10px; } }

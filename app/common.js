@@ -2,9 +2,34 @@
 // All data comes from app/data.js, which tools/build.py generates from the spreadsheets in data/.
 
 (function () {
-  const D = window.MAP_DATA;
+  const ALL = window.MAP_DATA;
   const NOW = new Date().getFullYear();
-  const FIRST_YEAR = 1850;
+
+  // Which exhibit this page shows: the railroads (default) or the trolleys (?network=trolley).
+  const NETWORK = new URLSearchParams(location.search).get("network") === "trolley" ? "trolley" : "railroad";
+  const CONFIG = {
+    railroad: {
+      title: "Railroads of Beaver County", first: 1850, last: NOW, defaultYear: 1895,
+      timelineTitle: "Who ran each stretch of track", showUndated: false, historic: true,
+    },
+    trolley: {
+      title: "Trolleys of Beaver County", first: 1880, last: 1945, defaultYear: 1910,
+      timelineTitle: "Who ran each trolley line", showUndated: true, historic: false,
+    },
+  }[NETWORK];
+  const FIRST_YEAR = CONFIG.first;
+  const LAST_YEAR = CONFIG.last;
+
+  // Keep only this exhibit's lines (and their segments, stations, ownership rows and stories).
+  const lineIds = new Set(ALL.lines.filter((l) => (l.network || "railroad") === NETWORK).map((l) => l.line_id));
+  const segIds = new Set(ALL.segments.filter((s) => lineIds.has(s.line_id)).map((s) => s.segment_id));
+  const D = Object.assign({}, ALL, {
+    lines: ALL.lines.filter((l) => lineIds.has(l.line_id)),
+    segments: ALL.segments.filter((s) => segIds.has(s.segment_id)),
+    stations: ALL.stations.filter((s) => lineIds.has(s.line_id)),
+    ownership: ALL.ownership.filter((o) => lineIds.has(o.applies_to) || segIds.has(o.applies_to)),
+    stories: (ALL.stories || []).filter((s) => (s.network || "railroad") === NETWORK),
+  });
 
   const companies = Object.fromEntries(D.companies.map((c) => [c.company_id, c]));
   const lines = Object.fromEntries(D.lines.map((l) => [l.line_id, l]));
@@ -129,7 +154,7 @@
   }
 
   window.RailHistory = {
-    D, NOW, FIRST_YEAR, companies, lines, segments, isYes,
+    D, NOW, FIRST_YEAR, LAST_YEAR, NETWORK, CONFIG, companies, lines, segments, isYes,
     holders, builder, segmentState, stationState, stationOpened, colorFor, legendLabel, lineColor,
     timeline, isVerifiedSegment, researchStats, esc, yearRange, STATUS_COLORS,
   };

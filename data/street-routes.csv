@@ -1,0 +1,51 @@
+segment_id,step,lat,lon,how,notes
+bvt-bf,1,40.78810,-80.33280,,Morado Park
+bvt-bf,2,40.77255,-80.32363,,4th Ave & 32nd St (College Hill)
+bvt-bf,3,40.76716,-80.32079,,College Ave & 27th St
+bvt-bf,4,40.75796,-80.32075,,8th Ave & 17th St
+bvt-bf,5,40.75794,-80.31939,,7th Ave & 17th St
+bvt-bf,6,40.75199,-80.31953,,7th Ave & 11th St
+bvt-bf,7,40.74447,-80.31980,,7th Ave & 3rd St (toward the bridge)
+bvt-nb,1,40.74447,-80.31980,,7th Ave & 3rd St Beaver Falls
+bvt-nb,2,40.72328,-80.30489,,3rd Ave & 9th St New Brighton (approximate)
+bvt-nb,3,40.71050,-80.30000,,The Junction / Junction Park (location approximate)
+bvt-bv,1,40.71050,-80.30000,,The Junction
+bvt-bv,2,40.70186,-80.28981,,Rochester end of the bridge (today's bridge stands in for the Sharon bridge)
+bvt-bv,3,40.70275,-80.29368,,Riverside Dr Bridgewater
+bvt-bv,4,40.69425,-80.30721,,3rd St & Market St Beaver
+bvt-bv,5,40.69204,-80.31262,,3rd St & Buffalo St Beaver
+bvt-bv,6,40.68817,-80.32122,,West end of 3rd St (bluff east of Two Mile Run)
+bvt-vp,1,40.68817,-80.32122,,West end of 3rd St Beaver
+bvt-vp,2,40.68450,-80.32900,,Vanport
+pesr-1,1,40.70100,-80.28100,,Rochester (St. Clair end; location approximate)
+pesr-1,2,40.70273,-80.28778,,Brighton Ave Rochester
+pesr-1,3,40.71050,-80.30000,,The Junction
+bvt-fr,1,40.70273,-80.28778,,Rochester
+bvt-fr,2,40.68426,-80.25203,,4th Ave Freedom
+bvt-fr,3,40.65980,-80.23920,,Conway
+bvt-am,1,40.65980,-80.23920,,Conway
+bvt-am,2,40.63510,-80.22810,,Baden
+bvt-am,3,40.59981,-80.22622,,Duss Ave Ambridge
+bvt-am,4,40.59029,-80.22963,,Merchant St Ambridge
+bvt-am,5,40.56123,-80.20654,,Leetsdale (end of the line by 1912)
+bvt-mo,1,40.70186,-80.28981,,Rochester
+bvt-mo,2,40.68873,-80.27075,,Washington Ave Monaca (location approximate)
+rvsr-dt,1,40.75199,-80.31953,,11th St & 7th Ave Beaver Falls (near the PRR depot)
+rvsr-dt,2,40.75191,-80.31411,,11th St & 3rd Ave Beaver Falls
+rvsr-dt,3,40.74024,-80.31068,,12th Ave & 6th St New Brighton (via the Tenth Street Bridge)
+rvsr-dt,4,40.73955,-80.31190,,10th Ave & 6th St
+rvsr-dt,5,40.73460,-80.30721,,10th Ave & 11th St
+rvsr-dt,6,40.73501,-80.30646,,Penn Ave & 11th St
+rvsr-dt,7,40.73099,-80.30501,,Penn Ave & 14th St (New Brighton PRR station)
+bvsr-1,1,40.76716,-80.32079,,Car barns near 27th St Beaver Falls
+bvsr-1,2,40.75794,-80.31939,,7th Ave & 17th St
+bvsr-1,3,40.74447,-80.31980,,7th Ave & 3rd St (covered bridge)
+bvsr-1,4,40.73099,-80.30501,,14th St New Brighton (Fort Wayne depot)
+phi-1,1,40.74065,-80.32126,,Bottom: foot of Bridge St at 7th Ave
+phi-1,2,40.74160,-80.32350,straight,Along Bridge St (approximate)
+phi-1,3,40.73960,-80.32880,straight,Top: Patterson Heights (approximate)
+selbv-1,1,40.64200,-80.51900,,Ohio state line
+selbv-1,2,40.64430,-80.51000,,Liberty Ave & Main St Glasgow
+selbv-1,3,40.63476,-80.44988,,Midland Ave Midland
+selbv-1,4,40.64451,-80.41618,,Industry
+selbv-1,5,40.68450,-80.32900,,Vanport (then over BVT tracks to Beaver)

@@ -9,7 +9,7 @@ window.renderTimeline = function (opts) {
       rowHeight: 22,
       labelWidth: 300,
       start: R.FIRST_YEAR,
-      end: R.NOW,
+      end: R.LAST_YEAR,
       year: null, // draws a marker line at this year
       font: "system-ui, sans-serif",
       fontSize: 12,

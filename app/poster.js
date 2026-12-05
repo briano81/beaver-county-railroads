@@ -26,8 +26,10 @@
   const W = 2400, H = 3600, M = 120;
 
   function project(boxH) {
-    const lats = D.county.map((p) => p[0]), lons = D.county.map((p) => p[1]);
-    const pad = 0.01;
+    let pts = D.county;
+    if (R.NETWORK === "trolley") pts = D.segments.flatMap((s) => s.geometry.flat());
+    const lats = pts.map((p) => p[0]), lons = pts.map((p) => p[1]);
+    const pad = R.NETWORK === "trolley" ? 0.006 : 0.01;
     const s = Math.min(...lats) - pad, n = Math.max(...lats) + pad, w = Math.min(...lons) - pad, e = Math.max(...lons) + pad;
     const k = Math.cos(((s + n) / 2) * Math.PI / 180);
     const boxW = W - 2 * M;
@@ -56,11 +58,11 @@
       const st = R.segmentState(seg, year);
       let dash = "", c;
       if (mode === "alltime") {
-        if (seg.opened == null) continue;
+        if (seg.opened == null && !R.CONFIG.showUndated) continue;
         c = R.colorFor(seg, year, "builder");
         if (seg.closed != null) dash = `stroke-dasharray="22 14"`;
       } else {
-        if (st !== "yes" && mode !== "status") continue;
+        if (st === "no" || (st === "undated" && !R.CONFIG.showUndated)) { if (mode !== "status") continue; }
         if (mode === "status" && seg.opened == null) continue;
         c = R.colorFor(seg, year, mode);
       }
@@ -83,13 +85,14 @@
 
     // title
     parts.push(`<text x="${W / 2}" y="200" text-anchor="middle" font-family="${S.titleFont}" font-size="110" font-weight="700" fill="${S.ink}" letter-spacing="4">${esc($("title").value)}</text>`);
-    const sub = mode === "alltime" ? "Every railroad line built in the county, colored by the company that built it" :
-      mode === "status" ? "Which lines are still in use today" : `The railroads as they were in ${year}`;
+    const sub = mode === "alltime" ? (R.NETWORK === "trolley" ? "Every trolley line, colored by the company that built it" : "Every railroad line built in the county, colored by the company that built it") :
+      mode === "status" ? "Which lines are still in use today" : `${R.NETWORK === "trolley" ? "The trolley lines" : "The railroads"} as they were in ${year}`;
     parts.push(`<text x="${W / 2}" y="275" text-anchor="middle" font-family="${S.font}" font-size="48" font-style="italic" fill="${S.muted}">${esc(sub)}</text>`);
 
     // county + rivers
     const county = path(D.county, P) + "Z";
     parts.push(`<defs><clipPath id="county"><path d="${county}"/></clipPath></defs>`);
+    parts.push(`<defs><clipPath id="frame"><rect x="${M}" y="300" width="${W - 2 * M}" height="${P.bottom - 300 + 20}"/></clipPath></defs><g clip-path="url(#frame)">`);
     parts.push(`<path d="${county}" fill="${S.countyFill}"/>`);
     const hm = D.historicMaps[0];
     if ($("historic").checked && hm) {
@@ -138,6 +141,8 @@
       parts.push(`<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-family="${S.font}" font-size="34" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="8" paint-order="stroke" stroke-linejoin="round">${esc(s.name)}</text>`);
     }
 
+    parts.push(`</g>`);
+
     // legend
     const legendMode = mode === "alltime" ? "builder" : mode;
     const items = [...used.entries()];
@@ -158,7 +163,7 @@
     // timeline
     if (tl) {
       yNext += 30;
-      parts.push(`<text x="${lx}" y="${yNext}" font-family="${S.titleFont}" font-size="44" font-weight="700" fill="${S.ink}">Who ran each stretch of track</text>`);
+      parts.push(`<text x="${lx}" y="${yNext}" font-family="${S.titleFont}" font-size="44" font-weight="700" fill="${S.ink}">${esc(R.CONFIG.timelineTitle)}</text>`);
       parts.push(`<g transform="translate(${lx} ${yNext + 20})">${tl.svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</g>`);
     }
 
@@ -178,7 +183,19 @@
     a.download = `beaver-county-railroads-${$("mode").value}-${$("year").value}.svg`;
     a.click();
   });
-  $("year").max = R.NOW;
+  $("year").min = R.FIRST_YEAR;
+  $("year").max = R.LAST_YEAR;
+  $("year").value = R.CONFIG.defaultYear;
+  $("title").value = R.CONFIG.title;
+  document.title = `${R.CONFIG.title} — Poster`;
+  if (!R.CONFIG.historic) $("historic").parentElement.style.display = "none";
+  if (R.NETWORK === "trolley") {
+    const o = $("mode").options;
+    o[0].text = "Company running the cars";
+    o[1].text = "Company that owned the line";
+  }
+  const back = document.querySelector("#controls a");
+  if (R.NETWORK === "trolley") back.href = "index.html?network=trolley";
   for (const id of ["year", "mode", "style", "labels", "historic", "timeline", "title"]) $(id).addEventListener("input", render);
   render();
 })();

@@ -11,6 +11,10 @@ Double-click **`Open Map.command`**. It updates the map from the spreadsheets an
 
 You can also just open `app/index.html` in a browser.
 
+There are two exhibits, with tabs at the top right: **Railroads** and **Trolleys**. They are kept separate on
+purpose. The Trolleys page also has a **Stories** panel: short history notes (with photos once we have them).
+Click a story to jump to that year and place on the map.
+
 On the map you can:
 - **Drag the year slider** (or press ▶) to watch the railroads appear and change hands.
 - **Click a line or a station** to see its history on the left.
@@ -31,7 +35,8 @@ All the history is in ordinary spreadsheets in the `data` folder. They open in E
 | `stations.csv` | Each station: name, years, photo file name, notes, source |
 | `segments.csv` | Each stretch of track and when it opened and closed |
 | `companies.csv` | The railroad companies and the color each one gets on the map |
-| `lines.csv`, `places.csv` | The railroad lines, and named places used to locate things |
+| `stories.csv` | Short history notes shown in the Stories panel |
+| `lines.csv`, `places.csv` | The railroad and trolley lines (the `network` column says which exhibit), and named places |
 
 **The easiest way to make changes is to ask Claude Code**, in plain English. For example:
 

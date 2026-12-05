@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-180.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261205145211">
+  <link rel="stylesheet" href="style.css?v=20261205150608">
 </head>
 <body>
   <header>
@@ -18,7 +18,9 @@
       <div class="sub">Working model · Beaver Area Heritage Foundation</div>
     </div>
     <nav>
-      <a href="poster.html">Poster view →</a>
+      <a href="index.html" id="tab-railroad" class="tab">Railroads</a>
+      <a href="index.html?network=trolley" id="tab-trolley" class="tab">Trolleys</a>
+      <a href="poster.html" id="poster-link">Poster view →</a>
     </nav>
   </header>
 
@@ -30,7 +32,7 @@
           <div id="year-label">1895</div>
         </div>
         <input type="range" id="year" min="1850" max="2026" value="1895">
-        <div class="ticks"><span>1850</span><span>1900</span><span>1950</span><span>2000</span></div>
+        <div class="ticks" id="ticks"></div>
       </section>
 
       <section>
@@ -49,11 +51,13 @@
         <label class="check"><input type="checkbox" id="show-unverified"> Mark unverified facts (dashed)</label>
       </section>
 
-      <section>
+      <section id="historic-section">
         <label class="check"><input type="checkbox" id="show-historic"> Lay the <b>1895 map</b> on top</label>
         <label class="field small">Transparency
           <input type="range" id="historic-opacity" min="0" max="100" value="65">
         </label>
+      </section>
+      <section>
         <label class="field">Background
           <select id="basemap">
             <option value="light">Modern map (light)</option>
@@ -67,6 +71,11 @@
       <section>
         <h3>Legend <span id="legend-year"></span></h3>
         <div id="legend"></div>
+      </section>
+
+      <section id="stories" hidden>
+        <h3>Stories</h3>
+        <div id="story-list"></div>
       </section>
 
       <section id="details">
@@ -88,16 +97,16 @@
 
   <footer id="timeline-wrap">
     <div class="tl-head">
-      <h3>Who ran each stretch of track</h3>
+      <h3 id="timeline-title">Who ran each stretch of track</h3>
       <span class="hint">Thick bar = railroad running the trains · thin stripe underneath = owner, when different · click to jump to a year</span>
     </div>
     <div id="timeline"></div>
   </footer>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="data.js?v=20261205145211"></script>
-  <script src="common.js?v=20261205145211"></script>
-  <script src="timeline.js?v=20261205145211"></script>
-  <script src="map.js?v=20261205145211"></script>
+  <script src="data.js?v=20261205150608"></script>
+  <script src="common.js?v=20261205150608"></script>
+  <script src="timeline.js?v=20261205150608"></script>
+  <script src="map.js?v=20261205150608"></script>
 </body>
 </html>
