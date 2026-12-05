@@ -46,7 +46,7 @@ def read_csv(name):
 def write_csv(name, rows):
     path = os.path.join(DATA, name)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -189,15 +189,52 @@ def railway_type(t):
     return t.get("railway", "")
 
 
-def match_line(t):
+def parse_area(text, where):
+    """'lat lon; lat lon; ...' -> polygon as [(lon, lat), ...]"""
+    pts = []
+    for part in text.split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            lat, lon = (float(v) for v in part.replace(",", " ").split())
+            pts.append((lon, lat))
+        except ValueError:
+            warn(f"{where}: could not read match_area point '{part}' (expected 'lat lon')")
+    return pts if len(pts) >= 3 else None
+
+
+for l in lines:
+    l["_ids"] = {x.strip() for x in re.split(r"[;, ]+", l.get("match_osm_ids", "")) if x.strip()}
+    l["_area"] = parse_area(l.get("match_area", ""), f"lines.csv '{l['line_id']}'") if l.get("match_area") else None
+    l["_kind"] = (l.get("match_track_kind") or "main").strip().lower()
+
+
+def match_line(w):
+    """Which line (if any) an OpenStreetMap track belongs to. First matching row in lines.csv wins."""
+    t = w["tags"]
     rtype = railway_type(t)
+    kind = "service" if t.get("service") else "main"
+    g = w["geometry"]
+    clat = sum(p["lat"] for p in g) / len(g)
+    clon = sum(p["lon"] for p in g) / len(g)
     for l in lines:
+        if l["_ids"]:
+            if str(w["id"]) in l["_ids"]:
+                return l["line_id"]
+            continue
+        if l["_kind"] != "any" and l["_kind"] != kind:
+            continue
+        if kind == "service" and t.get("service") in ("crossover",):
+            continue
         tests = (
             (l.get("match_osm_name", ""), t.get("name", "")),
             (l.get("match_osm_historic_operator", ""), t.get("old_railway_operator", "")),
             (l.get("match_osm_railway_type", ""), rtype),
         )
-        if not any(rule for rule, _ in tests):
+        if not any(rule for rule, _ in tests) and not l["_area"]:
+            continue
+        if l["_area"] and not point_in_poly(clon, clat, l["_area"]):
             continue
         if all(not rule or re.search(rule, val) for rule, val in tests):
             return l["line_id"]
@@ -231,10 +268,7 @@ unmatched = 0
 for w in osm:
     if w["type"] != "way" or "geometry" not in w:
         continue
-    t = w["tags"]
-    if t.get("service"):  # yards, sidings, spurs, crossovers
-        continue
-    lid = match_line(t)
+    lid = match_line(w)
     if not lid:
         unmatched += 1
         continue
@@ -264,8 +298,24 @@ TOL = 0.00004  # about 4 metres
 seg_geo = {}
 for sid, runs in geom.items():
     seg_geo[sid] = [[[round(a, 5), round(b, 5)] for a, b in simplify(r, TOL)] for r in runs]
+# hand-drawn routes (for lines OpenStreetMap doesn't have, e.g. trolleys and long-gone short lines)
+hd_path = os.path.join(DATA, "hand-drawn-routes.csv")
+if os.path.exists(hd_path):
+    hd = defaultdict(list)
+    for i, r in enumerate(read_csv("hand-drawn-routes.csv"), start=2):
+        if r["segment_id"] not in seg_ids:
+            warn(f"hand-drawn-routes.csv line {i}: segment_id '{r['segment_id']}' is not in segments.csv")
+            continue
+        try:
+            hd[r["segment_id"]].append((float(r["point_order"]), float(r["lat"]), float(r["lon"])))
+        except ValueError:
+            warn(f"hand-drawn-routes.csv line {i}: bad point_order/lat/lon")
+    for sid, pts in hd.items():
+        pts.sort()
+        seg_geo.setdefault(sid, []).append([[round(a, 5), round(b, 5)] for _, a, b in pts])
+
 for s in segments:
-    if s["segment_id"] not in seg_geo:
+    if s["segment_id"] not in seg_geo and not s.get("map_route", "").lower().startswith("not"):
         warn(f"segments.csv '{s['segment_id']}': no track was found for it on the map")
 
 # ---------------------------------------------------------------- station coordinates
@@ -332,7 +382,7 @@ if os.path.exists(cfg_path):
 
 out = {
     "built": __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M"),
-    "lines": lines,
+    "lines": [{k: v for k, v in l.items() if not k.startswith("_")} for l in lines],
     "segments": [dict(s, geometry=seg_geo.get(s["segment_id"], [])) for s in segments],
     "companies": companies,
     "ownership": ownership,

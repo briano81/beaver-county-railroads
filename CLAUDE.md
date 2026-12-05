@@ -52,9 +52,19 @@ donor information, etc.). Ask first if a photo or document might have copyright 
 
 ## The spreadsheets (data/)
 
-- **lines.csv**: a railroad *route* (e.g. `ple` = P&LE main line). The `match_osm_*` columns are regexes that
-  pick which OpenStreetMap tracks belong to the line (by OSM `name`, `old_railway_operator`, and railway type).
-  Rows are checked in order and the first match wins, so the catch-all `prr_br` and `unid` rows must stay last.
+- **lines.csv**: a railroad *route* (e.g. `ple` = P&LE main line). Columns that pick which OpenStreetMap tracks
+  belong to the line (rows are checked in order, first match wins, so the catch-alls `prr_br` and `unid` stay last):
+  - `match_osm_ids`: exact OSM way ids (space-separated). When set, nothing else is checked. Best for small lines.
+  - `match_osm_name` / `match_osm_historic_operator` / `match_osm_railway_type`: regexes on OSM `name`,
+    `old_railway_operator` and the railway type (rail/abandoned/disused/razed).
+  - `match_area`: polygon `lat lon; lat lon; ...`. The track's midpoint must be inside it.
+  - `match_track_kind`: `main` (default: running track only), `service` (yards/spurs/sidings, e.g. mill
+    railroads), or `any`.
+  To see which OSM ways exist somewhere, inspect `data/osm/railways.json` (Overpass JSON with `out geom tags`).
+- **hand-drawn-routes.csv**: points (`segment_id, point_order, lat, lon`) for routes OpenStreetMap doesn't have,
+  such as trolleys and long-gone short lines. Set that segment's `map_route` to say how it was drawn (for example
+  "hand-drawn (approximate)"). A segment with `map_route` = "not mapped yet" has no route; it still appears in the
+  timeline and gives no build warning.
 - **segments.csv**: a stretch of a line between two places (`from_place`/`to_place` are names from places.csv).
   Tracks are assigned to whichever segment's straight from→to chord is closest, so to **split a segment**, add a
   row with new from/to places (add the places to places.csv if needed) and rebuild. `opened`/`closed` are years.
@@ -78,15 +88,27 @@ verification". When the user confirms or corrects a fact, update it, record thei
 newspaper, with page and date where possible), and set `verified=yes` only if *they* say it's confirmed.
 Never mark something verified yourself. The app shows a "Research progress" box and can dash unverified lines.
 
+## Short lines (added Dec 2026, all unverified)
+- `as`: Aliquippa & Southern (J&L), today's Aliquippa & Ohio River. Mill tracks come from OSM via match_area.
+- `bvrr`: Beaver Valley Railroad, the "Fifth Street" freight line from the P&LE at Bridgewater through Beaver and
+  Vanport to the PRR. Built by J.N. Pew (Sun Oil), incorporated 1899, gone by 1970. OSM way 1116087396.
+  Not the same company as the Beaver Valley *Traction* Co. (trolleys).
+- `nsr`: North Shore Railroad, a brick-works line up Crows Run from Conway (~5 mi). Ousted by court in 1916.
+  Route hand-drawn along the creek.
+- `rbfw`: Rochester, Beaver Falls & Western Ry. Opened Dec 1, 1890 (Pennsylvania Co.). Route unknown, possibly
+  the Beaver Falls "Marginal Branch" street trackage (OSM).
+- `pswr`: Midland mill railroad (Midland Terminal Co., then Watco's Pennsylvania Southwestern from 2003).
+- `prr_sb`: abandoned south-bank line Georgetown–Shippingport (found in OSM, history unknown).
+Research leads: Wayne A. Cole's books (*Ghost Rails*, *Beaver Valley Railroad Company*), *Milestones* articles at
+bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&LE timetables.
+
 ## Known gaps / research questions (as of Dec 2026)
 - Start dates for the Youngstown Line (PRR, east side of the Beaver), the Koppel Secondary, the P&W
   Connoquenessing line, the Darlington line companies, and the Ohio River Secondary (Shippingport branch).
 - Exact P&LE route history around the Ohio River crossing (the 1895 map shows a Beaver station on the west bank).
 - Station locations marked "Location is a rough guess" in places.csv.
-- Trolley lines (e.g. Beaver Valley Traction) are not in yet. OpenStreetMap only had the PHB&NC interurban.
-  Trolley routes will probably need to be traced by hand: add a line plus segments with hand-made geometry.
-  build.py only takes track from OSM today, so supporting hand-drawn routes (e.g. a `data/custom-tracks.geojson`)
-  is the obvious next feature.
+- Trolley lines (e.g. Beaver Valley Traction, 1885–1937) are not in yet. OpenStreetMap only had the PHB&NC
+  interurban. Trace them in hand-drawn-routes.csv (street geometry can be fetched from OSM via Overpass).
 - The 1895 map placement is a straight north-up fit and is off by up to ~2 km in places.
 
 ## Conventions

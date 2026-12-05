@@ -63,7 +63,8 @@
 
   // Colour for a segment in a year, by the chosen colour mode.
   const STATUS_COLORS = { active: "#2b7a3d", abandoned: "#b23a3a", "partly active": "#d08a1e", unknown: "#8a8a8a", trail: "#7a5c99" };
-  const LINE_PALETTE = ["#b5121b", "#1f5fa8", "#a8476b", "#d08a1e", "#6b8e23", "#7a5c99", "#2e8b57", "#8c6d46", "#3d7f9c", "#c2185b", "#555"];
+  const LINE_PALETTE = ["#b5121b", "#1f5fa8", "#a8476b", "#d08a1e", "#6b8e23", "#7a5c99", "#2e8b57", "#8c6d46", "#3d7f9c", "#c2185b",
+    "#e0a526", "#c23b6e", "#8a5a44", "#cc5a50", "#2f8f8f", "#5b6770", "#9c6b30", "#555"];
 
   function lineColor(line_id) {
     const i = D.lines.findIndex((l) => l.line_id === line_id);

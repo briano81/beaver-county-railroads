@@ -222,6 +222,7 @@
         <div class="kv"><b>Line:</b> ${esc(line.name)}</div>
         <div class="kv"><b>Opened:</b> ${seg.opened ?? "unknown"} · <b>Closed:</b> ${seg.closed ?? (seg.status_today === "abandoned" ? "unknown" : "still in use")}</div>
         <div class="kv"><b>Today:</b> ${esc(seg.status_today || "unknown")}</div>
+        <div class="kv"><b>Route on the map:</b> ${esc(seg.map_route || "OpenStreetMap")}</div>
         ${seg.notes ? `<p>${esc(seg.notes)}</p>` : ""}
         ${sourceLine(seg)}
         <h4>Ownership history</h4>

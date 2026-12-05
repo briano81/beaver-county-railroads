@@ -39,3 +39,25 @@ dar,yse,owner+operator,1962,,,Starter guess (Claude) - needs verification,no
 phb,phbnc,owner+operator,1908,1931,,Starter guess (Claude) - needs verification,no
 prr_br,prr,owner+operator,,,,Starter guess (Claude) - needs verification,no
 unid,unknown,owner+operator,,,,,
+as,as,owner+operator,1910,2002,,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
+as,jl,parent company,1906,1985,J&L created the A&S; end year approximate (J&L folded into LTV Steel in the 1980s),"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
+as,ltv,parent company,1968,2002,LTV acquired J&L in 1968,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
+as,aor,owner+operator,2002,,"Began operating Nov 15, 2002","Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
+as,ocrs,parent company,2002,2008,,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
+as,gw,parent company,2008,,,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
+bvrr,bvrr,owner+operator,1899,1970,,"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",no
+bvrr,pew,parent company,1899,1941,End year assumed (see PRR/P&LE row),"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",no
+bvrr,prr,parent company,1941,1968,A catalog listing says PRR and P&LE bought it equally by 1941 (unconfirmed),WorthPoint catalog listing (summary only; page not readable),no
+bvrr,ple,parent company,1941,1970,A catalog listing says PRR and P&LE bought it equally by 1941 (unconfirmed),WorthPoint catalog listing (summary only; page not readable),no
+nsr,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr,park,parent company,1875,1918,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr-1,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr-1,prr,owner+operator,1916,1955,Lower part became the PRR Crows Run Branch; dates approximate,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr-2,nsr,owner+operator,1875,1916,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr-2,park,owner,1916,1918,Land and track passed to William H. Park in May 1916; track lifted May 1918,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+rbfw,rbfw,owner,1890,1904,"Organized 1889, opened Dec 1, 1890","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
+rbfw,pennco,operator,1890,1916,"Built with Pennsylvania Co. money; deeded to it Jan 18, 1904","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
+rbfw,pennco,owner,1904,1916,,"Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
+rbfw,pftwc,owner,1916,,"Deeded to PFtW&C June 30, 1916; later history unknown","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
+pswr,mtc,owner+operator,,2003,Earlier history unknown,"Progressive Railroading, 25 Apr 2003; american-rails.com",no
+pswr,pswr,operator,2003,,"Leased from J&L Specialty Steel; Watco began April 1, 2003","Progressive Railroading, 25 Apr 2003; american-rails.com",no

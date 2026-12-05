@@ -17,4 +17,18 @@ pmc,"Pittsburgh, Marion & Chicago",PM&C,#9b7b52,,,dccr,plw,Company name and date
 plw,"Pittsburgh, Lisbon & Western",PL&W,#b08d5b,,,pmc,yse,,Starter guess (Claude) - needs verification,no
 yse,Youngstown & Southeastern,Y&SE,#c4a46b,,,plw,,,Starter guess (Claude) - needs verification,no
 phbnc,"Pittsburgh, Harmony, Butler & New Castle Railway",PHB&NC,#2e8b57,1908,1931,,,Electric interurban trolley,Starter guess (Claude) - needs verification,no
+as,Aliquippa & Southern Railroad,A&S,#e0a526,1906,2002,,aor,Owned by Jones & Laughlin Steel; reporting mark ALQS,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",
+jl,Jones & Laughlin Steel,J&L,#5b6770,1853,,,,Built the Aliquippa Works from 1906,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",
+ltv,LTV (Ling-Temco-Vought) / LTV Steel,LTV,#6f5d8a,,,,,Acquired J&L in 1968; closed most of the Aliquippa plant in 1985,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",
+aor,Aliquippa & Ohio River Railroad,AOR,#c77d1c,2002,,as,,"Began Nov 15, 2002; serves the Aliquippa Industrial Park","Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",
+ocrs,Ohio Central Railroad System,Ohio Central,#8f7a3a,,,,,Bought the A&S from LTV in 2002,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",
+gw,Genesee & Wyoming,G&W,#b06a2a,,,,,Bought Ohio Central in 2008,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",
+bvrr,Beaver Valley Railroad Company,BVRR,#c23b6e,1899,1970,,,Not the same as the Beaver Valley Traction (trolley) company,"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",
+pew,Joseph Newton Pew (Sun Oil Company),Pew / Sun Oil,#d4a017,,,,,Built the Beaver Valley Railroad,"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",
+nsr,North Shore Railroad,North Shore,#8a5a44,,1916,,,Tied to the Park family brick works on Crows Run,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",
+park,Park family brick works,Park brick works,#a0522d,,,,,"James I. Park (d. 1912), William H. and Mary J. Park","Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",
+rbfw,"Rochester, Beaver Falls & Western Railway",RBF&W,#cc5a50,1889,1904,,pennco,,"Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",
+pennco,Pennsylvania Company (PRR subsidiary),Penna. Co.,#9c2a2a,,,,,PRR subsidiary that ran PRR lines west of Pittsburgh,"Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",
+mtc,Midland Terminal Company,Midland Terminal,#4f7f8f,,2003,,,Ran the Midland mill railroad before 2003; dates need research,"Progressive Railroading, 25 Apr 2003; american-rails.com",
+pswr,Pennsylvania Southwestern Railroad (Watco),PSWR,#2f8f8f,2003,,,,"Watco took over April 1, 2003","Progressive Railroading, 25 Apr 2003; american-rails.com",
 unknown,Unknown / needs research,?,#999999,,,,,,,

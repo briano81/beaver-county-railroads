@@ -1,18 +1,25 @@
-segment_id,line_id,name,from_place,to_place,opened,closed,status_today,notes,source,verified
-ftw-1,ftw,Economy to Rochester,Leetsdale (Allegheny Co. line),Rochester,1851,,active,Part of the original Ohio & Pennsylvania Railroad,Starter guess (Claude) - needs verification,no
-ftw-2,ftw,Rochester to Homewood (via New Brighton and Beaver Falls),Rochester,Homewood,1851,,active,,Starter guess (Claude) - needs verification,no
-ftw-3,ftw,Homewood to Enon Valley (via New Galilee),Homewood,Enon Valley,1852,,active,,Starter guess (Claude) - needs verification,no
-cp-1,cp,Rochester to Beaver,Rochester,Beaver,1852,,active,,Starter guess (Claude) - needs verification,no
-cp-2,cp,Beaver to Smiths Ferry and the Ohio line,Beaver,Ohio state line (west),1852,,active,,Starter guess (Claude) - needs verification,no
-ple-1,ple,Aliquippa to Monaca,Glenwillard (Allegheny Co. line),Monaca,1879,,active,,Starter guess (Claude) - needs verification,no
-ple-2,ple,Monaca across the Ohio to Beaver Falls,Monaca,Beaver Falls,1879,,active,Includes the P&LE bridge over the Ohio River,Starter guess (Claude) - needs verification,no
-ple-3,ple,Beaver Falls to Wampum,Beaver Falls,Wampum,1879,,active,,Starter guess (Claude) - needs verification,no
-yng-1,yng,Conway to Rochester (shares the Fort Wayne corridor),Conway,Rochester,1851,,active,These tracks run beside the Fort Wayne Line,Starter guess (Claude) - needs verification,no
-yng-2,yng,Rochester to Wampum (east side of the Beaver),Rochester,Wampum,1864,,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
-kop-1,kop,Homewood to Hoytdale,Homewood,Hoytdale,,,active,Opening year unknown,,no
-pw-1,pw,Fombell to Ellwood City,Butler Co. line (Fombell),Ellwood City,1883,,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
-dar-1,dar,Darlington and Cannelton to the Ohio line,Ohio state line (Darlington),Darlington,1883,,partly active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
-ors-1,ors,Monaca to Shippingport,Monaca,Shippingport,,,active,Built after 1895; date unknown,,no
-phb-1,phb,PHB&NC trolley in Beaver County,,,1908,1931,abandoned,Electric interurban,Starter guess (Claude) - needs verification,no
-prr_br-1,prr_br,Minor PRR branches,,,,,abandoned,Needs research and splitting into named branches,,no
-unid-1,unid,Unidentified track,,,,,unknown,Research question: what were these?,,no
+segment_id,line_id,name,from_place,to_place,opened,closed,map_route,status_today,notes,source,verified
+ftw-1,ftw,Economy to Rochester,Leetsdale (Allegheny Co. line),Rochester,1851,,OpenStreetMap,active,Part of the original Ohio & Pennsylvania Railroad,Starter guess (Claude) - needs verification,no
+ftw-2,ftw,Rochester to Homewood (via New Brighton and Beaver Falls),Rochester,Homewood,1851,,OpenStreetMap,active,,Starter guess (Claude) - needs verification,no
+ftw-3,ftw,Homewood to Enon Valley (via New Galilee),Homewood,Enon Valley,1852,,OpenStreetMap,active,,Starter guess (Claude) - needs verification,no
+cp-1,cp,Rochester to Beaver,Rochester,Beaver,1852,,OpenStreetMap,active,,Starter guess (Claude) - needs verification,no
+cp-2,cp,Beaver to Smiths Ferry and the Ohio line,Beaver,Ohio state line (west),1852,,OpenStreetMap,active,,Starter guess (Claude) - needs verification,no
+ple-1,ple,Aliquippa to Monaca,Glenwillard (Allegheny Co. line),Monaca,1879,,OpenStreetMap,active,,Starter guess (Claude) - needs verification,no
+ple-2,ple,Monaca across the Ohio to Beaver Falls,Monaca,Beaver Falls,1879,,OpenStreetMap,active,Includes the P&LE bridge over the Ohio River,Starter guess (Claude) - needs verification,no
+ple-3,ple,Beaver Falls to Wampum,Beaver Falls,Wampum,1879,,OpenStreetMap,active,,Starter guess (Claude) - needs verification,no
+yng-1,yng,Conway to Rochester (shares the Fort Wayne corridor),Conway,Rochester,1851,,OpenStreetMap,active,These tracks run beside the Fort Wayne Line,Starter guess (Claude) - needs verification,no
+yng-2,yng,Rochester to Wampum (east side of the Beaver),Rochester,Wampum,1864,,OpenStreetMap,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
+kop-1,kop,Homewood to Hoytdale,Homewood,Hoytdale,,,OpenStreetMap,active,Opening year unknown,,no
+pw-1,pw,Fombell to Ellwood City,Butler Co. line (Fombell),Ellwood City,1883,,OpenStreetMap,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
+dar-1,dar,Darlington and Cannelton to the Ohio line,Ohio state line (Darlington),Darlington,1883,,OpenStreetMap,partly active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
+ors-1,ors,Monaca to Shippingport,Monaca,Shippingport,,,OpenStreetMap,active,Built after 1895; date unknown,,no
+phb-1,phb,PHB&NC trolley in Beaver County,,,1908,1931,OpenStreetMap,abandoned,Electric interurban,Starter guess (Claude) - needs verification,no
+prr_br-1,prr_br,Minor PRR branches,,,,,OpenStreetMap,abandoned,Needs research and splitting into named branches,,no
+unid-1,unid,Unidentified track,,,,,OpenStreetMap,unknown,Research question: what were these?,,no
+as-1,as,"Aliquippa & Southern, J&L Aliquippa Works",,,1910,,OpenStreetMap,active,"J&L incorporated it in Nov 1906; most of the line opened by end of 1910 (construction 1906–1916 per ICC). ICC: 8.08 miles, Aliquippa to West Economy. Declared a common carrier in 1921.","Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",no
+bvrr-1,bvrr,"Bridgewater – Fifth Street, Beaver – Vanport",,,1899,1970,OpenStreetMap,abandoned,"Incorporated 1899 (opening year to be checked). 3.14 miles. Built by Joseph Newton Pew of Sun Oil to reach the river. Customers: Cook-Anderson lumber (Fifth & Insurance Sts), Gulf Refining, and in the 1940s the Curtiss-Wright propeller plant. Locomotive called the ""Dinky"". Abandoned and removed by 1970; rails still in the road at Walnut Lane, Vanport.","Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",no
+nsr-1,nsr,Conway to the lower brick works (later PRR Crows Run Branch),,,1875,1955,hand-drawn (approximate),abandoned,"Opening year is a placeholder (""existed over four decades"" before 1916). Lower ~1.5 miles became the PRR Crows Run Branch (1923 timetable), used for car storage; siding lifted during the 1950s Conway Yard rebuild.","Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr-2,nsr,Upper Crows Run to the Krammer property,,,1875,1918,hand-drawn (approximate),abandoned,"Court ousted the North Shore in 1916 (it ""never had been entitled to the rights of a railroad corporation""). Track lifted May 1918 by George E. Burrows for William H. Park. Rails shipped out by barge from Freedom.","Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+rbfw-1,rbfw,"Rochester, Beaver Falls & Western (route unknown)",,,1890,,not mapped yet,unknown,"Organized March 26, 1889; opened December 1, 1890; built by H. W. Hartman with Pennsylvania Co. money; street rights in Beaver Falls (1890 ordinances). Possibly the Beaver Falls street-running ""Marginal Branch""? Needs research.","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
+pswr-1,pswr,Midland steel works railroad,,,,,OpenStreetMap,active,About 10.5 miles of track inside the Midland mill. Opening date unknown (the mill dates from about 1906).,"Progressive Railroading, 25 Apr 2003; american-rails.com",no
+prr_sb-1,prr_sb,Ohio line – Georgetown – Shippingport (south bank),,,,,OpenStreetMap,abandoned,Research question: who built this and when?,OpenStreetMap,no
