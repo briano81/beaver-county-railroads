@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Railroads of Beaver County — Working Map</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rail Map">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-180.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=20261205143818">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Railroads of Beaver County</h1>
+      <div class="sub">Working model · Beaver Area Heritage Foundation</div>
+    </div>
+    <nav>
+      <a href="poster.html">Poster view →</a>
+    </nav>
+  </header>
+
+  <main>
+    <aside id="panel">
+      <section class="year-box">
+        <div class="year-row">
+          <button id="play" title="Play through the years">▶</button>
+          <div id="year-label">1895</div>
+        </div>
+        <input type="range" id="year" min="1850" max="2026" value="1895">
+        <div class="ticks"><span>1850</span><span>1900</span><span>1950</span><span>2000</span></div>
+      </section>
+
+      <section>
+        <label class="field">Color lines by
+          <select id="mode">
+            <option value="operator">Railroad running the trains</option>
+            <option value="owner">Railroad that owned the track</option>
+            <option value="builder">Original builder</option>
+            <option value="line">Line (one color each)</option>
+            <option value="status">Status today</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="show-stations" checked> Stations</label>
+        <label class="check"><input type="checkbox" id="show-labels"> Station names</label>
+        <label class="check"><input type="checkbox" id="show-undated"> Track with unknown dates</label>
+        <label class="check"><input type="checkbox" id="show-unverified"> Mark unverified facts (dashed)</label>
+      </section>
+
+      <section>
+        <label class="check"><input type="checkbox" id="show-historic"> Lay the <b>1895 map</b> on top</label>
+        <label class="field small">Transparency
+          <input type="range" id="historic-opacity" min="0" max="100" value="65">
+        </label>
+        <label class="field">Background
+          <select id="basemap">
+            <option value="light">Modern map (light)</option>
+            <option value="osm">Modern map (detailed)</option>
+            <option value="satellite">Satellite photo</option>
+            <option value="none">Plain</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h3>Legend <span id="legend-year"></span></h3>
+        <div id="legend"></div>
+      </section>
+
+      <section id="details">
+        <h3>Details</h3>
+        <p class="hint">Click a rail line or station on the map to see its history.</p>
+      </section>
+
+      <section>
+        <h3>Research progress</h3>
+        <div id="progress"></div>
+      </section>
+
+      <section id="warnings" hidden></section>
+      <div class="built" id="built"></div>
+    </aside>
+
+    <div id="map"></div>
+  </main>
+
+  <footer id="timeline-wrap">
+    <div class="tl-head">
+      <h3>Who ran each stretch of track</h3>
+      <span class="hint">Thick bar = railroad running the trains · thin stripe underneath = owner, when different · click to jump to a year</span>
+    </div>
+    <div id="timeline"></div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data.js?v=20261205143818"></script>
+  <script src="common.js?v=20261205143818"></script>
+  <script src="timeline.js?v=20261205143818"></script>
+  <script src="map.js?v=20261205143818"></script>
+</body>
+</html>

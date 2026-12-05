@@ -1,0 +1,18 @@
+segment_id,line_id,name,from_place,to_place,opened,closed,status_today,notes,source,verified
+ftw-1,ftw,Economy to Rochester,Leetsdale (Allegheny Co. line),Rochester,1851,,active,Part of the original Ohio & Pennsylvania Railroad,Starter guess (Claude) - needs verification,no
+ftw-2,ftw,Rochester to Homewood (via New Brighton and Beaver Falls),Rochester,Homewood,1851,,active,,Starter guess (Claude) - needs verification,no
+ftw-3,ftw,Homewood to Enon Valley (via New Galilee),Homewood,Enon Valley,1852,,active,,Starter guess (Claude) - needs verification,no
+cp-1,cp,Rochester to Beaver,Rochester,Beaver,1852,,active,,Starter guess (Claude) - needs verification,no
+cp-2,cp,Beaver to Smiths Ferry and the Ohio line,Beaver,Ohio state line (west),1852,,active,,Starter guess (Claude) - needs verification,no
+ple-1,ple,Aliquippa to Monaca,Glenwillard (Allegheny Co. line),Monaca,1879,,active,,Starter guess (Claude) - needs verification,no
+ple-2,ple,Monaca across the Ohio to Beaver Falls,Monaca,Beaver Falls,1879,,active,Includes the P&LE bridge over the Ohio River,Starter guess (Claude) - needs verification,no
+ple-3,ple,Beaver Falls to Wampum,Beaver Falls,Wampum,1879,,active,,Starter guess (Claude) - needs verification,no
+yng-1,yng,Conway to Rochester (shares the Fort Wayne corridor),Conway,Rochester,1851,,active,These tracks run beside the Fort Wayne Line,Starter guess (Claude) - needs verification,no
+yng-2,yng,Rochester to Wampum (east side of the Beaver),Rochester,Wampum,1864,,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
+kop-1,kop,Homewood to Hoytdale,Homewood,Hoytdale,,,active,Opening year unknown,,no
+pw-1,pw,Fombell to Ellwood City,Butler Co. line (Fombell),Ellwood City,1883,,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
+dar-1,dar,Darlington and Cannelton to the Ohio line,Ohio state line (Darlington),Darlington,1883,,partly active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
+ors-1,ors,Monaca to Shippingport,Monaca,Shippingport,,,active,Built after 1895; date unknown,,no
+phb-1,phb,PHB&NC trolley in Beaver County,,,1908,1931,abandoned,Electric interurban,Starter guess (Claude) - needs verification,no
+prr_br-1,prr_br,Minor PRR branches,,,,,abandoned,Needs research and splitting into named branches,,no
+unid-1,unid,Unidentified track,,,,,unknown,Research question: what were these?,,no

@@ -1,0 +1,20 @@
+company_id,name,short_name,color,founded,ended,predecessor,successor,notes,source,verified
+op,Ohio & Pennsylvania Railroad,O&P,#c98a2b,1848,1856,,pftwc,Built the first railroad through Beaver County,Starter guess (Claude) - needs verification,no
+pftwc,"Pittsburgh, Fort Wayne & Chicago",PFtW&C,#d9622b,1856,,op,prr,Leased to the Pennsylvania Railroad in 1869,Starter guess (Claude) - needs verification,no
+cp,Cleveland & Pittsburgh Railroad,C&P,#a8476b,1836,,,prr,Leased to the Pennsylvania Railroad in 1871,Starter guess (Claude) - needs verification,no
+prr,Pennsylvania Railroad,PRR,#b5121b,1846,1968,,pc,,Starter guess (Claude) - needs verification,no
+ple,Pittsburgh & Lake Erie Railroad,P&LE,#1f5fa8,1875,1992,,csx,"""The Little Giant""",Starter guess (Claude) - needs verification,no
+nyc,New York Central,NYC,#3d7f9c,1853,1968,,pc,Controlled the P&LE,Starter guess (Claude) - needs verification,no
+pw,Pittsburgh & Western Railroad,P&W,#6b8e23,1877,,,bo,Began as a narrow-gauge line,Starter guess (Claude) - needs verification,no
+bo,Baltimore & Ohio Railroad,B&O,#2c4a7a,1827,1987,,csx,,Starter guess (Claude) - needs verification,no
+bp,Buffalo & Pittsburgh Railroad,B&P,#7a5c99,1988,,,,Genesee & Wyoming subsidiary,Starter guess (Claude) - needs verification,no
+pc,Penn Central,PC,#2f2f2f,1968,1976,prr,cr,,Starter guess (Claude) - needs verification,no
+cr,Conrail,CR,#5a7d9a,1976,,pc,ns,,Starter guess (Claude) - needs verification,no
+ns,Norfolk Southern,NS,#444444,1982,,cr,,,Starter guess (Claude) - needs verification,no
+csx,CSX Transportation,CSX,#13294b,1986,,,,,Starter guess (Claude) - needs verification,no
+dccr,Darlington Cannel Coal Railroad,DCC,#8c6d46,,,,pmc,Company name and dates need research,Starter guess (Claude) - needs verification,no
+pmc,"Pittsburgh, Marion & Chicago",PM&C,#9b7b52,,,dccr,plw,Company name and dates need research,Starter guess (Claude) - needs verification,no
+plw,"Pittsburgh, Lisbon & Western",PL&W,#b08d5b,,,pmc,yse,,Starter guess (Claude) - needs verification,no
+yse,Youngstown & Southeastern,Y&SE,#c4a46b,,,plw,,,Starter guess (Claude) - needs verification,no
+phbnc,"Pittsburgh, Harmony, Butler & New Castle Railway",PHB&NC,#2e8b57,1908,1931,,,Electric interurban trolley,Starter guess (Claude) - needs verification,no
+unknown,Unknown / needs research,?,#999999,,,,,,,

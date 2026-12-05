@@ -1,0 +1,41 @@
+applies_to,company_id,role,start_year,end_year,notes,source,verified
+ftw,op,owner+operator,1851,1856,Ohio & Pennsylvania built and ran the line,Starter guess (Claude) - needs verification,no
+ftw,pftwc,owner+operator,1856,1869,O&P merged into the PFtW&C,Starter guess (Claude) - needs verification,no
+ftw,pftwc,owner,1869,1976,PFtW&C kept ownership but leased the line to the PRR,Starter guess (Claude) - needs verification,no
+ftw,prr,operator,1869,1968,Leased (999-year lease),Starter guess (Claude) - needs verification,no
+ftw,pc,operator,1968,1976,PRR and NYC merged into Penn Central,Starter guess (Claude) - needs verification,no
+ftw,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
+ftw,ns,operator,1999,,Conrail split between NS and CSX,Starter guess (Claude) - needs verification,no
+yng-1,pftwc,owner+operator,1851,1869,Same corridor as the Fort Wayne Line,Starter guess (Claude) - needs verification,no
+yng-1,prr,operator,1869,1968,,Starter guess (Claude) - needs verification,no
+yng,unknown,owner+operator,1864,1887,Original builder needs research,Starter guess (Claude) - needs verification,no
+yng,prr,operator,1887,1968,,Starter guess (Claude) - needs verification,no
+yng,pc,operator,1968,1976,,Starter guess (Claude) - needs verification,no
+yng,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
+yng,ns,operator,1999,,,Starter guess (Claude) - needs verification,no
+cp,cp,owner+operator,1852,1871,,Starter guess (Claude) - needs verification,no
+cp,cp,owner,1871,1976,C&P kept ownership but leased the line to the PRR,Starter guess (Claude) - needs verification,no
+cp,prr,operator,1871,1968,Leased,Starter guess (Claude) - needs verification,no
+cp,pc,operator,1968,1976,,Starter guess (Claude) - needs verification,no
+cp,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
+cp,ns,operator,1999,,,Starter guess (Claude) - needs verification,no
+ple,ple,owner+operator,1879,1992,,Starter guess (Claude) - needs verification,no
+ple,nyc,parent company,1889,1968,NYC held a controlling interest in the P&LE,Starter guess (Claude) - needs verification,no
+ple,csx,owner+operator,1992,,,Starter guess (Claude) - needs verification,no
+ors,ple,owner+operator,,1992,Opening date unknown,Starter guess (Claude) - needs verification,no
+ors,csx,owner+operator,1992,,,Starter guess (Claude) - needs verification,no
+kop,prr,owner+operator,,1968,Builder and opening date unknown,Starter guess (Claude) - needs verification,no
+kop,pc,operator,1968,1976,,Starter guess (Claude) - needs verification,no
+kop,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
+kop,ns,operator,1999,,,Starter guess (Claude) - needs verification,no
+pw,pw,owner+operator,1883,1902,Narrow gauge at first,Starter guess (Claude) - needs verification,no
+pw,bo,operator,1902,1987,B&O control; exact year needs research,Starter guess (Claude) - needs verification,no
+pw,csx,owner+operator,1987,1988,,Starter guess (Claude) - needs verification,no
+pw,bp,operator,1988,,,Starter guess (Claude) - needs verification,no
+dar,dccr,owner+operator,1883,1888,,Starter guess (Claude) - needs verification,no
+dar,pmc,owner+operator,1888,1911,,Starter guess (Claude) - needs verification,no
+dar,plw,owner+operator,1911,1962,,Starter guess (Claude) - needs verification,no
+dar,yse,owner+operator,1962,,,Starter guess (Claude) - needs verification,no
+phb,phbnc,owner+operator,1908,1931,,Starter guess (Claude) - needs verification,no
+prr_br,prr,owner+operator,,,,Starter guess (Claude) - needs verification,no
+unid,unknown,owner+operator,,,,,

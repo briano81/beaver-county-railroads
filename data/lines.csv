@@ -1,0 +1,12 @@
+line_id,name,short_name,description,match_osm_name,match_osm_historic_operator,match_osm_railway_type,notes
+ftw,Fort Wayne Line,Fort Wayne,"Pittsburgh–Chicago main line along the Ohio and up the Beaver valley, then west through New Galilee",Fort Wayne Line,,rail,
+cp,Cleveland & Pittsburgh Line,C&P,"North bank of the Ohio from Rochester through Beaver, Vanport, Industry and Smiths Ferry",Cleveland Line,,rail,
+ple,Pittsburgh & Lake Erie Main Line,P&LE,"South bank of the Ohio through Aliquippa and Monaca, across the Ohio, then up the Beaver valley",Pittsburgh Subdivision,,rail,
+yng,Youngstown Line (PRR),Youngstown,PRR line up the east side of the Beaver valley toward New Castle and Youngstown,Youngstown Line,,rail,Original builder needs research
+kop,Koppel Secondary,Koppel,Short line on the west side of the Beaver River north of Homewood,Koppel Secondary,,,Original builder needs research
+pw,Pittsburgh & Western (Connoquenessing Valley),P&W,"Along Connoquenessing Creek through Fombell, North Sewickley and Frisco",P&W Subdivision,,rail,
+dar,Darlington Line,Darlington,"Northwest corner: Darlington, Cannelton and toward Ohio",,PL&W,,
+ors,Ohio River Secondary (Shippingport branch),Shippingport Br.,South bank of the Ohio from Monaca toward Shippingport,Ohio River Secondary,,,Built after 1895; dates need research
+phb,"Pittsburgh, Harmony, Butler & New Castle (trolley)",PHB&NC trolley,Electric interurban trolley line crossing the northeast corner of the county,,"Pittsburgh, Harmony, Butler and New Castle",,Trolley line
+prr_br,Minor PRR branches (abandoned),PRR branches,"Small industrial branches (Economy Branch, Marginal Branch, Kenwood Industrial Track, etc.)",,PRR,abandoned|razed|disused,Group these into separate lines once identified
+unid,Unidentified track (needs research),Unidentified,Abandoned or disused track found in OpenStreetMap that has not been identified yet,,,abandoned|razed|disused|rail,Catch-all; anything here is a research question

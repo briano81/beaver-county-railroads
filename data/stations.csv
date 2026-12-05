@@ -1,0 +1,44 @@
+station_id,name,line_id,place,lat,lon,opened,closed,status_today,photo,label_position,on_1895_map,notes,source,verified
+ftw-economy,Economy,ftw,Economy,40.58934,-80.23264,1851,,unknown,,right,yes,,1895 Rand McNally county map,no
+ftw-baden,Baden,ftw,Baden,40.63483,-80.23108,1851,,unknown,,right,yes,,1895 Rand McNally county map,no
+ftw-remington,Remington,ftw,Remington,40.65999,-80.24003,,,unknown,,right,yes,Location approximate,1895 Rand McNally county map,no
+ftw-freedom,Freedom,ftw,Freedom,40.68438,-80.25395,1851,,unknown,,right,yes,,1895 Rand McNally county map,no
+ftw-rochester,Rochester,ftw,Rochester,40.70083,-80.28963,1851,,unknown,,left,yes,Junction of the Fort Wayne and C&P lines,1895 Rand McNally county map,no
+ftw-new-brighton,New Brighton,ftw,New Brighton,40.73018,-80.31056,1851,,unknown,,left,yes,,1895 Rand McNally county map,no
+ftw-kenwood,Kenwood,ftw,Kenwood,40.73721,-80.31745,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ftw-beaver-falls,Beaver Falls,ftw,Beaver Falls,40.75071,-80.32467,1851,,unknown,,left,yes,,1895 Rand McNally county map,no
+ftw-homewood,Homewood,ftw,Homewood,40.81442,-80.32865,1851,,unknown,,left,yes,,1895 Rand McNally county map,no
+ftw-new-galilee,New Galilee,ftw,New Galilee,40.83501,-80.40206,1852,,unknown,,right,yes,,1895 Rand McNally county map,no
+yng-fetterman,Fetterman,yng,Fetterman,40.77307,-80.31684,,,unknown,,right,yes,Location approximate; line assignment needs checking,1895 Rand McNally county map,no
+yng-thompson,Thompson,yng,Thompson,40.81969,-80.31294,,,unknown,,right,yes,Location approximate; line assignment needs checking,1895 Rand McNally county map,no
+cp-beaver,Beaver,cp,Beaver,40.69138,-80.30176,1852,,unknown,,left,yes,,1895 Rand McNally county map,no
+cp-vanport,Vanport,cp,Vanport,40.68255,-80.32782,1852,,unknown,,right,yes,,1895 Rand McNally county map,no
+cp-bellowsville,Bellowsville,cp,Bellowsville,40.67331,-80.34703,,,unknown,,right,yes,Location approximate,1895 Rand McNally county map,no
+cp-industry,Industry,cp,Industry,40.64422,-80.41596,1852,,unknown,,right,yes,,1895 Rand McNally county map,no
+cp-cooks-ferry,Cooks Ferry,cp,Cooks Ferry,40.63338,-80.46260,,,unknown,,right,yes,Location approximate,1895 Rand McNally county map,no
+cp-neels,Neels,cp,Neels,40.64235,-80.47003,,,unknown,,right,yes,Location approximate,1895 Rand McNally county map,no
+cp-smiths-ferry,Smiths Ferry,cp,Smiths Ferry,40.64739,-80.50197,1852,,unknown,,right,yes,,1895 Rand McNally county map,no
+ple-shannopin,Shannopin,ple,Shannopin,40.58449,-80.23777,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ple-west-economy,West Economy,ple,West Economy,40.59456,-80.24088,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ple-redstone,Redstone,ple,Redstone,40.60505,-80.24179,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ple-woodlawn,Woodlawn,ple,Woodlawn,40.61790,-80.24241,,,unknown,,left,yes,,1895 Rand McNally county map,no
+ple-aliquippa-park,Aliquippa Park,ple,Aliquippa Park,40.62485,-80.24336,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ple-aliquippa,Aliquippa,ple,West Aliquippa,40.63621,-80.24466,1879,,unknown,,left,yes,The original Aliquippa (today's West Aliquippa),1895 Rand McNally county map,no
+ple-stobo,Stobo,ple,Stobo,40.66477,-80.25654,,,unknown,,left,yes,,1895 Rand McNally county map,no
+ple-kiasola,Kiasola,ple,Kiasola,40.67584,-80.25978,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ple-south-monaca,South Monaca,ple,South Monaca,40.68300,-80.26611,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ple-monaca,Monaca,ple,Monaca,40.68643,-80.27221,1879,,unknown,,left,yes,,1895 Rand McNally county map,no
+ple-beaver,Beaver,ple,Beaver,40.69735,-80.29622,1879,,unknown,,left,yes,P&LE station on the Beaver side of the river (1895 map),1895 Rand McNally county map,no
+ple-bridgewater,Bridgewater,ple,Bridgewater,40.70039,-80.29725,1879,,unknown,,left,yes,,1895 Rand McNally county map,no
+ple-fallston,Fallston,ple,Fallston,40.72692,-80.31167,1879,,unknown,,left,yes,,1895 Rand McNally county map,no
+ple-brighton,Brighton,ple,Brighton,40.74011,-80.32069,,,unknown,,left,yes,Location approximate,1895 Rand McNally county map,no
+ple-beaver-falls,Beaver Falls,ple,Beaver Falls,40.74890,-80.31379,1879,,unknown,,right,yes,,1895 Rand McNally county map,no
+ple-college,College,ple,College Hill,40.77849,-80.32047,,,unknown,,left,yes,Near Geneva College,1895 Rand McNally county map,no
+ftw-wallace-run,Wallace Run,ftw,Wallace Run,40.78939,-80.33545,,,unknown,,left,yes,,1895 Rand McNally county map,no
+ple-hoytdale,Hoytdale,ple,Hoytdale,40.84922,-80.32554,,,unknown,,left,yes,,1895 Rand McNally county map,no
+pw-fombell,Fombell,pw,Fombell,40.80885,-80.20222,,,unknown,,right,yes,,1895 Rand McNally county map,no
+pw-goehring,Goehring,pw,Goehring,40.82290,-80.24324,,,unknown,,right,yes,Location approximate,1895 Rand McNally county map,no
+pw-north-sewickley,North Sewickley,pw,North Sewickley,40.84156,-80.27228,,,unknown,,right,yes,,1895 Rand McNally county map,no
+pw-frisco,Frisco,pw,Frisco,40.84707,-80.27504,,,unknown,,right,yes,,1895 Rand McNally county map,no
+dar-darlington,Darlington,dar,Darlington,40.81025,-80.42290,,,unknown,,right,yes,,1895 Rand McNally county map,no
+dar-cannelton,Cannelton,dar,Cannelton,40.79902,-80.47560,,,unknown,,right,yes,,1895 Rand McNally county map,no

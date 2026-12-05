@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Railroads of Beaver County — Poster</title>
+  <style>
+    body { margin: 0; background: #888; font-family: system-ui, sans-serif; }
+    #controls {
+      position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      padding: 10px 16px; background: #23201c; color: #f3ede0; font-size: 13px;
+    }
+    #controls label { display: flex; align-items: center; gap: 6px; }
+    #controls input[type=text] { width: 260px; }
+    #controls input[type=number] { width: 70px; }
+    #controls a { color: #f2c36b; }
+    #controls button { padding: 4px 10px; cursor: pointer; }
+    #stage { padding: 24px; display: flex; justify-content: center; }
+    #poster { background: #fff; box-shadow: 0 6px 30px rgba(0,0,0,.4); width: min(100%, 1000px); }
+    #poster svg { display: block; width: 100%; height: auto; }
+    @media print {
+      #controls { display: none; }
+      body { background: #fff; }
+      #stage { padding: 0; }
+      #poster { box-shadow: none; width: 100%; }
+      @page { size: 24in 36in; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <a href="index.html">← Interactive map</a>
+    <label>Year <input type="number" id="year" min="1850" max="2026" value="1895"></label>
+    <label>Color by
+      <select id="mode">
+        <option value="operator">Railroad running the trains</option>
+        <option value="owner">Railroad that owned the track</option>
+        <option value="builder">Original builder</option>
+        <option value="line">Line</option>
+        <option value="status">Status today</option>
+        <option value="alltime">Every line ever built (colored by builder)</option>
+      </select>
+    </label>
+    <label>Style
+      <select id="style">
+        <option value="vintage">Vintage</option>
+        <option value="modern">Modern</option>
+        <option value="night">Night</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="labels" checked> Station names</label>
+    <label><input type="checkbox" id="historic"> 1895 map underneath</label>
+    <label><input type="checkbox" id="timeline" checked> Timeline</label>
+    <label>Title <input type="text" id="title" value="Railroads of Beaver County"></label>
+    <button id="download">Download SVG</button>
+    <button onclick="print()">Print / PDF</button>
+  </div>
+  <div id="stage"><div id="poster"></div></div>
+
+  <script src="data.js?v=20261205143818"></script>
+  <script src="common.js?v=20261205143818"></script>
+  <script src="timeline.js?v=20261205143818"></script>
+  <script src="poster.js?v=20261205143818"></script>
+</body>
+</html>
