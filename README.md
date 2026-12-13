@@ -48,6 +48,8 @@ All the history is in ordinary spreadsheets in the `data` folder. They open in E
 >
 > "Show me what the poster looks like in 1920 with the vintage style."
 
+> "On the exhibit poster, make the P&LE a darker yellow and move the Sewickley label to the left."
+
 Claude will update the spreadsheets, rebuild the map, and tell you what changed.
 
 If you edit a spreadsheet yourself, save it as CSV, then double-click `Open Map.command` to see the change.

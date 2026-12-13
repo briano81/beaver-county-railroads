@@ -17,7 +17,10 @@ data/osm/*.json      <- track routes, county outline and rivers downloaded from 
 tools/build.py       <- reads data/, writes app/data.js (run after ANY change in data/)
 app/index.html       <- interactive map (year slider, click lines/stations, 1895 overlay, timeline, stories)
                         index.html = Railroads exhibit; index.html?network=trolley = Trolleys exhibit
-app/poster.html      <- printable 24x36 poster built from the same data (also ?network=trolley); exports SVG
+app/poster.html      <- printable posters from the same data; exports SVG. Layout "Exhibit poster" (36x24 landscape,
+                        the design the Heritage Foundation asked for in Dec 2026: main lines in fixed colors, short
+                        lines as letters A/B/C, neighboring towns, legends listing every company name by date) and
+                        "One year at a time" (24x36, also ?network=trolley)
 tools/streets.py     <- traces routes along streets (for trolleys): find street corners, trace waypoints
 photos/              <- station photos; file names referenced from stations.csv "photo" column
 historic-maps/       <- scanned old maps (overlays), placed via data/historic-maps.csv
@@ -64,7 +67,12 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   - `match_area`: polygon `lat lon; lat lon; ...`. The track's midpoint must be inside it.
   - `match_track_kind`: `main` (default: running track only), `service` (yards/spurs/sidings, e.g. mill
     railroads), or `any`.
-  To see which OSM ways exist somewhere, inspect `data/osm/railways.json` (Overpass JSON with `out geom tags`).
+  To see which OSM ways exist somewhere, inspect `data/osm/railways.json` (Overpass JSON with `out geom tags`;
+  it covers a wider box than the county, 40.44–40.93 N, 80.07–80.70 W, so the poster can reach neighboring towns).
+  Exhibit-poster columns: `color` (fixed line color; a line with a color is drawn on the exhibit poster, beyond the
+  county line too, and the interactive map's "Line" mode uses it), `poster_order`, `poster_name` (legend heading),
+  `poster_letter` (short lines: shown only as a lettered circle, no track) and `poster_letter_at` ("lat lon" to
+  move the letter; blank = middle of the line).
 - **hand-drawn-routes.csv**: points (`segment_id, point_order, lat, lon`) for routes OpenStreetMap doesn't have,
   such as trolleys and long-gone short lines. Set that segment's `map_route` to say how it was drawn (for example
   "hand-drawn (approximate)"). A segment with `map_route` = "not mapped yet" has no route; it still appears in the
@@ -89,6 +97,7 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   hand-drawn-routes.csv) and then build. `python3 tools/streets.py find "7th Avenue" "17th Street"` gives
   street-corner coordinates. Use `how = straight` for off-street stretches.
 - **places.csv**: named points used for segment ends and station locations.
+- **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).
 
 ### Sources and verification

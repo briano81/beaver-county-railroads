@@ -314,6 +314,45 @@ if os.path.exists(hd_path):
         pts.sort()
         seg_geo.setdefault(sid, []).append([[round(a, 5), round(b, 5)] for _, a, b in pts])
 
+# ---------------------------------------------------------------- poster routes
+# The exhibit poster draws whole lines (lines.csv rows with a "color"), including the stretches
+# beyond the county line, out to the neighboring towns.
+poster_line_ids = {l["line_id"] for l in lines if (l.get("color") or "").strip()}
+poster_runs = defaultdict(list)
+for w in osm:
+    if w["type"] != "way" or "geometry" not in w:
+        continue
+    lid = match_line(w)
+    if lid in poster_line_ids:
+        pts = [(p["lat"], p["lon"]) for p in w["geometry"]]
+        poster_runs[lid].append([[round(a, 5), round(b, 5)] for a, b in simplify(pts, 0.0001)])
+
+for l in lines:
+    lid = l["line_id"]
+    c = (l.get("color") or "").strip()
+    if c and not re.fullmatch(r"#[0-9a-fA-F]{6}", c):
+        warn(f"lines.csv '{lid}': color '{c}' should look like #d7191c")
+    if c and not poster_runs.get(lid):
+        warn(f"lines.csv '{lid}': has a poster color but no track was found for it")
+    if l.get("poster_letter_at"):
+        try:
+            a, b = (float(v) for v in l["poster_letter_at"].replace(",", " ").split())
+            l["poster_letter_at"] = [a, b]
+        except ValueError:
+            warn(f"lines.csv '{lid}': poster_letter_at should be 'lat lon', e.g. '40.62 -80.24'")
+            l["poster_letter_at"] = ""
+
+# towns shown on the poster
+towns = []
+if os.path.exists(os.path.join(DATA, "towns.csv")):
+    for r in read_csv("towns.csv"):
+        try:
+            r["lat"], r["lon"] = float(r["lat"]), float(r["lon"])
+        except ValueError:
+            warn(f"towns.csv '{r.get('town')}': bad lat/lon")
+            continue
+        towns.append(r)
+
 for s in segments:
     if s["segment_id"] not in seg_geo and not s.get("map_route", "").lower().startswith("not"):
         warn(f"segments.csv '{s['segment_id']}': no track was found for it on the map")
@@ -408,6 +447,8 @@ out = {
     "stations": stations,
     "county": [[round(lat, 5), round(lon, 5)] for lon, lat in county_poly],
     "rivers": river_lines,
+    "posterRoutes": poster_runs,
+    "towns": towns,
     "historicMaps": historic,
     "stories": stories,
     "warnings": warnings,

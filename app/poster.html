@@ -22,15 +22,21 @@
       body { background: #fff; }
       #stage { padding: 0; }
       #poster { box-shadow: none; width: 100%; }
-      @page { size: 24in 36in; margin: 0; }
     }
   </style>
+  <style id="page-size"></style>
 </head>
 <body>
   <div id="controls">
     <a href="index.html">← Interactive map</a>
-    <label>Year <input type="number" id="year" min="1850" max="2026" value="1895"></label>
-    <label>Color by
+    <label>Layout
+      <select id="layout">
+        <option value="exhibit">Exhibit poster (36 × 24, all lines)</option>
+        <option value="year">One year at a time (24 × 36)</option>
+      </select>
+    </label>
+    <label data-for="year">Year <input type="number" id="year" min="1850" max="2026" value="1895"></label>
+    <label data-for="year">Color by
       <select id="mode">
         <option value="operator">Railroad running the trains</option>
         <option value="owner">Railroad that owned the track</option>
@@ -47,18 +53,20 @@
         <option value="night">Night</option>
       </select>
     </label>
-    <label><input type="checkbox" id="labels" checked> Station names</label>
+    <label data-for="year"><input type="checkbox" id="labels" checked> Station names</label>
+    <label data-for="exhibit"><input type="checkbox" id="stations"> Stations</label>
     <label><input type="checkbox" id="historic"> 1895 map underneath</label>
-    <label><input type="checkbox" id="timeline" checked> Timeline</label>
+    <label data-for="year"><input type="checkbox" id="timeline" checked> Timeline</label>
     <label>Title <input type="text" id="title" value="Railroads of Beaver County"></label>
+    <label data-for="exhibit">Subtitle <input type="text" id="subtitle" value="The main lines, the short lines, and every name they went by"></label>
     <button id="download">Download SVG</button>
     <button onclick="print()">Print / PDF</button>
   </div>
   <div id="stage"><div id="poster"></div></div>
 
-  <script src="data.js?v=20261205150608"></script>
-  <script src="common.js?v=20261205150608"></script>
-  <script src="timeline.js?v=20261205150608"></script>
-  <script src="poster.js?v=20261205150608"></script>
+  <script src="data.js?v=20261213143824"></script>
+  <script src="common.js?v=20261213143824"></script>
+  <script src="timeline.js?v=20261213143824"></script>
+  <script src="poster.js?v=20261213143824"></script>
 </body>
 </html>
