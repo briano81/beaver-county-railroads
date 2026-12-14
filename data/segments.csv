@@ -8,8 +8,8 @@ ple-1,ple,Aliquippa to Monaca,Glenwillard (Allegheny Co. line),Monaca,1879,,Open
 ple-2,ple,Monaca across the Ohio to Beaver Falls,Monaca,Beaver Falls,1879,,OpenStreetMap,active,Includes the P&LE bridge over the Ohio River,Starter guess (Claude) - needs verification,no
 ple-3,ple,Beaver Falls to Wampum,Beaver Falls,Wampum,1879,,OpenStreetMap,active,,Starter guess (Claude) - needs verification,no
 yng-1,yng,Conway to Rochester (shares the Fort Wayne corridor),Conway,Rochester,1851,,OpenStreetMap,active,These tracks run beside the Fort Wayne Line,Starter guess (Claude) - needs verification,no
-yng-2,yng,Rochester to Wampum (east side of the Beaver),Rochester,Wampum,1864,,OpenStreetMap,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
-kop-1,kop,Homewood to Hoytdale,Homewood,Hoytdale,,,OpenStreetMap,active,Opening year unknown,,no
+yng-2,yng,Rochester to Wampum (east side of the Beaver),Rochester,Wampum,1884,,OpenStreetMap,active,"Kenwood to Wampum Junction opened Aug 18, 1884; the Kenwood to Rochester link was added about 1910 (under construction at the ICC valuation)","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+kop-1,kop,Homewood to Hoytdale,Homewood,Hoytdale,1863,,OpenStreetMap,active,"Homewood to New Castle opened Oct 3, 1863, if this is the New Castle & Beaver Valley line (needs checking)","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations); identification: Starter guess (Claude) - needs verification",no
 pw-1,pw,Fombell to Ellwood City,Butler Co. line (Fombell),Ellwood City,1883,,OpenStreetMap,active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
 dar-1,dar,Darlington and Cannelton to the Ohio line,Ohio state line (Darlington),Darlington,1883,,OpenStreetMap,partly active,Opening year is a placeholder,Starter guess (Claude) - needs verification,no
 ors-1,ors,Monaca to Shippingport,Monaca,Shippingport,,,OpenStreetMap,active,Built after 1895; date unknown,,no

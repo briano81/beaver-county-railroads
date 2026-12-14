@@ -42,5 +42,9 @@ orpr,Ohio River Passenger Railway,Ohio River Pass. Ry,#d9a514,,,,,Held the 1906 
 elt,East Liverpool Traction & Light,ELT&L,#e6b422,1905,1917,,selbv,,"american-rails.com, Ohio interurbans; chicagorailfan.com",
 selbv,"Steubenville, East Liverpool & Beaver Valley Traction",SEL&BV,#f2c230,1917,1939,elt,,"The ""yellow car""","american-rails.com, Ohio interurbans; chicagorailfan.com",
 wss,Woodlawn & Southern Street Railway,Woodlawn & Southern,#5f6f9f,,,,,,"Milestones Vol. 3 No. 2 (1977), 'Trolleys - Pictorial'",
-nbnc,New Brighton & New Castle Railroad,NB&NC,#7b3fa0,,,,prr,Name from the Heritage Foundation review; founding and lease dates need research,Heritage Foundation review (Dec 2026),no
+nbnc,New Brighton & New Castle Railroad,NB&NC,#7b3fa0,1881,1887,,ylp,"Incorporated Mar 24, 1881; built Kenwood to Wampum Junction 1881-1884","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+ncbv,New Castle & Beaver Valley Railroad,NC&BV,#e7298a,1862,1906,,pyaw,"Chartered Feb 6, 1862; Homewood to New Castle opened Oct 3, 1863","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+ylp,"Youngstown, Lawrence & Pittsburgh Railroad",YL&P,#9467bd,1887,1887,nbnc,pyar,"Formed June 1, 1887 from the NB&NC and the Lawrence RR; merged Aug 1, 1887","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+pyar,"Pittsburgh, Youngstown & Ashtabula Railroad",PY&A RR,#8c564b,1887,1906,ylp,pyaw,Leased to the Pennsylvania Company 1887-1905,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+pyaw,"Pittsburgh, Youngstown & Ashtabula Railway",PY&A,#a05d56,1906,,pyar,,"Formed Jan 1906; leased to the Pennsylvania Company for 999 years from July 1, 1910","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
 unknown,Unknown / needs research,?,#999999,,,,,,,

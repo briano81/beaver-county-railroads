@@ -186,22 +186,38 @@
     night: { land: "#101a23", river: "#4a90d0", casing: "#f1ece2", town: "#14202b" },
   };
   const PA_OH_LINE = -80.5194; // the Pennsylvania-Ohio / Pennsylvania-West Virginia state line
+  const GUESS_COLOR = "#b5121b"; // color of the "?" marks
 
+  // Every company that owned or ran a line, in order, with its years. Owners and the railroads that leased
+  // and ran a line are both listed. "?" marks a name or date that is still a guess (its source says "guess").
   function nameChain(lineId) {
-    const rows = D.ownership
-      .filter((o) => o.applies_to === lineId && (o.role === "operator" || o.role === "owner+operator"))
-      .sort((a, b) => (a.start_year ?? -1e4) - (b.start_year ?? -1e4));
-    const chain = [];
+    const rows = D.ownership.filter((o) => o.applies_to === lineId && o.role !== "parent company");
+    const by = new Map();
     for (const o of rows) {
-      const last = chain[chain.length - 1];
-      if (last && last.company === o.company_id) { last.end = o.end_year; continue; }
-      chain.push({ company: o.company_id, start: o.start_year, end: o.end_year });
+      const c = by.get(o.company_id) || { company: o.company_id, start: Infinity, end: -Infinity, open: false, startUnknown: false, roles: new Set(), guess: false };
+      if (o.start_year == null) c.startUnknown = true; else c.start = Math.min(c.start, o.start_year);
+      if (o.end_year == null) c.open = true; else c.end = Math.max(c.end, o.end_year);
+      c.roles.add(o.role);
+      if (!o.source || /guess/i.test(o.source)) c.guess = true;
+      by.set(o.company_id, c);
     }
-    const parents = D.ownership.filter((o) => o.applies_to === lineId && o.role === "parent company");
+    const list = [...by.values()];
+    const overlaps = (c, role) => rows.some((o) => o.company_id !== c.company && o.role === role &&
+      (o.start_year ?? -1e4) < (c.open ? 1e4 : c.end) && (o.end_year ?? 1e4) > (c.startUnknown ? -1e4 : c.start));
+    list.sort((x, y) => (x.startUnknown ? -1e4 : x.start) - (y.startUnknown ? -1e4 : y.start));
     const name = (id) => (R.companies[id] || {}).name || id;
+    const parents = D.ownership.filter((o) => o.applies_to === lineId && o.role === "parent company");
     return {
-      items: chain.map((c) => ({ years: `${c.start ?? "?"}–${c.end ?? "today"}`, name: name(c.company) })),
-      parents: parents.map((p) => `${name(p.company_id)} ${p.start_year ?? "?"}–${p.end_year ?? "today"}`),
+      items: list.map((c) => {
+        const st = c.startUnknown ? "?" : c.start, en = c.open ? "today" : c.end;
+        let tag = "";
+        if (!c.roles.has("owner+operator")) {
+          if (c.roles.has("operator") && !c.roles.has("owner") && overlaps(c, "owner")) tag = " (leased and ran it)";
+          else if (c.roles.has("owner") && !c.roles.has("operator") && overlaps(c, "operator")) tag = " (owned the track)";
+        }
+        return { years: st === en ? `${st}` : `${st}–${en}`, name: name(c.company) + tag, guess: c.guess };
+      }),
+      parents: parents.map((p) => `${name(p.company_id)} ${p.start_year ?? "?"}–${p.end_year ?? "today"}${!p.source || /guess/i.test(p.source) ? " ?" : ""}`),
     };
   }
 
@@ -225,6 +241,67 @@
     let best = pts[0], bd = 1e9;
     for (const p of pts) { const d = (p[0] - lat) ** 2 + (p[1] - lon) ** 2; if (d < bd) { bd = d; best = p; } }
     return best;
+  }
+
+  // Push each line's points away from lines placed before it wherever they run parallel and too close.
+  // Works in poster units (screen space). Crossings (lines meeting at an angle) are left alone.
+  function separateLines(items, gap) {
+    const CELL = 24, grid = new Map();
+    const key = (x, y) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)}`;
+    const addSeg = (a, b, owner) => {
+      const x0 = Math.floor(Math.min(a[0], b[0]) / CELL), x1 = Math.floor(Math.max(a[0], b[0]) / CELL);
+      const y0 = Math.floor(Math.min(a[1], b[1]) / CELL), y1 = Math.floor(Math.max(a[1], b[1]) / CELL);
+      for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) {
+        const k = `${i},${j}`;
+        if (!grid.has(k)) grid.set(k, []);
+        grid.get(k).push({ a, b, owner });
+      }
+    };
+    const densify = (run) => {
+      const out = [run[0]];
+      for (let i = 1; i < run.length; i++) {
+        const [ax, ay] = run[i - 1], [bx, by] = run[i];
+        const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 6));
+        for (let t = 1; t <= n; t++) out.push([ax + (bx - ax) * t / n, ay + (by - ay) * t / n]);
+      }
+      return out;
+    };
+    return items.map(({ l, runs }) => {
+      const out = runs.map((run) => {
+        const pts = densify(run);
+        const moved = pts.map((p, i) => {
+          const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)];
+          let dx = q[0] - o[0], dy = q[1] - o[1];
+          const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+          let [x, y] = p;
+          for (let pass = 0; pass < 3; pass++) {
+            let best = null;
+            const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
+            for (let i2 = -1; i2 <= 1; i2++) for (let j2 = -1; j2 <= 1; j2++) {
+              for (const sg of grid.get(`${cx + i2},${cy + j2}`) || []) {
+                const ex = sg.b[0] - sg.a[0], ey = sg.b[1] - sg.a[1], el = Math.hypot(ex, ey) || 1;
+                if (Math.abs((ex * dx + ey * dy) / el) < 0.8) continue; // not parallel: a crossing
+                let t = ((x - sg.a[0]) * ex + (y - sg.a[1]) * ey) / (el * el);
+                t = Math.max(0, Math.min(1, t));
+                const nx = sg.a[0] + ex * t, ny = sg.a[1] + ey * t;
+                const d = Math.hypot(x - nx, y - ny);
+                if (d < gap && (!best || d < best.d)) best = { d, nx, ny, ex: ex / el, ey: ey / el };
+              }
+            }
+            if (!best) break;
+            let ux, uy;
+            if (best.d > 0.5) { ux = (x - best.nx) / best.d; uy = (y - best.ny) / best.d; } else { ux = -best.ey; uy = best.ex; }
+            x = best.nx + ux * gap; y = best.ny + uy * gap;
+          }
+          return [x, y];
+        });
+        // smooth the nudged line a little
+        return moved.map((p, i) => i === 0 || i === moved.length - 1 ? p :
+          [(moved[i - 1][0] + 2 * p[0] + moved[i + 1][0]) / 4, (moved[i - 1][1] + 2 * p[1] + moved[i + 1][1]) / 4]);
+      });
+      for (const run of out) for (let i = 1; i < run.length; i++) addSeg(run[i - 1], run[i], l.line_id);
+      return { l, runs: out };
+    });
   }
 
   function renderExhibit() {
@@ -299,14 +376,13 @@
     rlabel("BEAVER RIVER", 40.785, -80.312, -82, 30);
     parts.push(`<path d="${county}" fill="none" stroke="${S.countyEdge}" stroke-width="5" stroke-dasharray="24 10"/>`);
 
-    // the main lines (drawn last-listed first, so line 1 sits on top where tracks share a corridor)
-    for (const l of [...posterLines].reverse()) {
-      for (const run of D.posterRoutes[l.line_id] || []) {
-        parts.push(`<path d="${path(run, P)}" fill="none" stroke="${X.casing}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
-      }
-      for (const run of D.posterRoutes[l.line_id] || []) {
-        parts.push(`<path d="${path(run, P)}" fill="none" stroke="${l.color}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`);
-      }
+    // the main lines. Where two lines run side by side (closer than a line's width), the later one in
+    // poster_order is nudged sideways so both colors show.
+    const placed = separateLines(posterLines.map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17);
+    const spath = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+    for (const { l, runs } of [...placed].reverse()) {
+      for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
+      for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${l.color}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`);
     }
 
     // stations (optional)
@@ -356,36 +432,47 @@
     const lx = mx + mapW + 80, colW = EW - EM - lx;
     const T = (x, y, t, size, opts = "") => `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${S.ink}" ${opts}>${esc(t)}</text>`;
     const heading = (t) => T(0, 54, t, 56, `font-family="${S.titleFont}" font-weight="700"`);
+    // The legend is laid out for a given width and number of columns, then scaled to fit beside the map.
+    // Two and three columns are both tried, and whichever prints larger is used.
+    const buildLegend = (colW, ncols) => {
     const L = [];
     let y = 0;
     const place = (svg, h) => { L.push(`<g transform="translate(0 ${y})">${svg}</g>`); y += h; };
+    const GAP = 60, cw = (colW - GAP * (ncols - 1)) / ncols, half = (colW - 70) / 2;
 
     // one block per main line: color swatch, name, then every company name with its years
-    const half = (colW - 70) / 2;
     const block = (l) => {
-      const out = [`<rect x="0" y="4" width="100" height="26" rx="6" fill="${l.color}" stroke="${X.casing}" stroke-width="4"/>`];
-      const nm = wrap(l.poster_name || l.name, 40, half - 125);
-      nm.forEach((ln, i) => out.push(T(125, 30 + i * 48, ln, 40, `font-weight="700"`)));
+      const out = [`<rect x="0" y="4" width="90" height="26" rx="6" fill="${l.color}" stroke="${X.casing}" stroke-width="4"/>`];
+      const nm = wrap(l.poster_name || l.name, 40, cw - 110);
+      nm.forEach((ln, i) => out.push(T(110, 30 + i * 48, ln, 40, `font-weight="700"`)));
       let by = 30 + (nm.length - 1) * 48 + 52;
       const ch = nameChain(l.line_id);
       for (const it of ch.items) {
         out.push(T(190, by, it.years, 32, `text-anchor="end" fill="${S.muted}"`));
-        for (const ln of wrap(it.name, 32, half - 210)) { out.push(T(210, by, ln, 32)); by += 40; }
+        if (it.guess) out.push(T(0, by, "?", 32, `font-weight="700" fill="${GUESS_COLOR}"`));
+        for (const ln of wrap(it.name, 32, cw - 205)) { out.push(T(205, by, ln, 32)); by += 40; }
         by += 4;
       }
-      for (const p of ch.parents) for (const ln of wrap(`controlled by ${p}`, 28, half - 210)) { out.push(T(210, by, ln, 28, `font-style="italic" fill="${S.muted}"`)); by += 38; }
+      for (const p of ch.parents) for (const ln of wrap(`controlled by ${p}`, 28, cw - 205)) { out.push(T(205, by, ln, 28, `font-style="italic" fill="${S.muted}"`)); by += 38; }
       return { svg: out.join(""), h: by + 34 };
     };
     place(heading("The railroad lines and their names through the years"), 105);
     const blocks = posterLines.map(block);
-    // split into two columns of about equal height, keeping the order
-    let bestK = 0, bestH = 1e9;
-    for (let k = 0; k <= blocks.length; k++) {
-      const h1 = blocks.slice(0, k).reduce((a, b) => a + b.h, 0), h2 = blocks.slice(k).reduce((a, b) => a + b.h, 0);
-      if (Math.max(h1, h2) < bestH) { bestH = Math.max(h1, h2); bestK = k; }
+    // split into columns of about equal height, keeping the order
+    const sum = (bs) => bs.reduce((a, b) => a + b.h, 0);
+    let best = null;
+    const tryCuts = (cuts) => {
+      const groups = []; let prev = 0;
+      for (const c of [...cuts, blocks.length]) { groups.push(blocks.slice(prev, c)); prev = c; }
+      const h = Math.max(...groups.map(sum));
+      if (!best || h < best.h) best = { h, groups };
+    };
+    for (let i = 0; i <= blocks.length; i++) {
+      if (ncols === 2) tryCuts([i]);
+      else for (let j = i; j <= blocks.length; j++) tryCuts([i, j]);
     }
     const colsvg = (bs) => { let cy = 0; return bs.map((b) => { const g = `<g transform="translate(0 ${cy})">${b.svg}</g>`; cy += b.h; return g; }).join(""); };
-    place(colsvg(blocks.slice(0, bestK)) + `<g transform="translate(${half + 70} 0)">${colsvg(blocks.slice(bestK))}</g>`, bestH + 10);
+    place(best.groups.map((g, i) => `<g transform="translate(${i * (cw + GAP)} 0)">${colsvg(g)}</g>`).join(""), best.h + 10);
 
     if (shortLines.length) {
       place(heading("Short line railroads"), 100);
@@ -396,10 +483,12 @@
         nm.forEach((ln, i) => out.push(T(105, 30 + i * 48, ln, 40, `font-weight="700"`)));
         let by = 30 + (nm.length - 1) * 48 + 48;
         const ch = nameChain(l.line_id);
-        for (const ln of wrap(ch.items.map((it) => `${it.name} ${it.years}`).join("  →  "), 32, colW - 105)) { out.push(T(105, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
+        for (const ln of wrap(ch.items.map((it) => `${it.name} ${it.years}${it.guess ? " ?" : ""}`).join("  →  "), 32, colW - 105)) { out.push(T(105, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
         place(out.join(""), by + 28);
       }
     }
+
+    place(T(0, 30, "?  = name or dates not yet confirmed (a best guess, for checking)", 30, `font-style="italic" fill="${S.muted}"`).replace(">?  =", `><tspan font-weight="700" font-style="normal" fill="${GUESS_COLOR}">?</tspan>  =`), 60);
 
     // map key, in two columns
     const keys = [
@@ -411,9 +500,22 @@
     if ($("stations").checked) keys.push([`<rect x="42" y="-8" width="16" height="16" fill="${S.stationFill}" stroke="${S.ink}" stroke-width="4"/>`, "Railroad station"]);
     const rows = Math.ceil(keys.length / 2);
     place(keys.map(([sym, label], i) => `<g transform="translate(${i < rows ? 0 : half + 70} ${20 + (i % rows) * 54})">${sym}${T(125, 11, label, 32)}</g>`).join(""), 20 + rows * 54);
+    return { L, y };
+    };
 
-    const sc = Math.min(1, boxH / y);
-    parts.push(`<g transform="translate(${lx} ${my}) scale(${sc.toFixed(3)})">${L.join("")}</g>`);
+    let chosen = null;
+    for (const ncols of [2, 3]) {
+      let sc = 1, r = null, fit = 0;
+      for (let it = 0; it < 8; it++) {
+        r = buildLegend(colW / sc, ncols);
+        fit = Math.min(sc, boxH / r.y);
+        const next = Math.min(1, boxH / r.y);
+        if (Math.abs(next - sc) < 0.005) break;
+        sc = (sc + next) / 2;
+      }
+      if (!chosen || fit > chosen.fit) chosen = { r, fit };
+    }
+    parts.push(`<g transform="translate(${lx} ${my}) scale(${chosen.fit.toFixed(3)})">${chosen.r.L.join("")}</g>`);
 
     // footer
     const stats = R.researchStats();

@@ -8,11 +8,6 @@ ftw,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
 ftw,ns,operator,1999,,Conrail split between NS and CSX,Starter guess (Claude) - needs verification,no
 yng-1,pftwc,owner+operator,1851,1869,Same corridor as the Fort Wayne Line,Starter guess (Claude) - needs verification,no
 yng-1,prr,operator,1869,1968,,Starter guess (Claude) - needs verification,no
-yng,nbnc,owner+operator,1864,1887,Builder named by the Heritage Foundation review; years are still a guess,Heritage Foundation review (Dec 2026); years: starter guess (Claude),no
-yng,prr,operator,1887,1968,,Starter guess (Claude) - needs verification,no
-yng,pc,operator,1968,1976,,Starter guess (Claude) - needs verification,no
-yng,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
-yng,ns,operator,1999,,,Starter guess (Claude) - needs verification,no
 cp,cp,owner+operator,1852,1871,,Starter guess (Claude) - needs verification,no
 cp,cp,owner,1871,1976,C&P kept ownership but leased the line to the PRR,Starter guess (Claude) - needs verification,no
 cp,prr,operator,1871,1968,Leased,Starter guess (Claude) - needs verification,no
@@ -24,7 +19,6 @@ ple,nyc,parent company,1889,1968,NYC held a controlling interest in the P&LE,Sta
 ple,csx,owner+operator,1992,,,Starter guess (Claude) - needs verification,no
 ors,ple,owner+operator,,1992,Opening date unknown,Starter guess (Claude) - needs verification,no
 ors,csx,owner+operator,1992,,,Starter guess (Claude) - needs verification,no
-kop,prr,owner+operator,,1968,Builder and opening date unknown,Starter guess (Claude) - needs verification,no
 kop,pc,operator,1968,1976,,Starter guess (Claude) - needs verification,no
 kop,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
 kop,ns,operator,1999,,,Starter guess (Claude) - needs verification,no
@@ -75,3 +69,17 @@ phi,phsr,owner+operator,1897,1927,Run by Patterson Heights residents from 1921,"
 selbv,orpr,owner+operator,1908,1917,Early owner uncertain: Ohio River Passenger Ry franchise (1906) and/or East Liverpool Traction & Light,"Milestones Vol. 13 No. 2 (1988), 'Trolly Ordinance, Boro of Glasgow'",no
 selbv,selbv,owner+operator,1917,1939,,"american-rails.com, Ohio interurbans; chicagorailfan.com",no
 wss,wss,owner+operator,,,,"Milestones Vol. 3 No. 2 (1977), 'Trolleys - Pictorial'",no
+yng,nbnc,owner,1884,1887,"Opened Aug 18, 1884","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+yng,pennco,operator,1884,1918,Ran by the Pennsylvania Company from 1884 (lease from 1887). End year is a guess,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations); end year: Starter guess (Claude) - needs verification",no
+yng,ylp,owner,1887,1887,"June 1 to Aug 1, 1887 only","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+yng,pyar,owner,1887,1906,,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+yng,pyaw,owner,1906,1976,999-year lease to the Pennsylvania Company from 1910. End year (Conrail) is a guess,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations); end year: Starter guess (Claude) - needs verification",no
+yng,prr,operator,1918,1968,When the PRR itself took over is a guess,Starter guess (Claude) - needs verification,no
+yng,pc,operator,1968,1976,,Starter guess (Claude) - needs verification,no
+yng,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
+yng,ns,operator,1999,,,Starter guess (Claude) - needs verification,no
+kop,ncbv,owner+operator,1863,1871,"Opened Oct 3, 1863. Who ran the trains before 1871 is a guess","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations); Starter guess (Claude) - needs verification",no
+kop,ncbv,owner,1871,1906,,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
+kop,pennco,operator,1871,1918,Lease to the Pennsylvania Company from 1871 comes from an unconfirmed summary; end year is a guess,Starter guess (Claude) - needs verification,no
+kop,pyaw,owner,1906,1976,End year (Conrail) is a guess,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations); end year: Starter guess (Claude) - needs verification",no
+kop,prr,operator,1918,1968,,Starter guess (Claude) - needs verification,no

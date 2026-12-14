@@ -72,7 +72,10 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   Exhibit-poster columns: `color` (fixed line color; a line with a color is drawn on the exhibit poster, beyond the
   county line too, and the interactive map's "Line" mode uses it), `poster_order`, `poster_name` (legend heading),
   `poster_letter` (short lines: shown only as a lettered circle, no track) and `poster_letter_at` ("lat lon" to
-  move the letter; blank = middle of the line).
+  move the letter; blank = middle of the line). The poster nudges lines that run side by side apart so each color
+  shows. Its legends list every owner and operator from ownership.csv (line-level rows only), and put a red "?"
+  beside any row whose `source` contains "guess" or is blank. The Heritage Foundation wants guesses marked this way
+  because a local railroad expert will review the poster.
 - **hand-drawn-routes.csv**: points (`segment_id, point_order, lat, lon`) for routes OpenStreetMap doesn't have,
   such as trolleys and long-gone short lines. Set that segment's `map_route` to say how it was drawn (for example
   "hand-drawn (approximate)"). A segment with `map_route` = "not mapped yet" has no route; it still appears in the
@@ -120,6 +123,14 @@ Never mark something verified yourself. The app shows a "Research progress" box 
 - `prr_sb`: abandoned south-bank line Georgetown–Shippingport (found in OSM, history unknown).
 Research leads: Wayne A. Cole's books (*Ghost Rails*, *Beaver Valley Railroad Company*), *Milestones* articles at
 bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&LE timetables.
+
+## East side of the Beaver / Koppel (from the ICC valuation of the PY&A, Dec 2026)
+- `yng` (east side) = New Brighton & New Castle Rail Road (inc. 1881, Kenwood–Wampum Jct opened Aug 18, 1884)
+  → Youngstown, Lawrence & Pittsburgh (1887) → Pittsburgh, Youngstown & Ashtabula RR (1887) → PY&A Ry (1906),
+  run by the Pennsylvania Company. The year the PRR itself took over (1918) and the later years are guesses.
+- `kop` (west side, Homewood north) is *probably* the New Castle & Beaver Valley RR (opened Oct 3, 1863). The
+  identification comes from OpenStreetMap notes and is unconfirmed.
+- Left off the exhibit poster: the south-bank Georgetown–Shippingport line (history unknown) and minor PRR spurs.
 
 ## Known gaps / research questions (as of Dec 2026)
 - Start dates for the Youngstown Line (PRR, east side of the Beaver), the Koppel Secondary, the P&W
