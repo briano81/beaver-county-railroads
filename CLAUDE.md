@@ -100,7 +100,7 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   hand-drawn-routes.csv) and then build. `python3 tools/streets.py find "7th Avenue" "17th Street"` gives
   street-corner coordinates. Use `how = straight` for off-street stretches.
   More poster columns in lines.csv: `poster_part_of` (a branch drawn and listed under its parent line, e.g. `ors`
-  under `ple`), `poster_area` (polygon limiting which part the poster draws), and `passenger_service` (yes/blank),
+  under `ple`), `poster_area` (polygon limiting which part the poster draws), and `passenger_service` (yes/no),
   `passenger_years`, `passenger_source` (the coach symbol in the legend; blank = treated as freight only).
 - **special-trains.csv**: notable trains marked with symbols along the track (Lincoln, Feb 14, 1861). One row per
   stretch of line; the build follows that line's track between `from_place` and `to_place`. `symbol` = star or dot.
@@ -139,6 +139,8 @@ bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&
   25:2). Hoover says the 1880 sale was to the PL&W and that the line was "at one time" the PM&C; years unresolved.
 - The exhibit legend is in chronological order (`poster_order`), as the Heritage Foundation asked. Re-check the order
   if a line's first year changes. Shippingport branch: "think it was 1956".
+- Decided by the Heritage Foundation (Dec 2026): show only Lincoln's Feb 14 trip, not the Feb 15 return; short lines
+  A-E were freight only. Get the visuals right first; then outside reviewers will check names and dates (the "?" marks).
 - Left off the exhibit poster: the south-bank Georgetown–Shippingport line (history unknown) and minor PRR spurs.
 
 ## Known gaps / research questions (as of Dec 2026)

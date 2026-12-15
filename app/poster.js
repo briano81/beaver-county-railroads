@@ -618,7 +618,7 @@
       [`<circle cx="50" cy="0" r="12" fill="${X.town}" stroke="${S.ink}" stroke-width="5"/>`, "Town"],
       [`<path d="M0 0h100" stroke="${S.muted}" stroke-width="5" stroke-dasharray="40 12 8 12"/>`, "State line"],
       [`<g transform="translate(15 -15)">${coach(S.ink, S.bg)}</g>`, "Carried passengers at some point"],
-      ["", "No coach shown: freight only, as far as we know"],
+      ["", "No coach shown: freight only"],
     ];
     if ($("stations").checked) keys.push([`<rect x="42" y="-8" width="16" height="16" fill="${S.stationFill}" stroke="${S.ink}" stroke-width="4"/>`, "Railroad station"]);
     const rows = Math.ceil(keys.length / 2);
