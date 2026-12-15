@@ -17,6 +17,7 @@ What it does:
 Only the Python standard library is used, so nothing needs installing.
 """
 import csv
+import heapq
 import json
 import math
 import os
@@ -318,14 +319,36 @@ if os.path.exists(hd_path):
 # The exhibit poster draws whole lines (lines.csv rows with a "color"), including the stretches
 # beyond the county line, out to the neighboring towns.
 poster_line_ids = {l["line_id"] for l in lines if (l.get("color") or "").strip()}
+# a branch with "poster_part_of" is drawn as part of its parent line
+poster_parent = {}
+for l in lines:
+    parent = (l.get("poster_part_of") or "").strip()
+    if parent and parent not in poster_line_ids:
+        warn(f"lines.csv '{l['line_id']}': poster_part_of '{parent}' is not a line with a color")
+    elif parent:
+        poster_parent[l["line_id"]] = parent
+track_graph = defaultdict(lambda: defaultdict(dict))  # line -> point -> {neighbor: distance}
 poster_runs = defaultdict(list)
+# "poster_area" (a polygon like match_area) limits which part of a line the poster draws
+poster_area = {l["line_id"]: parse_area(l["poster_area"], f"lines.csv '{l['line_id']}' poster_area") for l in lines if l.get("poster_area")}
 for w in osm:
     if w["type"] != "way" or "geometry" not in w:
         continue
     lid = match_line(w)
+    lid = poster_parent.get(lid, lid)
     if lid in poster_line_ids:
         pts = [(p["lat"], p["lon"]) for p in w["geometry"]]
-        poster_runs[lid].append([[round(a, 5), round(b, 5)] for a, b in simplify(pts, 0.0001)])
+        for a, b in zip(pts, pts[1:]):
+            dist = math.dist(xy(*a), xy(*b))
+            track_graph[lid][a][b] = track_graph[lid][b][a] = dist
+        run = []
+        for q in pts + [None]:
+            if q and (not poster_area.get(lid) or point_in_poly(q[1], q[0], poster_area[lid])):
+                run.append(q)
+                continue
+            if len(run) > 1:
+                poster_runs[lid].append([[round(a, 5), round(b, 5)] for a, b in simplify(run, 0.0001)])
+            run = []
 
 for l in lines:
     lid = l["line_id"]
@@ -341,6 +364,47 @@ for l in lines:
         except ValueError:
             warn(f"lines.csv '{lid}': poster_letter_at should be 'lat lon', e.g. '40.62 -80.24'")
             l["poster_letter_at"] = ""
+
+
+
+def route_along(line_id, start, end):
+    """Shortest path along a line's track between the track points nearest two places."""
+    g = track_graph[line_id]
+    if not g:
+        return None
+    a = min(g, key=lambda n: math.dist(xy(*n), xy(*start)))
+    z = min(g, key=lambda n: math.dist(xy(*n), xy(*end)))
+    best, prev, heap = {a: 0}, {}, [(0, a)]
+    while heap:
+        d, n = heapq.heappop(heap)
+        if n == z:
+            path = [z]
+            while path[-1] != a:
+                path.append(prev[path[-1]])
+            return path[::-1]
+        if d > best[n]:
+            continue
+        for m, step in g[n].items():
+            if d + step < best.get(m, 1e9):
+                best[m], prev[m] = d + step, n
+                heapq.heappush(heap, (d + step, m))
+    return None
+
+
+# notable trains marked along the track (e.g. Lincoln's inaugural train); one row per stretch of line
+special_trains = {}
+if os.path.exists(os.path.join(DATA, "special-trains.csv")):
+    for r in sorted(read_csv("special-trains.csv"), key=lambda r: (r["route_id"], float(r["step"] or 0))):
+        where = f"special-trains.csv '{r['route_id']}' step {r['step']}"
+        if r["from_place"] not in places or r["to_place"] not in places:
+            warn(f"{where}: from_place or to_place is not in places.csv")
+            continue
+        path = route_along(r["line_id"], places[r["from_place"]], places[r["to_place"]])
+        if not path:
+            warn(f"{where}: could not follow line '{r['line_id']}' between those places")
+            continue
+        t = special_trains.setdefault(r["route_id"], {k: r[k] for k in ("route_id", "name", "text", "symbol", "color", "source", "verified")} | {"steps": []})
+        t["steps"].append({"line_id": r["line_id"], "path": [[round(a, 5), round(b, 5)] for a, b in simplify(path, 0.0001)]})
 
 # towns shown on the poster
 towns = []
@@ -449,6 +513,7 @@ out = {
     "rivers": river_lines,
     "posterRoutes": poster_runs,
     "towns": towns,
+    "specialTrains": list(special_trains.values()),
     "historicMaps": historic,
     "stories": stories,
     "warnings": warnings,

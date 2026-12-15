@@ -12,7 +12,7 @@ pc,Penn Central,PC,#2f2f2f,1968,1976,prr,cr,,Starter guess (Claude) - needs veri
 cr,Conrail,CR,#5a7d9a,1976,,pc,ns,,Starter guess (Claude) - needs verification,no
 ns,Norfolk Southern,NS,#444444,1982,,cr,,,Starter guess (Claude) - needs verification,no
 csx,CSX Transportation,CSX,#13294b,1986,,,,,Starter guess (Claude) - needs verification,no
-dccr,Darlington Cannel Coal Railroad,DCC,#8c6d46,,,,pmc,Company name and dates need research,Starter guess (Claude) - needs verification,no
+dccr,Darlington Cannel Coal Railroad,DCC,#8c6d46,1852,1880,,pmc,"Chartered Mar 3, 1852","Milestones Vol. 25 No. 2, 'The Story of Darlington', Gladys L. Hoover (bcpahistory.org)",no
 pmc,"Pittsburgh, Marion & Chicago",PM&C,#9b7b52,,,dccr,plw,Company name and dates need research,Starter guess (Claude) - needs verification,no
 plw,"Pittsburgh, Lisbon & Western",PL&W,#b08d5b,,,pmc,yse,,Starter guess (Claude) - needs verification,no
 yse,Youngstown & Southeastern,Y&SE,#c4a46b,,,plw,,,Starter guess (Claude) - needs verification,no

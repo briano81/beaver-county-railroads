@@ -186,6 +186,7 @@
     night: { land: "#101a23", river: "#4a90d0", casing: "#f1ece2", town: "#14202b" },
   };
   const PA_OH_LINE = -80.5194; // the Pennsylvania-Ohio / Pennsylvania-West Virginia state line
+  const RIVER_W = 22; // width of the Ohio and Beaver rivers on the exhibit poster
   const GUESS_COLOR = "#b5121b"; // color of the "?" marks
 
   // Every company that owned or ran a line, in order, with its years. Owners and the railroads that leased
@@ -212,8 +213,8 @@
         const st = c.startUnknown ? "?" : c.start, en = c.open ? "today" : c.end;
         let tag = "";
         if (!c.roles.has("owner+operator")) {
-          if (c.roles.has("operator") && !c.roles.has("owner") && overlaps(c, "owner")) tag = " (leased and ran it)";
-          else if (c.roles.has("owner") && !c.roles.has("operator") && overlaps(c, "operator")) tag = " (owned the track)";
+          if (c.roles.has("operator") && !c.roles.has("owner") && overlaps(c, "owner")) tag = " (leased)";
+          else if (c.roles.has("owner") && !c.roles.has("operator") && overlaps(c, "operator")) tag = " (owner)";
         }
         return { years: st === en ? `${st}` : `${st}–${en}`, name: name(c.company) + tag, guess: c.guess };
       }),
@@ -245,16 +246,16 @@
 
   // Push each line's points away from lines placed before it wherever they run parallel and too close.
   // Works in poster units (screen space). Crossings (lines meeting at an angle) are left alone.
-  function separateLines(items, gap) {
+  function separateLines(items, gap, obstacles = []) {
     const CELL = 24, grid = new Map();
     const key = (x, y) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)}`;
-    const addSeg = (a, b, owner) => {
+    const addSeg = (a, b, segGap, ra, rb) => {
       const x0 = Math.floor(Math.min(a[0], b[0]) / CELL), x1 = Math.floor(Math.max(a[0], b[0]) / CELL);
       const y0 = Math.floor(Math.min(a[1], b[1]) / CELL), y1 = Math.floor(Math.max(a[1], b[1]) / CELL);
       for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) {
         const k = `${i},${j}`;
         if (!grid.has(k)) grid.set(k, []);
-        grid.get(k).push({ a, b, owner });
+        grid.get(k).push({ a, b, gap: segGap, ra, rb });
       }
     };
     const densify = (run) => {
@@ -266,7 +267,38 @@
       }
       return out;
     };
-    return items.map(({ l, runs }) => {
+    // things the lines should keep clear of (the Beaver River), each with its own clearance
+    for (const o of obstacles) for (const run of o.runs) {
+      const pts = densify(run);
+      for (let i = 1; i < pts.length; i++) addSeg(pts[i - 1], pts[i], o.gap, pts[i - 1], pts[i]);
+    }
+    const pk = (p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
+    // join track pieces that meet end to end, so a line is spaced as one continuous stretch
+    const joinRuns = (runs) => {
+      const left = runs.filter((r) => r.length > 1).map((r) => r.slice());
+      const ends = new Map();
+      for (const r of left) for (const q of [r[0], r[r.length - 1]]) ends.set(pk(q), (ends.get(pk(q)) || 0) + 1);
+      const out = [];
+      while (left.length) {
+        let cur = left.pop();
+        for (let flip = 0; flip < 2; flip++) {
+          for (;;) {
+            const tail = pk(cur[cur.length - 1]);
+            if (ends.get(tail) !== 2) break;
+            const j = left.findIndex((r) => pk(r[0]) === tail || pk(r[r.length - 1]) === tail);
+            if (j < 0) break;
+            const nx = left.splice(j, 1)[0];
+            if (pk(nx[0]) !== tail) nx.reverse();
+            cur = cur.concat(nx.slice(1));
+          }
+          cur.reverse();
+        }
+        out.push(cur);
+      }
+      return out;
+    };
+    return items.map(({ l, runs: pieces }) => {
+      const runs = joinRuns(pieces);
       const out = runs.map((run) => {
         const pts = densify(run);
         const moved = pts.map((p, i) => {
@@ -274,35 +306,67 @@
           let dx = q[0] - o[0], dy = q[1] - o[1];
           const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
           let [x, y] = p;
-          for (let pass = 0; pass < 3; pass++) {
+          for (let pass = 0; pass < 4; pass++) {
             let best = null;
             const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
             for (let i2 = -1; i2 <= 1; i2++) for (let j2 = -1; j2 <= 1; j2++) {
               for (const sg of grid.get(`${cx + i2},${cy + j2}`) || []) {
-                const ex = sg.b[0] - sg.a[0], ey = sg.b[1] - sg.a[1], el = Math.hypot(ex, ey) || 1;
-                if (Math.abs((ex * dx + ey * dy) / el) < 0.8) continue; // not parallel: a crossing
-                let t = ((x - sg.a[0]) * ex + (y - sg.a[1]) * ey) / (el * el);
-                t = Math.max(0, Math.min(1, t));
+                let ex = sg.b[0] - sg.a[0], ey = sg.b[1] - sg.a[1];
+                const el = Math.hypot(ex, ey) || 1; ex /= el; ey /= el;
+                if (Math.abs(ex * dx + ey * dy) < 0.8) continue; // not parallel: a crossing
+                const t = Math.max(0, Math.min(el, (x - sg.a[0]) * ex + (y - sg.a[1]) * ey));
                 const nx = sg.a[0] + ex * t, ny = sg.a[1] + ey * t;
                 const d = Math.hypot(x - nx, y - ny);
-                if (d < gap && (!best || d < best.d)) best = { d, nx, ny, ex: ex / el, ey: ey / el };
+                if (d >= sg.gap || (best && d >= best.d)) continue;
+                // which side of that line this one is really on
+                const rx = sg.rb[0] - sg.ra[0], ry = sg.rb[1] - sg.ra[1];
+                const side = rx * (p[1] - sg.ra[1]) - ry * (p[0] - sg.ra[0]) >= 0 ? 1 : -1;
+                best = { d, nx, ny, ux: -ey * side, uy: ex * side, gap: sg.gap };
               }
             }
             if (!best) break;
-            let ux, uy;
-            if (best.d > 0.5) { ux = (x - best.nx) / best.d; uy = (y - best.ny) / best.d; } else { ux = -best.ey; uy = best.ex; }
-            x = best.nx + ux * gap; y = best.ny + uy * gap;
+            x = best.nx + best.ux * (best.gap + 0.1); y = best.ny + best.uy * (best.gap + 0.1);
           }
           return [x, y];
         });
-        // smooth the nudged line a little
-        return moved.map((p, i) => i === 0 || i === moved.length - 1 ? p :
-          [(moved[i - 1][0] + 2 * p[0] + moved[i + 1][0]) / 4, (moved[i - 1][1] + 2 * p[1] + moved[i + 1][1]) / 4]);
+        // smooth the nudged line
+        let sm = moved;
+        for (let k = 0; k < 8; k++) sm = sm.map((p, i) => i === 0 || i === sm.length - 1 ? p :
+          [(sm[i - 1][0] + 2 * p[0] + sm[i + 1][0]) / 4, (sm[i - 1][1] + 2 * p[1] + sm[i + 1][1]) / 4]);
+        return sm;
       });
-      for (const run of out) for (let i = 1; i < run.length; i++) addSeg(run[i - 1], run[i], l.line_id);
+      // where several pieces meet at a junction, bring their ends back together
+      const meet = new Map();
+      runs.forEach((r, i) => [[r[0], 0], [r[r.length - 1], out[i].length - 1]].forEach(([q, at]) => {
+        if (!meet.has(pk(q))) meet.set(pk(q), []);
+        meet.get(pk(q)).push([i, at]);
+      }));
+      for (const g of meet.values()) if (g.length > 1) {
+        const c = [0, 1].map((d) => g.reduce((t, [i, at]) => t + out[i][at][d], 0) / g.length);
+        for (const [i, at] of g) out[i][at] = c;
+      }
+      out.forEach((run, r) => {
+        const raw = densify(runs[r]);
+        for (let i = 1; i < run.length; i++) addSeg(run[i - 1], run[i], gap, raw[i - 1], raw[i]);
+      });
       return { l, runs: out };
     });
   }
+
+  // symbols for special trains, centered on 0,0
+  function trainSymbol(kind, color, r) {
+    if (kind !== "star") return `<circle r="${r * 0.7}" fill="${color}" stroke="#fff" stroke-width="3"/>`;
+    const pts = Array.from({ length: 10 }, (_, i) => {
+      const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r;
+      return `${(q * Math.cos(a)).toFixed(1)},${(q * Math.sin(a)).toFixed(1)}`;
+    });
+    return `<polygon points="${pts.join(" ")}" fill="${color}" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"/>`;
+  }
+
+  // a small passenger coach, 70 wide and 32 high
+  const coach = (ink, paper) => `<rect x="0" y="0" width="70" height="24" rx="5" fill="${ink}"/>` +
+    [7, 22, 37, 52].map((x) => `<rect x="${x}" y="5" width="11" height="9" fill="${paper}"/>`).join("") +
+    [14, 56].map((x) => `<circle cx="${x}" cy="26" r="6" fill="${ink}"/>`).join("");
 
   function renderExhibit() {
     const EW = 3600, EH = 2400, EM = 110;
@@ -365,7 +429,7 @@
     for (const [name, runs] of Object.entries(D.rivers)) {
       const big = /Ohio|Beaver River/.test(name);
       for (const r of runs) {
-        parts.push(`<path d="${path(r, P)}" fill="none" stroke="${X.river}" stroke-width="${big ? 20 : 5}" stroke-linecap="round" stroke-linejoin="round" opacity="${big ? 1 : 0.85}"/>`);
+        parts.push(`<path d="${path(r, P)}" fill="none" stroke="${X.river}" stroke-width="${big ? RIVER_W : 5}" stroke-linecap="round" stroke-linejoin="round" opacity="${big ? 1 : 0.85}"/>`);
       }
     }
     const rlabel = (txt, lat, lon, rot, size) => {
@@ -376,9 +440,10 @@
     rlabel("BEAVER RIVER", 40.785, -80.312, -82, 30);
     parts.push(`<path d="${county}" fill="none" stroke="${S.countyEdge}" stroke-width="5" stroke-dasharray="24 10"/>`);
 
-    // the main lines. Where two lines run side by side (closer than a line's width), the later one in
-    // poster_order is nudged sideways so both colors show.
-    const placed = separateLines(posterLines.map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17);
+    // the main lines. Where two lines run side by side (closer than a line's width), the later one is
+    // nudged sideways so both colors show. The P&LE goes first because it hugs the river bank.
+    const placed = separateLines([...posterLines].sort((a, b) => (b.line_id === "ple") - (a.line_id === "ple")).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
+      [{ runs: (D.rivers["Beaver River"] || []).map((r) => r.map((p) => P(p[0], p[1]))), gap: RIVER_W / 2 + 9 }]);
     const spath = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
     for (const { l, runs } of [...placed].reverse()) {
       for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -391,6 +456,36 @@
         if (st.lat == null || !(R.lines[st.line_id] || {}).color) continue;
         const [x, y] = P(st.lat, st.lon);
         parts.push(`<rect x="${x - 8}" y="${y - 8}" width="16" height="16" fill="${S.stationFill}" stroke="${S.ink}" stroke-width="4"/>`);
+      }
+    }
+
+    // special trains: symbols spaced along the line as drawn, skipping spots where a town marker sits
+    const townPts = towns.map((t) => P(t.lat, t.lon));
+    const underLabel = ([x, y]) => towns.some((t, i) => {
+      const fs = t.size === "large" ? 40 : 30, wd = t.town.length * fs * 0.6 + 14, [tx, ty] = townPts[i];
+      const pos = t.label_position || "right", cy = pos === "above" ? ty - 32 : pos === "below" ? ty + 36 : ty;
+      const x0 = pos === "left" ? tx - 20 - wd : pos === "right" ? tx + 10 : tx - wd / 2;
+      return x > x0 - 14 && x < x0 + wd + 14 && Math.abs(y - cy) < fs / 2 + 12;
+    });
+    const trains = D.specialTrains || [];
+    for (const tr of trains) {
+      let since = 40;
+      for (const step of tr.steps) {
+        const runs = (placed.find((x) => x.l.line_id === step.line_id) || { runs: [] }).runs;
+        const pts = step.path.map((p) => P(p[0], p[1]));
+        for (let i = 1; i < pts.length; i++) {
+          const [a, b] = [pts[i - 1], pts[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          for (let at = 0; at < len; at += 4) {
+            since += 4;
+            if (since < 62) continue;
+            const x = a[0] + (b[0] - a[0]) * at / len, y = a[1] + (b[1] - a[1]) * at / len;
+            let best = [x, y], bd = 40;
+            for (const run of runs) for (const q of run) { const d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = q; } }
+            if (townPts.some((t) => Math.hypot(t[0] - best[0], t[1] - best[1]) < 30) || underLabel(best)) continue;
+            parts.push(`<g transform="translate(${best[0].toFixed(1)} ${best[1].toFixed(1)})">${trainSymbol(tr.symbol, tr.color, 15)}</g>`);
+            since = 0;
+          }
+        }
       }
     }
 
@@ -447,6 +542,13 @@
       nm.forEach((ln, i) => out.push(T(110, 30 + i * 48, ln, 40, `font-weight="700"`)));
       let by = 30 + (nm.length - 1) * 48 + 52;
       const ch = nameChain(l.line_id);
+      const isGuess = (src) => !src || /guess/i.test(src);
+      const mark = () => out.push(T(0, by, "?", 32, `font-weight="700" fill="${GUESS_COLOR}"`));
+      if (R.isYes(l.passenger_service)) {
+        out.push(`<g transform="translate(120 ${by - 25})">${coach(S.ink, S.bg)}</g>`, T(205, by, `Passenger trains${l.passenger_years ? " " + l.passenger_years : ""}`, 32, `font-style="italic"`));
+        if (isGuess(l.passenger_source)) mark();
+        by += 46;
+      }
       for (const it of ch.items) {
         out.push(T(190, by, it.years, 32, `text-anchor="end" fill="${S.muted}"`));
         if (it.guess) out.push(T(0, by, "?", 32, `font-weight="700" fill="${GUESS_COLOR}"`));
@@ -454,6 +556,11 @@
         by += 4;
       }
       for (const p of ch.parents) for (const ln of wrap(`controlled by ${p}`, 28, cw - 205)) { out.push(T(205, by, ln, 28, `font-style="italic" fill="${S.muted}"`)); by += 38; }
+      for (const b of D.lines.filter((x) => x.poster_part_of === l.line_id)) {
+        const sg = D.segments.find((x) => x.line_id === b.line_id) || {};
+        if (isGuess(sg.source)) mark();
+        for (const ln of wrap(`${b.poster_name || b.name}${sg.opened ? `, opened ${sg.opened}` : ""}`, 32, cw - 205)) { out.push(T(205, by, ln, 32)); by += 40; }
+      }
       return { svg: out.join(""), h: by + 34 };
     };
     place(heading("The railroad lines and their names through the years"), 105);
@@ -476,19 +583,33 @@
 
     if (shortLines.length) {
       place(heading("Short line railroads"), 100);
-      for (const l of shortLines) {
+      const cells = shortLines.map((l) => {
         const out = [`<circle cx="36" cy="16" r="32" fill="${S.bg}" stroke="${S.ink}" stroke-width="5"/>`,
           T(36, 32, l.poster_letter, 44, `text-anchor="middle" font-weight="700" font-family="${S.titleFont}"`)];
-        const nm = wrap(l.poster_name || l.name, 40, colW - 105);
+        const nm = wrap(l.poster_name || l.name, 40, half - 105);
         nm.forEach((ln, i) => out.push(T(105, 30 + i * 48, ln, 40, `font-weight="700"`)));
         let by = 30 + (nm.length - 1) * 48 + 48;
         const ch = nameChain(l.line_id);
-        for (const ln of wrap(ch.items.map((it) => `${it.name} ${it.years}${it.guess ? " ?" : ""}`).join("  →  "), 32, colW - 105)) { out.push(T(105, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
-        place(out.join(""), by + 28);
+        for (const ln of wrap(ch.items.map((it) => `${it.name} ${it.years}${it.guess ? " ?" : ""}`).join("  →  "), 32, half - 105)) { out.push(T(105, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
+        return { svg: out.join(""), h: by + 28 };
+      });
+      const n = Math.ceil(cells.length / 2), colA = cells.slice(0, n), colB = cells.slice(n);
+      place(`${colsvg(colA)}<g transform="translate(${half + 70} 0)">${colsvg(colB)}</g>`, Math.max(sum(colA), sum(colB)));
+    }
+
+    if (trains.length) {
+      place(heading("Special trains"), 100);
+      for (const tr of trains) {
+        const out = [0, 1, 2].map((i) => `<g transform="translate(${14 + i * 34} 18)">${trainSymbol(tr.symbol, tr.color, 15)}</g>`);
+        out.push(T(125, 30, tr.name, 40, `font-weight="700"`));
+        let by = 76;
+        for (const ln of wrap(tr.text, 32, colW - 125)) { out.push(T(125, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
+        place(out.join(""), by + 10);
       }
     }
 
-    place(T(0, 30, "?  = name or dates not yet confirmed (a best guess, for checking)", 30, `font-style="italic" fill="${S.muted}"`).replace(">?  =", `><tspan font-weight="700" font-style="normal" fill="${GUESS_COLOR}">?</tspan>  =`), 60);
+    place(T(0, 30, "?  = name or dates not yet confirmed (a best guess, for checking)", 30, `font-style="italic" fill="${S.muted}"`).replace(">?  =", `><tspan font-weight="700" font-style="normal" fill="${GUESS_COLOR}">?</tspan>  =`), 44);
+    place(T(0, 30, "(leased) = rented the line and ran its trains     (owner) = owned the track while another company ran the trains", 30, `font-style="italic" fill="${S.muted}"`), 60);
 
     // map key, in two columns
     const keys = [
@@ -496,6 +617,8 @@
       [`<path d="M0 0h100" stroke="${S.countyEdge}" stroke-width="5" stroke-dasharray="24 10"/>`, "Beaver County line"],
       [`<circle cx="50" cy="0" r="12" fill="${X.town}" stroke="${S.ink}" stroke-width="5"/>`, "Town"],
       [`<path d="M0 0h100" stroke="${S.muted}" stroke-width="5" stroke-dasharray="40 12 8 12"/>`, "State line"],
+      [`<g transform="translate(15 -15)">${coach(S.ink, S.bg)}</g>`, "Carried passengers at some point"],
+      ["", "No coach shown: freight only, as far as we know"],
     ];
     if ($("stations").checked) keys.push([`<rect x="42" y="-8" width="16" height="16" fill="${S.stationFill}" stroke="${S.ink}" stroke-width="4"/>`, "Railroad station"]);
     const rows = Math.ceil(keys.length / 2);

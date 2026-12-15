@@ -99,6 +99,11 @@ donor information, etc.). Ask first if a photo or document might have copyright 
 - **street-routes.csv**: waypoints for routes that followed streets. Run `python3 tools/streets.py trace` (it fills
   hand-drawn-routes.csv) and then build. `python3 tools/streets.py find "7th Avenue" "17th Street"` gives
   street-corner coordinates. Use `how = straight` for off-street stretches.
+  More poster columns in lines.csv: `poster_part_of` (a branch drawn and listed under its parent line, e.g. `ors`
+  under `ple`), `poster_area` (polygon limiting which part the poster draws), and `passenger_service` (yes/blank),
+  `passenger_years`, `passenger_source` (the coach symbol in the legend; blank = treated as freight only).
+- **special-trains.csv**: notable trains marked with symbols along the track (Lincoln, Feb 14, 1861). One row per
+  stretch of line; the build follows that line's track between `from_place` and `to_place`. `symbol` = star or dot.
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).
@@ -130,6 +135,10 @@ bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&
   run by the Pennsylvania Company. The year the PRR itself took over (1918) and the later years are guesses.
 - `kop` (west side, Homewood north) is *probably* the New Castle & Beaver Valley RR (opened Oct 3, 1863). The
   identification comes from OpenStreetMap notes and is unconfirmed.
+- Darlington line: chartered Mar 3, 1852, completed 1855, sold 1880, passenger trains until 1930 (Hoover, Milestones
+  25:2). Hoover says the 1880 sale was to the PL&W and that the line was "at one time" the PM&C; years unresolved.
+- The exhibit legend is in chronological order (`poster_order`), as the Heritage Foundation asked. Re-check the order
+  if a line's first year changes. Shippingport branch: "think it was 1956".
 - Left off the exhibit poster: the south-bank Georgetown–Shippingport line (history unknown) and minor PRR spurs.
 
 ## Known gaps / research questions (as of Dec 2026)

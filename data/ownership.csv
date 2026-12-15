@@ -17,7 +17,7 @@ cp,ns,operator,1999,,,Starter guess (Claude) - needs verification,no
 ple,ple,owner+operator,1879,1992,,Starter guess (Claude) - needs verification,no
 ple,nyc,parent company,1889,1968,NYC held a controlling interest in the P&LE,Starter guess (Claude) - needs verification,no
 ple,csx,owner+operator,1992,,,Starter guess (Claude) - needs verification,no
-ors,ple,owner+operator,,1992,Opening date unknown,Starter guess (Claude) - needs verification,no
+ors,ple,owner+operator,1956,1992,Opening year from memory,Heritage Foundation review (Dec 2026); year is a best guess,no
 ors,csx,owner+operator,1992,,,Starter guess (Claude) - needs verification,no
 kop,pc,operator,1968,1976,,Starter guess (Claude) - needs verification,no
 kop,cr,owner+operator,1976,1999,,Starter guess (Claude) - needs verification,no
@@ -26,8 +26,8 @@ pw,pw,owner+operator,1883,1902,Narrow gauge at first,Starter guess (Claude) - ne
 pw,bo,operator,1902,1987,B&O control; exact year needs research,Starter guess (Claude) - needs verification,no
 pw,csx,owner+operator,1987,1988,,Starter guess (Claude) - needs verification,no
 pw,bp,operator,1988,,,Starter guess (Claude) - needs verification,no
-dar,dccr,owner+operator,1883,1888,,Starter guess (Claude) - needs verification,no
-dar,pmc,owner+operator,1888,1911,,Starter guess (Claude) - needs verification,no
+dar,dccr,owner+operator,1855,1880,"Chartered 1852, completed 1855. Creditors (the Economite Society) ran it until selling in 1880","Milestones Vol. 25 No. 2, 'The Story of Darlington', Gladys L. Hoover (bcpahistory.org)",no
+dar,pmc,owner+operator,1880,1911,"Hoover says the 1880 sale was to the Pittsburgh, Lisbon & Western and that the line was ""at one time"" the PM&C; years are a guess",Starter guess (Claude) - needs verification,no
 dar,plw,owner+operator,1911,1962,,Starter guess (Claude) - needs verification,no
 dar,yse,owner+operator,1962,,,Starter guess (Claude) - needs verification,no
 prr_br,prr,owner+operator,,,,Starter guess (Claude) - needs verification,no

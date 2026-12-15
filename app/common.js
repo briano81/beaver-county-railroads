@@ -94,6 +94,7 @@
   function lineColor(line_id) {
     const i = D.lines.findIndex((l) => l.line_id === line_id);
     if (i >= 0 && D.lines[i].color) return D.lines[i].color; // fixed exhibit color from lines.csv
+    if (i >= 0 && D.lines[i].poster_part_of) return lineColor(D.lines[i].poster_part_of); // a branch matches its parent
     return LINE_PALETTE[i % LINE_PALETTE.length];
   }
 
