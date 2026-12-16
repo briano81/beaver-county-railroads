@@ -130,7 +130,7 @@ Research leads: Wayne A. Cole's books (*Ghost Rails*, *Beaver Valley Railroad Co
 bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&LE timetables.
 
 ## East side of the Beaver / Koppel (from the ICC valuation of the PY&A, Dec 2026)
-- `yng` (east side) = New Brighton & New Castle Rail Road (inc. 1881, Kenwood–Wampum Jct opened Aug 18, 1884)
+- `yng` (east side) = New Brighton & New Castle Railroad (inc. 1881, Kenwood–Wampum Jct opened Aug 18, 1884)
   → Youngstown, Lawrence & Pittsburgh (1887) → Pittsburgh, Youngstown & Ashtabula RR (1887) → PY&A Ry (1906),
   run by the Pennsylvania Company. The year the PRR itself took over (1918) and the later years are guesses.
 - `kop` (west side, Homewood north) is *probably* the New Castle & Beaver Valley RR (opened Oct 3, 1863). The

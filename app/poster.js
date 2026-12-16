@@ -443,7 +443,7 @@
     // the main lines. Where two lines run side by side (closer than a line's width), the later one is
     // nudged sideways so both colors show. The P&LE goes first because it hugs the river bank.
     const placed = separateLines([...posterLines].sort((a, b) => (b.line_id === "ple") - (a.line_id === "ple")).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
-      [{ runs: (D.rivers["Beaver River"] || []).map((r) => r.map((p) => P(p[0], p[1]))), gap: RIVER_W / 2 + 9 }]);
+      ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => P(p[0], p[1]))), gap: RIVER_W / 2 + 9 })));
     const spath = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
     for (const { l, runs } of [...placed].reverse()) {
       for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -459,33 +459,44 @@
       }
     }
 
-    // special trains: symbols spaced along the line as drawn, skipping spots where a town marker sits
+    // special trains: symbols along the route
     const townPts = towns.map((t) => P(t.lat, t.lon));
     const underLabel = ([x, y]) => towns.some((t, i) => {
-      const fs = t.size === "large" ? 40 : 30, wd = t.town.length * fs * 0.6 + 14, [tx, ty] = townPts[i];
-      const pos = t.label_position || "right", cy = pos === "above" ? ty - 32 : pos === "below" ? ty + 36 : ty;
-      const x0 = pos === "left" ? tx - 20 - wd : pos === "right" ? tx + 10 : tx - wd / 2;
-      return x > x0 - 14 && x < x0 + wd + 14 && Math.abs(y - cy) < fs / 2 + 12;
+      const fs = t.size === "large" ? 40 : 30, wd = t.town.length * fs * 0.52, [tx, ty] = townPts[i];
+      const pos = t.label_position || "right", cy = pos === "above" ? ty - 23 : pos === "below" ? ty + 23 + fs * 0.8 : ty + fs * 0.35;
+      const off = (t.size === "large" ? 13 : 9) + 10, x0 = pos === "left" ? tx - off - wd : pos === "right" ? tx + off : tx - wd / 2;
+      return x > x0 - 6 && x < x0 + wd + 2 && y > cy - fs * 0.75 - 10 && y < cy + fs * 0.2 + 10;
     });
     const trains = D.specialTrains || [];
+    // Stars are spaced evenly along the route as drawn. Where a star would land on a town's dot or name it is
+    // left out, but the rest keep the same even spacing.
+    const STAR_GAP = 64;
     for (const tr of trains) {
-      let since = 40;
+      const drawn = [];
       for (const step of tr.steps) {
         const runs = (placed.find((x) => x.l.line_id === step.line_id) || { runs: [] }).runs;
         const pts = step.path.map((p) => P(p[0], p[1]));
         for (let i = 1; i < pts.length; i++) {
           const [a, b] = [pts[i - 1], pts[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-          for (let at = 0; at < len; at += 4) {
-            since += 4;
-            if (since < 62) continue;
+          for (let at = 0; at < len; at += 3) {
             const x = a[0] + (b[0] - a[0]) * at / len, y = a[1] + (b[1] - a[1]) * at / len;
             let best = [x, y], bd = 40;
             for (const run of runs) for (const q of run) { const d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = q; } }
-            if (townPts.some((t) => Math.hypot(t[0] - best[0], t[1] - best[1]) < 30) || underLabel(best)) continue;
-            parts.push(`<g transform="translate(${best[0].toFixed(1)} ${best[1].toFixed(1)})">${trainSymbol(tr.symbol, tr.color, 15)}</g>`);
-            since = 0;
+            const last = drawn[drawn.length - 1];
+            if (!last || Math.hypot(best[0] - last[0], best[1] - last[1]) > 0.5) drawn.push(best);
           }
         }
+      }
+      let next = STAR_GAP / 2, walked = 0;
+      for (let i = 1; i < drawn.length; i++) {
+        const [a, b] = [drawn[i - 1], drawn[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        while (walked + len >= next) {
+          const t = (next - walked) / len, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          next += STAR_GAP;
+          if (townPts.some((tp) => Math.hypot(tp[0] - q[0], tp[1] - q[1]) < 28) || underLabel(q)) continue;
+          parts.push(`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})">${trainSymbol(tr.symbol, tr.color, 15)}</g>`);
+        }
+        walked += len;
       }
     }
 
