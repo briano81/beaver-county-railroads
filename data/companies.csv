@@ -32,7 +32,7 @@ pennco,Pennsylvania Company (PRR subsidiary),Penna. Co.,#9c2a2a,,,,,PRR subsidia
 mtc,Midland Terminal Company,Midland Terminal,#4f7f8f,,2003,,,Ran the Midland mill railroad before 2003; dates need research,"Progressive Railroading, 25 Apr 2003; american-rails.com",
 pswr,Pennsylvania Southwestern Railroad (Watco),PSWR,#2f8f8f,2003,,,,"Watco took over April 1, 2003","Progressive Railroading, 25 Apr 2003; american-rails.com",
 bvsr,Beaver Valley Street Railway,BV Street Ry,#9c6b30,1884,1891,,bvt,Horsecars from 1885,"Milestones Vol. 26 No. 1 (2001), 'The Trolley Trail' (James T. Reidel series)",
-bvt,Beaver Valley Traction Company,BVT,#1f6f8b,1891,1937,,bvmc,"Chartered June 29, 1891; absorbed the earlier street railways","Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",
+bvt,Beaver Valley Traction Company,BVT,#1f6f8b,1891,1939,,bvmc,"Chartered June 29, 1891; absorbed the earlier street railways","Heritage Foundation (Dec 2026); Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",
 bvmc,Beaver Valley Motor Coach Company,BV Motor Coach,#777777,1924,,bvt,,Buses that replaced the trolleys,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",
 bvesr,Beaver & Vanport Electric Street Railway,B&V Electric,#4c9a9a,,,,,Working agreement with BVT about 1898,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",
 pesr,People's Electric Street Railway,People's,#8e5aa8,,1900,,bvt,,"Milestones Vol. 21 No. 4 (1996), 'Beaver Valley Traction Company' (from the Beaver Falls Centennial Book, 1968)",
@@ -41,7 +41,7 @@ phsr,Patterson Heights Street Railway (incline),Incline Co.,#6a8d2f,1895,1927,,,
 orpr,Ohio River Passenger Railway,Ohio River Pass. Ry,#d9a514,,,,,Held the 1906 Glasgow franchise; link to the later lines needs research,"Milestones Vol. 13 No. 2 (1988), 'Trolly Ordinance, Boro of Glasgow'",
 elt,East Liverpool Traction & Light,ELT&L,#e6b422,1905,1917,,selbv,,"american-rails.com, Ohio interurbans; chicagorailfan.com",
 selbv,"Steubenville, East Liverpool & Beaver Valley Traction",SEL&BV,#f2c230,1917,1939,elt,,"The ""yellow car""","american-rails.com, Ohio interurbans; chicagorailfan.com",
-wss,Woodlawn & Southern Street Railway,Woodlawn & Southern,#5f6f9f,,,,,,"Milestones Vol. 3 No. 2 (1977), 'Trolleys - Pictorial'",
+wss,Woodlawn & Southern Railway,Woodlawn & Southern,#5f6f9f,,,,,,"Milestones Vol. 3 No. 2 (1977), 'Trolleys - Pictorial'",
 nbnc,New Brighton & New Castle Railroad,NB&NC,#7b3fa0,1881,1887,,ylp,"Incorporated Mar 24, 1881; built Kenwood to Wampum Junction 1881-1884","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
 ncbv,New Castle & Beaver Valley Railroad,NC&BV,#e7298a,1862,1906,,pyaw,"Chartered Feb 6, 1862; Homewood to New Castle opened Oct 3, 1863","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no
 ylp,"Youngstown, Lawrence & Pittsburgh Railroad",YL&P,#9467bd,1887,1887,nbnc,pyar,"Formed June 1, 1887 from the NB&NC and the Lawrence RR; merged Aug 1, 1887","ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations)",no

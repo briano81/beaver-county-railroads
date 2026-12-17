@@ -1,0 +1,3 @@
+landmark_id,network,name,lat,lon,symbol,label_position,legend_text,source,verified
+junction_park,trolley,Junction Park,40.71350,-80.29600,park,right,"Trolley amusement park run by the Beaver Valley Traction Company, between Rochester and New Brighton where its lines met. Location is approximate.",Heritage Foundation (Dec 2026); location a guess,no
+bvt_power,trolley,BVT power plant,40.71250,-80.30350,power,left,"The Beaver Valley Traction Company's power plant, beside Junction Park, made the electricity for the trolleys. Location is approximate.",Heritage Foundation (Dec 2026); location a guess,no

@@ -29,6 +29,9 @@
     stations: ALL.stations.filter((s) => lineIds.has(s.line_id)),
     ownership: ALL.ownership.filter((o) => lineIds.has(o.applies_to) || segIds.has(o.applies_to)),
     stories: (ALL.stories || []).filter((s) => (s.network || "railroad") === NETWORK),
+    yards: (ALL.yards || []).filter((y) => (y.network || "railroad") === NETWORK),
+    landmarks: (ALL.landmarks || []).filter((m) => (m.network || "railroad") === NETWORK),
+    specialTrains: (ALL.specialTrains || []).filter((t) => t.steps.every((st) => lineIds.has(st.line_id))),
   });
 
   const companies = Object.fromEntries(D.companies.map((c) => [c.company_id, c]));

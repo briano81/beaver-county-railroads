@@ -301,29 +301,44 @@
       const runs = joinRuns(pieces);
       const out = runs.map((run) => {
         const pts = densify(run);
-        const moved = pts.map((p, i) => {
+        const dirAt = (i) => {
           const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)];
-          let dx = q[0] - o[0], dy = q[1] - o[1];
-          const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+          const dx = q[0] - o[0], dy = q[1] - o[1], dl = Math.hypot(dx, dy) || 1;
+          return [dx / dl, dy / dl];
+        };
+        // the nearest parallel line closer than its gap. "own" is the side this line is really on, measured
+        // against this line's own direction; where the two lines share the very same route (no real side),
+        // own is null and the run's usual side ("pref") is used, so the line doesn't flip back and forth.
+        const nearest = (x, y, dx, dy, p, pref) => {
+          let best = null;
+          const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
+          for (let i2 = -1; i2 <= 1; i2++) for (let j2 = -1; j2 <= 1; j2++) {
+            for (const sg of grid.get(`${cx + i2},${cy + j2}`) || []) {
+              let ex = sg.b[0] - sg.a[0], ey = sg.b[1] - sg.a[1];
+              const el = Math.hypot(ex, ey) || 1; ex /= el; ey /= el;
+              const dot = ex * dx + ey * dy;
+              if (Math.abs(dot) < 0.8) continue; // not parallel: a crossing
+              const t = Math.max(0, Math.min(el, (x - sg.a[0]) * ex + (y - sg.a[1]) * ey));
+              const nx = sg.a[0] + ex * t, ny = sg.a[1] + ey * t;
+              const d = Math.hypot(x - nx, y - ny);
+              if (d >= sg.gap || (best && d >= best.d)) continue;
+              const rx = sg.rb[0] - sg.ra[0], ry = sg.rb[1] - sg.ra[1], rl = Math.hypot(rx, ry) || 1;
+              const cross = (rx * (p[1] - sg.ra[1]) - ry * (p[0] - sg.ra[0])) / rl;
+              const own = Math.abs(cross) < 1.5 ? null : (cross >= 0 ? 1 : -1) * Math.sign(dot);
+              const side = (own ?? pref ?? 1) * Math.sign(dot);
+              best = { d, nx, ny, ux: -ey * side, uy: ex * side, gap: sg.gap, own };
+            }
+          }
+          return best;
+        };
+        let vote = 0;
+        pts.forEach((p, i) => { const [dx, dy] = dirAt(i); const b = nearest(p[0], p[1], dx, dy, p, null); if (b && b.own) vote += b.own; });
+        const pref = vote < 0 ? -1 : 1;
+        const moved = pts.map((p, i) => {
+          const [dx, dy] = dirAt(i);
           let [x, y] = p;
           for (let pass = 0; pass < 4; pass++) {
-            let best = null;
-            const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
-            for (let i2 = -1; i2 <= 1; i2++) for (let j2 = -1; j2 <= 1; j2++) {
-              for (const sg of grid.get(`${cx + i2},${cy + j2}`) || []) {
-                let ex = sg.b[0] - sg.a[0], ey = sg.b[1] - sg.a[1];
-                const el = Math.hypot(ex, ey) || 1; ex /= el; ey /= el;
-                if (Math.abs(ex * dx + ey * dy) < 0.8) continue; // not parallel: a crossing
-                const t = Math.max(0, Math.min(el, (x - sg.a[0]) * ex + (y - sg.a[1]) * ey));
-                const nx = sg.a[0] + ex * t, ny = sg.a[1] + ey * t;
-                const d = Math.hypot(x - nx, y - ny);
-                if (d >= sg.gap || (best && d >= best.d)) continue;
-                // which side of that line this one is really on
-                const rx = sg.rb[0] - sg.ra[0], ry = sg.rb[1] - sg.ra[1];
-                const side = rx * (p[1] - sg.ra[1]) - ry * (p[0] - sg.ra[0]) >= 0 ? 1 : -1;
-                best = { d, nx, ny, ux: -ey * side, uy: ex * side, gap: sg.gap };
-              }
-            }
+            const best = nearest(x, y, dx, dy, p, pref);
             if (!best) break;
             x = best.nx + best.ux * (best.gap + 0.1); y = best.ny + best.uy * (best.gap + 0.1);
           }
@@ -368,6 +383,12 @@
     [7, 22, 37, 52].map((x) => `<rect x="${x}" y="5" width="11" height="9" fill="${paper}"/>`).join("") +
     [14, 56].map((x) => `<circle cx="${x}" cy="26" r="6" fill="${ink}"/>`).join("");
 
+  // map symbols for landmarks.csv: park (a tree) and power (a lightning bolt)
+  function landmarkSymbol(kind, S) {
+    if (kind === "power") return `<rect x="-20" y="-20" width="40" height="40" rx="6" fill="${S.ink}"/><path d="M4 -15L-9 3h8l-4 13 13 -19h-8z" fill="#f2c500"/>`;
+    return `<circle r="21" fill="#4f8a3a" stroke="${S.ink}" stroke-width="5"/><path d="M0 -13L-10 5h20z" fill="#e9f2d8"/><rect x="-2.5" y="5" width="5" height="8" fill="#e9f2d8"/>`;
+  }
+
   function renderExhibit() {
     const EW = 3600, EH = 2400, EM = 110;
     const S = STYLES[$("style").value];
@@ -375,9 +396,14 @@
     const parts = [];
     const font = S.font;
 
+    const trolley = R.NETWORK === "trolley";
     const posterLines = D.lines.filter((l) => l.color).sort((a, b) => (+a.poster_order || 99) - (+b.poster_order || 99));
     const shortLines = D.lines.filter((l) => l.poster_letter).sort((a, b) => a.poster_letter.localeCompare(b.poster_letter));
-    const towns = (D.towns || []).filter((t) => R.isYes(t.show_on_poster));
+    // the trolley poster can show extra towns (column show_on_trolley_poster; blank = same as show_on_poster)
+    const showTown = (t) => R.isYes(trolley && t.show_on_trolley_poster ? t.show_on_trolley_poster : t.show_on_poster);
+    const towns = (D.towns || []).filter(showTown);
+    // an enlarged map of the busiest area, drawn beside the legend
+    const INSET = trolley ? { s: 40.674, n: 40.795, w: -80.349, e: -80.243, title: "Beaver Falls, New Brighton and Rochester, enlarged" } : null;
 
     // map extent: the county plus every town shown
     const pts = D.county.concat(towns.map((t) => [t.lat, t.lon]));
@@ -442,7 +468,8 @@
 
     // the main lines. Where two lines run side by side (closer than a line's width), the later one is
     // nudged sideways so both colors show. The P&LE goes first because it hugs the river bank.
-    const placed = separateLines([...posterLines].sort((a, b) => (b.line_id === "ple") - (a.line_id === "ple")).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
+    const rank = (l) => (l.line_id === "ple" ? 0 : l.poster_legacy_of ? 2 : 1);
+    const placed = separateLines([...posterLines].sort((a, b) => rank(a) - rank(b)).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
       ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => P(p[0], p[1]))), gap: RIVER_W / 2 + 9 })));
     const spath = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
     // railroad yards: the yard's own tracks drawn as a broad band, under the main lines
@@ -453,9 +480,11 @@
       for (const d of ds) parts.push(`<path d="${d}" fill="none" stroke="${YARD.fill}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`);
       for (const d of ds) parts.push(`<path d="${d}" fill="none" stroke="${S.bg}" stroke-width="2" opacity="0.6"/>`);
     }
+    // earlier (legacy) lines are drawn a little thinner, beside the line that took them over
     for (const { l, runs } of [...placed].reverse()) {
-      for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
-      for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${l.color}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`);
+      const [cw, lw] = l.poster_legacy_of ? [13, 8] : [16, 10];
+      for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="${cw}" stroke-linecap="round" stroke-linejoin="round"/>`);
+      for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${l.color}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`);
     }
 
     // stations (optional)
@@ -533,6 +562,19 @@
       parts.push(`<text x="${onLeft ? left - 26 : right + 26}" y="${cy + 12}" text-anchor="${onLeft ? "end" : "start"}" font-family="${S.titleFont}" font-size="34" font-weight="700" letter-spacing="3" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(yd.name.toUpperCase())}</text>`);
     }
 
+    if (INSET) {
+      const [ax, ay] = P(INSET.n, INSET.w), [bx, by] = P(INSET.s, INSET.e);
+      parts.push(`<rect x="${ax}" y="${ay}" width="${bx - ax}" height="${by - ay}" fill="none" stroke="${S.ink}" stroke-width="4" stroke-dasharray="14 8"/>`);
+      parts.push(`<text x="${(ax + bx) / 2}" y="${by + 32}" text-anchor="middle" font-family="${font}" font-size="26" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="8" paint-order="stroke">Enlarged at right</text>`);
+    }
+    // landmarks (e.g. Junction Park): a symbol and a name
+    for (const m of INSET ? [] : D.landmarks || []) {
+      const [x, y] = P(m.lat, m.lon);
+      parts.push(`<g transform="translate(${x} ${y})">${landmarkSymbol(m.symbol, S)}</g>`);
+      const left = (m.label_position || "right") === "left";
+      parts.push(`<text x="${left ? x - 30 : x + 30}" y="${y + 11}" text-anchor="${left ? "end" : "start"}" font-family="${font}" font-size="30" font-weight="700" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(m.name)}</text>`);
+    }
+
     // short lines: just a lettered marker where each one ran
     for (const l of shortLines) {
       const at = l.poster_letter_at || centroid(l.line_id);
@@ -552,17 +594,60 @@
     parts.push(`<path d="M${nax} ${nay - 70}L${nax + 28} ${nay + 20}L${nax} ${nay}L${nax - 28} ${nay + 20}Z" fill="${S.ink}"/><text x="${nax}" y="${nay + 66}" text-anchor="middle" font-size="40" font-weight="700">N</text></g>`);
     parts.push(`</g><rect x="${mx}" y="${my}" width="${mapW}" height="${boxH}" fill="none" stroke="${S.ink}" stroke-width="4"/>`);
 
+    // the enlarged map: same lines and rivers, drawn at a larger scale into a w x h box (legend units)
+    const drawInset = (w, h, unit) => {
+      const k2 = Math.cos(((INSET.s + INSET.n) / 2) * Math.PI / 180);
+      const sc2 = Math.min(h / (INSET.n - INSET.s), w / ((INSET.e - INSET.w) * k2));
+      const Q = (lat, lon) => [(lon - INSET.w) * k2 * sc2, (INSET.n - lat) * sc2];
+      const o = [`<defs><clipPath id="insetclip"><rect width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#insetclip)">`, `<rect width="${w}" height="${h}" fill="${S.countyFill}"/>`];
+      for (const [name, runs] of Object.entries(D.rivers)) {
+        const big = /Ohio|Beaver River/.test(name);
+        for (const r of runs) o.push(`<path d="${path(r, Q)}" fill="none" stroke="${X.river}" stroke-width="${(big ? 40 : 6) * unit}" stroke-linecap="round" stroke-linejoin="round" opacity="${big ? 1 : 0.85}"/>`);
+      }
+      const pl = separateLines([...posterLines].sort((a, b) => rank(a) - rank(b)).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => Q(p[0], p[1]))) })), 17 * unit,
+        ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => Q(p[0], p[1]))), gap: 29 * unit })));
+      for (const { l, runs } of [...pl].reverse()) {
+        const [cw, lw] = (l.poster_legacy_of ? [13, 8] : [16, 10]).map((v) => v * unit);
+        for (const run of runs) o.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="${cw}" stroke-linecap="round" stroke-linejoin="round"/>`);
+        for (const run of runs) o.push(`<path d="${spath(run)}" fill="none" stroke="${l.color}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`);
+      }
+      const inBox = (t) => t.lat > INSET.s && t.lat < INSET.n && t.lon > INSET.w && t.lon < INSET.e;
+      for (const t of towns.filter(inBox)) {
+        const [x, y] = Q(t.lat, t.lon), big = t.size === "large", fs = (big ? 40 : 32) * unit, r = (big ? 13 : 10) * unit;
+        o.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${X.town}" stroke="${S.ink}" stroke-width="${5 * unit}"/>`);
+        const wd = t.town.length * fs * (big ? 0.6 : 0.52);
+        let pos = (t.inset_label_position || t.label_position || "right").toLowerCase();
+        const off = r + 10 * unit;
+        if (pos === "left" && x - off - wd < 0) pos = "right";
+        if (pos === "right" && x + off + wd > w) pos = "left";
+        const [lx, ly, an] = pos === "left" ? [x - off, y + fs * 0.35, "end"] : pos === "above" ? [x, y - off - 4 * unit, "middle"] : pos === "below" ? [x, y + off + fs * 0.8, "middle"] : [x + off, y + fs * 0.35, "start"];
+        o.push(`<text x="${lx}" y="${ly}" text-anchor="${an}" font-family="${font}" font-size="${fs}" font-weight="${big ? 700 : 400}" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(t.town)}</text>`);
+      }
+      for (const m of (D.landmarks || []).filter(inBox)) {
+        const [x, y] = Q(m.lat, m.lon), left = (m.label_position || "right") === "left";
+        o.push(`<g transform="translate(${x} ${y}) scale(${unit})">${landmarkSymbol(m.symbol, S)}</g>`);
+        o.push(`<text x="${left ? x - 30 * unit : x + 30 * unit}" y="${y + 11 * unit}" text-anchor="${left ? "end" : "start"}" font-family="${font}" font-size="${30 * unit}" font-weight="700" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(m.name)}</text>`);
+      }
+      const mi = sc2 / 69;
+      o.push(`<g transform="translate(${w - mi - 150 * unit} ${40 * unit})">${[0, 1].map((i) => `<rect x="${i * mi / 2}" width="${mi / 2}" height="${12 * unit}" fill="${i ? S.bg : S.ink}" stroke="${S.ink}" stroke-width="${3 * unit}"/>`).join("")}<text x="${mi + 12 * unit}" y="${12 * unit}" font-family="${font}" font-size="${26 * unit}" fill="${S.ink}">1 mile</text></g>`);
+      o.push(`</g><rect width="${w}" height="${h}" fill="none" stroke="${S.ink}" stroke-width="${4 * unit}" stroke-dasharray="${14 * unit} ${8 * unit}"/>`);
+      return o.join("");
+    };
+
     // ---- legends at the side
-    const lx = mx + mapW + 80, colW = EW - EM - lx;
+    const lx = mx + mapW + 80, colW = EW - EM - lx, colWFull = colW;
     const T = (x, y, t, size, opts = "") => `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${S.ink}" ${opts}>${esc(t)}</text>`;
     const heading = (t) => T(0, 54, t, 56, `font-family="${S.titleFont}" font-weight="700"`);
+    const headingLines = (t, w) => wrap(t, 56 * 1.12, w).map((ln, i) => T(0, 54 + i * 66, ln, 56, `font-family="${S.titleFont}" font-weight="700"`));
     // The legend is laid out for a given width and number of columns, then scaled to fit beside the map.
     // Two and three columns are both tried, and whichever prints larger is used.
-    const buildLegend = (colW, ncols) => {
+    const buildLegend = (fullW, ncols) => {
     const L = [];
-    let y = 0;
-    const place = (svg, h) => { L.push(`<g transform="translate(0 ${y})">${svg}</g>`); y += h; };
-    const GAP = 60, cw = (colW - GAP * (ncols - 1)) / ncols, half = (colW - 70) / 2;
+    let y = 0, x0 = 0, colW = fullW;
+    const place = (svg, h) => { L.push(`<g transform="translate(${x0} ${y})">${svg}</g>`); y += h; };
+    const GAP = 60, cw = (colW - GAP * (ncols - 1)) / ncols;
+    let half = (colW - 70) / 2;
+    const unit = fullW / colWFull; // legend units per poster unit
 
     // one block per main line: color swatch, name, then every company name with its years
     const block = (l) => {
@@ -570,6 +655,7 @@
       const nm = wrap(l.poster_name || l.name, 40, cw - 110);
       nm.forEach((ln, i) => out.push(T(110, 30 + i * 48, ln, 40, `font-weight="700"`)));
       let by = 30 + (nm.length - 1) * 48 + 52;
+      if (l.poster_text) { for (const ln of wrap(l.poster_text, 30, cw - 110)) { out.push(T(110, by - 4, ln, 30, `font-style="italic" fill="${S.muted}"`)); by += 38; } by += 8; }
       const ch = nameChain(l.line_id);
       const isGuess = (src) => !src || /guess/i.test(src);
       const mark = () => out.push(T(0, by, "?", 32, `font-weight="700" fill="${GUESS_COLOR}"`));
@@ -592,8 +678,8 @@
       }
       return { svg: out.join(""), h: by + 34 };
     };
-    place(heading("The railroad lines and their names through the years"), 105);
-    const blocks = posterLines.map(block);
+    place(heading(trolley ? "The trolley lines and their names through the years" : "The railroad lines and their names through the years"), 105);
+    const blocks = posterLines.filter((l) => !l.poster_legacy_of).map(block);
     // split into columns of about equal height, keeping the order
     const sum = (bs) => bs.reduce((a, b) => a + b.h, 0);
     let best = null;
@@ -609,6 +695,14 @@
     }
     const colsvg = (bs) => { let cy = 0; return bs.map((b) => { const g = `<g transform="translate(0 ${cy})">${b.svg}</g>`; cy += b.h; return g; }).join(""); };
     place(best.groups.map((g, i) => `<g transform="translate(${i * (cw + GAP)} 0)">${colsvg(g)}</g>`).join(""), best.h + 10);
+    let insetBottom = 0;
+    if (INSET) {
+      const iw = fullW * 0.5, ih = iw * (INSET.n - INSET.s) / ((INSET.e - INSET.w) * Math.cos(((INSET.s + INSET.n) / 2) * Math.PI / 180));
+      L.push(`<g transform="translate(0 ${y + 20})">${T(0, 0, INSET.title, 34, `font-style="italic" font-weight="700"`)}<g transform="translate(0 20)">${drawInset(iw, ih, unit)}</g></g>`);
+      insetBottom = y + 40 + ih + 30;
+      x0 = iw + 70; colW = fullW - x0;
+      half = (colW - 70) / 2;
+    }
 
     if (shortLines.length) {
       place(heading("Short line railroads"), 100);
@@ -624,6 +718,33 @@
       });
       const n = Math.ceil(cells.length / 2), colA = cells.slice(0, n), colB = cells.slice(n);
       place(`${colsvg(colA)}<g transform="translate(${half + 70} 0)">${colsvg(colB)}</g>`, Math.max(sum(colA), sum(colB)));
+    }
+
+    // earlier lines that a main line took over, listed together under it
+    for (const parent of posterLines.filter((p) => posterLines.some((l) => l.poster_legacy_of === p.line_id))) {
+      const hl = headingLines(`Earlier lines, later part of the ${parent.poster_name || parent.name}`, colW);
+      place(hl.join(""), 100 + (hl.length - 1) * 66);
+      for (const l of posterLines.filter((x) => x.poster_legacy_of === parent.line_id)) {
+        const out = [`<path d="M8 18h84" stroke="${X.casing}" stroke-width="13" stroke-linecap="round"/><path d="M8 18h84" stroke="${l.color}" stroke-width="8" stroke-linecap="round"/>`];
+        out.push(T(125, 30, l.poster_name || l.name, 40, `font-weight="700"`));
+        let by = 76;
+        for (const ln of wrap(l.poster_text || "", 32 * 1.12, colW - 125)) { out.push(T(125, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
+        const guess = nameChain(l.line_id).items.some((it) => it.guess);
+        if (guess) out.push(T(0, 76, "?", 32, `font-weight="700" fill="${GUESS_COLOR}"`));
+        place(out.join(""), by + 10);
+      }
+    }
+
+    if ((D.landmarks || []).length) {
+      place(heading("Places"), 100);
+      for (const m of D.landmarks) {
+        const out = [`<g transform="translate(50 18)">${landmarkSymbol(m.symbol, S)}</g>`];
+        out.push(T(125, 30, m.name, 40, `font-weight="700"`));
+        if (!m.source || /guess/i.test(m.source)) out.push(T(0, 30, "?", 32, `font-weight="700" fill="${GUESS_COLOR}"`));
+        let by = 76;
+        for (const ln of wrap(m.legend_text || "", 32 * 1.12, colW - 125)) { out.push(T(125, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
+        place(out.join(""), by + 10);
+      }
     }
 
     if ((D.yards || []).length) {
@@ -650,7 +771,7 @@
     }
 
     place(T(0, 30, "?  = name or dates not yet confirmed (a best guess, for checking)", 30, `font-style="italic" fill="${S.muted}"`).replace(">?  =", `><tspan font-weight="700" font-style="normal" fill="${GUESS_COLOR}">?</tspan>  =`), 44);
-    place(T(0, 30, "(leased) = rented the line and ran its trains     (owner) = owned the track while another company ran the trains", 30, `font-style="italic" fill="${S.muted}"`), 60);
+    if (!trolley) place(T(0, 30, "(leased) = rented the line and ran its trains     (owner) = owned the track while another company ran the trains", 30, `font-style="italic" fill="${S.muted}"`), 60);
 
     // map key, in two columns
     const keys = [
@@ -658,13 +779,12 @@
       [`<path d="M0 0h100" stroke="${S.countyEdge}" stroke-width="5" stroke-dasharray="24 10"/>`, "Beaver County line"],
       [`<circle cx="50" cy="0" r="12" fill="${X.town}" stroke="${S.ink}" stroke-width="5"/>`, "Town"],
       [`<path d="M0 0h100" stroke="${S.muted}" stroke-width="5" stroke-dasharray="40 12 8 12"/>`, "State line"],
-      [`<g transform="translate(15 -15)">${coach(S.ink, S.bg)}</g>`, "Carried passengers at some point"],
-      ["", "No coach shown: freight only"],
     ];
+    if (!trolley) keys.push([`<g transform="translate(15 -15)">${coach(S.ink, S.bg)}</g>`, "Carried passengers at some point"], ["", "No coach shown: freight only"]);
     if ($("stations").checked) keys.push([`<rect x="42" y="-8" width="16" height="16" fill="${S.stationFill}" stroke="${S.ink}" stroke-width="4"/>`, "Railroad station"]);
     const rows = Math.ceil(keys.length / 2);
     place(keys.map(([sym, label], i) => `<g transform="translate(${i < rows ? 0 : half + 70} ${20 + (i % rows) * 54})">${sym}${T(125, 11, label, 32)}</g>`).join(""), 20 + rows * 54);
-    return { L, y };
+    return { L, y: Math.max(y, insetBottom) };
     };
 
     let chosen = null;
@@ -690,7 +810,7 @@
   }
 
   // ------------------------------------------------------------------ controls
-  const exhibitOK = R.NETWORK === "railroad";
+  const exhibitOK = true;
   function draw() {
     const ex = exhibitOK && $("layout").value === "exhibit";
     document.querySelectorAll("[data-for]").forEach((el) => {
@@ -708,13 +828,14 @@
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     const ex = exhibitOK && $("layout").value === "exhibit";
-    a.download = ex ? "beaver-county-railroads-exhibit.svg" : `beaver-county-${R.NETWORK}s-${$("mode").value}-${$("year").value}.svg`;
+    a.download = ex ? `beaver-county-${R.NETWORK}s-exhibit.svg` : `beaver-county-${R.NETWORK}s-${$("mode").value}-${$("year").value}.svg`;
     a.click();
   });
   $("year").min = R.FIRST_YEAR;
   $("year").max = R.LAST_YEAR;
   $("year").value = R.CONFIG.defaultYear;
   $("title").value = R.CONFIG.title;
+  if (R.NETWORK === "trolley") $("subtitle").value = "The Beaver Valley Traction, the lines before it, and its neighbors, 1885–1939";
   document.title = `${R.CONFIG.title} — Poster`;
   if (R.NETWORK === "trolley") {
     const o = $("mode").options;

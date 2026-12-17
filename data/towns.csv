@@ -1,44 +1,47 @@
-town,state,lat,lon,size,label_position,show_on_poster,notes,source
-Aliquippa,PA,40.6102,-80.2677,large,left,yes,,OpenStreetMap (Nominatim) town center
-Ambridge,PA,40.5864,-80.2274,large,right,yes,,OpenStreetMap (Nominatim) town center
-Baden,PA,40.6351,-80.2281,small,right,yes,,OpenStreetMap (Nominatim) town center
-Beaver,PA,40.6954,-80.3048,large,left,yes,,OpenStreetMap (Nominatim) town center
-Beaver Falls,PA,40.7520,-80.3192,large,left,yes,,OpenStreetMap (Nominatim) town center
-Big Beaver,PA,40.8245,-80.3628,small,right,no,,OpenStreetMap (Nominatim) town center
-Bridgewater,PA,40.7010,-80.2944,small,above,yes,,OpenStreetMap (Nominatim) town center
-Conway,PA,40.6598,-80.2392,small,right,yes,,OpenStreetMap (Nominatim) town center
-Darlington,PA,40.8095,-80.4226,small,right,yes,,OpenStreetMap (Nominatim) town center
-East Rochester,PA,40.7001,-80.2681,small,right,no,,OpenStreetMap (Nominatim) town center
-Economy,PA,40.6318,-80.1939,small,right,no,,OpenStreetMap (Nominatim) town center
-Fallston,PA,40.7256,-80.3156,small,right,no,,OpenStreetMap (Nominatim) town center
-Fombell,PA,40.8095,-80.2017,small,right,yes,,OpenStreetMap (Nominatim) town center
-Frankfort Springs,PA,40.4805,-80.4431,small,right,yes,,OpenStreetMap (Nominatim) town center
-Freedom,PA,40.6856,-80.2517,small,above,yes,,OpenStreetMap (Nominatim) town center
-Georgetown,PA,40.6415,-80.4978,small,below,yes,,OpenStreetMap (Nominatim) town center
-Glasgow,PA,40.6456,-80.5059,small,left,yes,,OpenStreetMap (Nominatim) town center
-Homewood,PA,40.8139,-80.3301,small,left,yes,,OpenStreetMap (Nominatim) town center
-Hookstown,PA,40.5992,-80.4728,small,left,yes,,OpenStreetMap (Nominatim) town center
-Industry,PA,40.6445,-80.4162,small,right,yes,,OpenStreetMap (Nominatim) town center
-Koppel,PA,40.8342,-80.3223,small,right,yes,,OpenStreetMap (Nominatim) town center
-Midland,PA,40.6326,-80.4465,large,above,yes,,OpenStreetMap (Nominatim) town center
-Monaca,PA,40.6873,-80.2715,large,left,yes,,OpenStreetMap (Nominatim) town center
-New Brighton,PA,40.7304,-80.3101,large,right,yes,,OpenStreetMap (Nominatim) town center
-New Galilee,PA,40.8356,-80.3995,small,above,yes,,OpenStreetMap (Nominatim) town center
-Ohioville,PA,40.6792,-80.4948,small,right,no,,OpenStreetMap (Nominatim) town center
-Rochester,PA,40.7023,-80.2861,large,right,yes,,OpenStreetMap (Nominatim) town center
-Shippingport,PA,40.6320,-80.4140,small,right,yes,,OpenStreetMap (Nominatim) town center
-South Heights,PA,40.5737,-80.2356,small,right,no,,OpenStreetMap (Nominatim) town center
-Vanport,PA,40.6845,-80.3290,small,below,yes,,OpenStreetMap (Nominatim) town center
-West Mayfield,PA,40.7801,-80.3384,small,right,no,,OpenStreetMap (Nominatim) town center
-Smiths Ferry,PA,40.6476,-80.5020,small,above,yes,,OpenStreetMap (Nominatim) town center
-East Liverpool,OH,40.6187,-80.5773,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center
-East Palestine,OH,40.8340,-80.5403,large,below,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Enon Valley,PA,40.8548,-80.4570,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Ellwood City,PA,40.8586,-80.2896,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Zelienople,PA,40.7924,-80.1365,large,left,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Sewickley,PA,40.5403,-80.1805,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Coraopolis,PA,40.5175,-80.1643,large,left,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Wampum,PA,40.8881,-80.3381,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Chester,WV,40.6131,-80.5628,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Wellsville,OH,40.6100,-80.6419,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center
-Leetsdale,PA,40.5631,-80.2084,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center
+town,state,lat,lon,size,label_position,show_on_poster,notes,source,show_on_trolley_poster,inset_label_position
+Aliquippa,PA,40.6102,-80.2677,large,left,yes,,OpenStreetMap (Nominatim) town center,,
+Ambridge,PA,40.5864,-80.2274,large,right,yes,,OpenStreetMap (Nominatim) town center,,
+Baden,PA,40.6351,-80.2281,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+Beaver,PA,40.6954,-80.3048,large,left,yes,,OpenStreetMap (Nominatim) town center,,
+Beaver Falls,PA,40.7520,-80.3192,large,left,yes,,OpenStreetMap (Nominatim) town center,,
+Big Beaver,PA,40.8245,-80.3628,small,right,no,,OpenStreetMap (Nominatim) town center,,
+Bridgewater,PA,40.7010,-80.2944,small,above,yes,,OpenStreetMap (Nominatim) town center,,
+Conway,PA,40.6598,-80.2392,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+Darlington,PA,40.8095,-80.4226,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+East Rochester,PA,40.7001,-80.2681,small,right,no,,OpenStreetMap (Nominatim) town center,,
+Economy,PA,40.6318,-80.1939,small,right,no,,OpenStreetMap (Nominatim) town center,,
+Fallston,PA,40.7256,-80.3156,small,right,no,,OpenStreetMap (Nominatim) town center,,
+Fombell,PA,40.8095,-80.2017,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+Frankfort Springs,PA,40.4805,-80.4431,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+Freedom,PA,40.6856,-80.2517,small,above,yes,,OpenStreetMap (Nominatim) town center,,below
+Georgetown,PA,40.6415,-80.4978,small,below,yes,,OpenStreetMap (Nominatim) town center,,
+Glasgow,PA,40.6456,-80.5059,small,left,yes,,OpenStreetMap (Nominatim) town center,,
+Homewood,PA,40.8139,-80.3301,small,left,yes,,OpenStreetMap (Nominatim) town center,,
+Hookstown,PA,40.5992,-80.4728,small,left,yes,,OpenStreetMap (Nominatim) town center,,
+Industry,PA,40.6445,-80.4162,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+Koppel,PA,40.8342,-80.3223,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+Midland,PA,40.6326,-80.4465,large,above,yes,,OpenStreetMap (Nominatim) town center,,
+Monaca,PA,40.6873,-80.2715,large,left,yes,,OpenStreetMap (Nominatim) town center,,
+New Brighton,PA,40.7304,-80.3101,large,right,yes,,OpenStreetMap (Nominatim) town center,,
+New Galilee,PA,40.8356,-80.3995,small,above,yes,,OpenStreetMap (Nominatim) town center,,
+Ohioville,PA,40.6792,-80.4948,small,right,no,,OpenStreetMap (Nominatim) town center,,
+Rochester,PA,40.7023,-80.2861,large,right,yes,,OpenStreetMap (Nominatim) town center,,
+Shippingport,PA,40.6320,-80.4140,small,right,yes,,OpenStreetMap (Nominatim) town center,,
+South Heights,PA,40.5737,-80.2356,small,right,no,,OpenStreetMap (Nominatim) town center,,
+Vanport,PA,40.6845,-80.3290,small,below,yes,,OpenStreetMap (Nominatim) town center,,right
+West Mayfield,PA,40.7801,-80.3384,small,right,no,,OpenStreetMap (Nominatim) town center,,
+Smiths Ferry,PA,40.6476,-80.5020,small,above,yes,,OpenStreetMap (Nominatim) town center,,
+East Liverpool,OH,40.6187,-80.5773,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+East Palestine,OH,40.8340,-80.5403,large,below,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Enon Valley,PA,40.8548,-80.4570,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Ellwood City,PA,40.8586,-80.2896,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Zelienople,PA,40.7924,-80.1365,large,left,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Sewickley,PA,40.5403,-80.1805,large,right,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Coraopolis,PA,40.5175,-80.1643,large,left,yes,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Wampum,PA,40.8881,-80.3381,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Chester,WV,40.6131,-80.5628,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Wellsville,OH,40.6100,-80.6419,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
+Leetsdale,PA,40.5631,-80.2084,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,yes,
+Morado,PA,40.7881,-80.3328,small,right,no,North end of the Beaver Valley Traction (Morado Park),places.csv,yes,
+College Hill,PA,40.7726,-80.3236,small,left,no,Geneva College,places.csv,yes,
+Patterson Heights,PA,40.7396,-80.3288,small,left,no,Top of the incline,"street-routes.csv (top of the incline, approximate)",yes,below

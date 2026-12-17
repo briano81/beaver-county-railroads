@@ -313,11 +313,14 @@ if os.path.exists(hd_path):
             warn(f"hand-drawn-routes.csv line {i}: bad point_order/lat/lon")
     for sid, pts in hd.items():
         pts.sort()
-        seg_geo.setdefault(sid, []).append([[round(a, 5), round(b, 5)] for _, a, b in pts])
+        # a segment's hand-drawn route replaces any OpenStreetMap pieces that were matched to it
+        seg_geo[sid] = []
+        seg_geo[sid].append([[round(a, 5), round(b, 5)] for _, a, b in pts])
 
 # ---------------------------------------------------------------- poster routes
 # The exhibit poster draws whole lines (lines.csv rows with a "color"), including the stretches
 # beyond the county line, out to the neighboring towns.
+line_by_id = {l["line_id"]: l for l in lines}
 poster_line_ids = {l["line_id"] for l in lines if (l.get("color") or "").strip()}
 # a branch with "poster_part_of" is drawn as part of its parent line
 poster_parent = {}
@@ -336,7 +339,7 @@ for w in osm:
         continue
     lid = match_line(w)
     lid = poster_parent.get(lid, lid)
-    if lid in poster_line_ids:
+    if lid in poster_line_ids and (line_by_id.get(lid) or {}).get("network") != "trolley":
         pts = [(p["lat"], p["lon"]) for p in w["geometry"]]
         for a, b in zip(pts, pts[1:]):
             dist = math.dist(xy(*a), xy(*b))
@@ -349,6 +352,15 @@ for w in osm:
             if len(run) > 1:
                 poster_runs[lid].append([[round(a, 5), round(b, 5)] for a, b in simplify(run, 0.0001)])
             run = []
+
+# trolley lines are drawn on their poster from their segments' (mostly traced) routes
+for s in segments:
+    l = line_by_id.get(s["line_id"]) or {}
+    lid = poster_parent.get(s["line_id"], s["line_id"])
+    if l.get("network") == "trolley" and lid in poster_line_ids:
+        for r in seg_geo.get(s["segment_id"], []):
+            if len(r) > 1:
+                poster_runs[lid].append(r)
 
 for l in lines:
     lid = l["line_id"]
@@ -405,6 +417,16 @@ if os.path.exists(os.path.join(DATA, "special-trains.csv")):
             continue
         t = special_trains.setdefault(r["route_id"], {k: r[k] for k in ("route_id", "name", "text", "symbol", "color", "source", "verified")} | {"steps": []})
         t["steps"].append({"line_id": r["line_id"], "path": [[round(a, 5), round(b, 5)] for a, b in simplify(path, 0.0001)]})
+
+# landmarks marked on the exhibit posters (e.g. Junction Park)
+landmarks = []
+if os.path.exists(os.path.join(DATA, "landmarks.csv")):
+    for r in read_csv("landmarks.csv"):
+        try:
+            r["lat"], r["lon"] = float(r["lat"]), float(r["lon"])
+            landmarks.append(r)
+        except ValueError:
+            warn(f"landmarks.csv '{r['landmark_id']}': lat/lon missing or not a number")
 
 # railroad yards (drawn on the exhibit poster from their OpenStreetMap tracks, e.g. Conway Yard)
 yards = []
@@ -527,6 +549,7 @@ out = {
     "posterRoutes": poster_runs,
     "towns": towns,
     "yards": yards,
+    "landmarks": landmarks,
     "specialTrains": list(special_trains.values()),
     "historicMaps": historic,
     "stories": stories,

@@ -108,6 +108,15 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   matches `match_osm_name`), with a "Railroad yards" legend entry (`name`, `opened`, `legend_text`, `source`).
   Conway Yard: opened 1884, hump-yard rebuild 1953–58, largest freight yard in the world 1956–80 (Wikipedia citing
   Schafer & Solomon 2009 and the PRR's 1957 inspection report).
+- **landmarks.csv**: places marked with a symbol on an exhibit poster (`network`, `symbol` park/power, `legend_text`),
+  e.g. Junction Park and the BVT power plant (locations approximate).
+- **Trolley exhibit poster** (`poster.html?network=trolley`, Dec 2026, from the Heritage Foundation): BVT red (with the
+  Ohio River and Monaca lines as `poster_part_of`), Incline grey, Harmony Line green (only Zelienople–Ellwood City and
+  down to Morado; route joined from OSM pieces), Woodlawn & Southern orange (traced along Route 51, approximate),
+  Yellow Car yellow (runs beside BVT Vanport–Beaver). Lines with `poster_legacy_of` = bvt (horsecars brown, Riverview
+  teal, People's orange) are earlier companies: drawn thinner beside the BVT and listed in their own legend section with
+  `poster_text`. An enlarged inset of Beaver Falls–Rochester sits beside the legend (bounds `INSET` in poster.js).
+  towns.csv `show_on_trolley_poster` (blank = same as show_on_poster) and `inset_label_position` serve this poster.
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).
