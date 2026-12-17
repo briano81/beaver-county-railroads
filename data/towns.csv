@@ -1,5 +1,5 @@
 town,state,lat,lon,size,label_position,show_on_poster,notes,source,show_on_trolley_poster,inset_label_position
-Aliquippa,PA,40.6102,-80.2677,large,left,yes,,OpenStreetMap (Nominatim) town center,,
+Aliquippa,PA,40.6146,-80.2591,large,left,yes,Placed at the old downtown on Franklin Avenue,"Franklin Avenue, from the Dec 2026 review",,
 Ambridge,PA,40.5864,-80.2274,large,right,yes,,OpenStreetMap (Nominatim) town center,,
 Baden,PA,40.6351,-80.2281,small,right,yes,,OpenStreetMap (Nominatim) town center,,
 Beaver,PA,40.6954,-80.3048,large,left,yes,,OpenStreetMap (Nominatim) town center,,
@@ -44,4 +44,4 @@ Wellsville,OH,40.6100,-80.6419,small,right,no,Outside Beaver County,OpenStreetMa
 Leetsdale,PA,40.5631,-80.2084,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,yes,
 Morado,PA,40.7881,-80.3328,small,right,no,North end of the Beaver Valley Traction (Morado Park),places.csv,yes,omit
 College Hill,PA,40.7726,-80.3236,small,left,no,Geneva College,places.csv,yes,
-Patterson Heights,PA,40.7388,-80.3345,small,left,no,Top of the incline,"street-routes.csv (top of the incline, approximate)",yes,below
+Patterson Heights,PA,40.7388,-80.3345,small,left,no,Top of the incline,"street-routes.csv (top of the incline, approximate)",yes,below in two lines

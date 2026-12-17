@@ -108,13 +108,13 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   matches `match_osm_name`), with a "Railroad yards" legend entry (`name`, `opened`, `legend_text`, `source`).
   Conway Yard: opened 1884, hump-yard rebuild 1953–58, largest freight yard in the world 1956–80 (Wikipedia citing
   Schafer & Solomon 2009 and the PRR's 1957 inspection report).
-- **landmarks.csv**: places marked with a symbol on an exhibit poster (`network`, `symbol` park/power, `legend_text`),
+- **landmarks.csv**: places marked with a symbol on an exhibit poster (`network`, `symbol` park/power/picnic, `legend_text`),
   e.g. Junction Park and the BVT power plant (locations approximate).
 - **Trolley exhibit poster** (`poster.html?network=trolley`, Dec 2026, from the Heritage Foundation): BVT red (with the
-  Ohio River and Monaca lines as `poster_part_of`), Incline grey, Harmony Line green (only Zelienople–Ellwood City and
+  Ohio River and Monaca lines as `poster_part_of`), Incline purple, Harmony Line green (only Zelienople–Ellwood City and
   down to Morado; route joined from OSM pieces), Woodlawn & Southern orange (traced along Route 51, approximate),
   Yellow Car yellow (runs beside BVT Vanport–Beaver). Lines with `poster_legacy_of` = bvt (horsecars brown, Riverview
-  teal, People's orange) are earlier companies: drawn thinner beside the BVT and listed in their own legend section with
+  teal, People's grey) are earlier companies: drawn thinner beside the BVT and listed in their own legend section with
   `poster_text`. An enlarged inset of Beaver Falls–Rochester sits beside the legend (bounds `INSET` in poster.js).
   towns.csv `show_on_trolley_poster` (blank = same as show_on_poster) and `inset_label_position` (or "omit") serve this poster.
   Round 2 (Dec 2026): the earliest lines appear only in the inset, under "Earliest lines – later part of BVTC"
@@ -123,6 +123,12 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   Rock Point). Green and yellow run on past the county line to the map edge (Ohio part of the Yellow Car drawn along
   the river, approximate). People's ran Rochester – St. Clair (south end of Freedom), not to the Junction. Riverview
   route redrawn from the Heritage Foundation's description; they have an old map that could make it exact.
+  Round 3 (Dec 2026): the Junction is at the EAST end of today's Veterans Memorial Bridge (40.7161, -80.3001); the BVT
+  ran from it down the east bank to Rochester (`bvt-ro`) and over the bridge to Bridgewater (`bvt-bv`); `bvt-rb` is the
+  Rochester-Bridgewater bridge. Junction Park was just north of that bridge, the power plant next to it on the south,
+  both on the east side (landmark symbols are set back from the line so they don't cover it). The horsecars used the
+  same route as the BVT (a line with `poster_side` is drawn exactly beside the line it shares a route with). Rock Point
+  Park was in Lawrence County. Aliquippa's dot is at the old downtown on Franklin Avenue, where the orange line starts.
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).

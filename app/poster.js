@@ -247,15 +247,15 @@
   // Push each line's points away from lines placed before it wherever they run parallel and too close.
   // Works in poster units (screen space). Crossings (lines meeting at an angle) are left alone.
   function separateLines(items, gap, obstacles = []) {
-    const CELL = 24, grid = new Map();
+    const CELL = 80, grid = new Map();
     const key = (x, y) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)}`;
-    const addSeg = (a, b, segGap, ra, rb) => {
+    const addSeg = (a, b, segGap, ra, rb, obstacle = false) => {
       const x0 = Math.floor(Math.min(a[0], b[0]) / CELL), x1 = Math.floor(Math.max(a[0], b[0]) / CELL);
       const y0 = Math.floor(Math.min(a[1], b[1]) / CELL), y1 = Math.floor(Math.max(a[1], b[1]) / CELL);
       for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) {
         const k = `${i},${j}`;
         if (!grid.has(k)) grid.set(k, []);
-        grid.get(k).push({ a, b, gap: segGap, ra, rb });
+        grid.get(k).push({ a, b, gap: segGap, ra, rb, obstacle });
       }
     };
     const densify = (run) => {
@@ -270,7 +270,7 @@
     // things the lines should keep clear of (the Beaver River), each with its own clearance
     for (const o of obstacles) for (const run of o.runs) {
       const pts = densify(run);
-      for (let i = 1; i < pts.length; i++) addSeg(pts[i - 1], pts[i], o.gap, pts[i - 1], pts[i]);
+      for (let i = 1; i < pts.length; i++) addSeg(pts[i - 1], pts[i], o.gap, pts[i - 1], pts[i], true);
     }
     const pk = (p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
     // join track pieces that meet end to end, so a line is spaced as one continuous stretch
@@ -297,13 +297,20 @@
       }
       return out;
     };
+    const drawn = []; // every point placed so far: [raw x, raw y, drawn x, drawn y, direction x, direction y]
     const SIDES = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] };
     return items.map(({ l, runs: pieces }) => {
       const runs = joinRuns(pieces);
       // lines.csv "poster_side" (west/east/north/south): always keep this line on that side of the lines it runs beside
       const force = SIDES[(l.poster_side || "").toLowerCase()];
+      // a very short line (the incline) keeps its true position instead of being pushed off the river bank
+      const total = runs.reduce((t, r) => t + r.slice(1).reduce((u, q, i) => u + Math.hypot(q[0] - r[i][0], q[1] - r[i][1]), 0), 0);
+      const tiny = obstacles.length > 0 && total < 3 * obstacles[0].gap;
       const out = runs.map((run) => {
         const pts = densify(run);
+        // one side for the whole run, judged from its overall direction, so it can't swap sides at a bend
+        const all = [pts[pts.length - 1][0] - pts[0][0], pts[pts.length - 1][1] - pts[0][1]];
+        const forced = force ? (-all[1] * force[0] + all[0] * force[1] >= 0 ? 1 : -1) : 0;
         const dirAt = (i) => {
           const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)];
           const dx = q[0] - o[0], dy = q[1] - o[1], dl = Math.hypot(dx, dy) || 1;
@@ -319,6 +326,7 @@
             for (const sg of grid.get(`${cx + i2},${cy + j2}`) || []) {
               let ex = sg.b[0] - sg.a[0], ey = sg.b[1] - sg.a[1];
               const el = Math.hypot(ex, ey) || 1; ex /= el; ey /= el;
+              if ((forced || tiny) && sg.obstacle) continue; // it just follows its neighbor, even beside the river
               const dot = ex * dx + ey * dy;
               if (Math.abs(dot) < 0.8) continue; // not parallel: a crossing
               const t = Math.max(0, Math.min(el, (x - sg.a[0]) * ex + (y - sg.a[1]) * ey));
@@ -329,7 +337,7 @@
               const cross = (rx * (p[1] - sg.ra[1]) - ry * (p[0] - sg.ra[0])) / rl;
               const own = Math.abs(cross) < 1.5 ? null : (cross >= 0 ? 1 : -1) * Math.sign(dot);
               let side = (own ?? pref ?? 1) * Math.sign(dot);
-              if (force) side = (-ey * force[0] + ex * force[1]) >= 0 ? 1 : -1;
+              if (forced) side = forced * Math.sign(dot);
               best = { d, nx, ny, ux: -ey * side, uy: ex * side, gap: sg.gap, own };
             }
           }
@@ -341,6 +349,19 @@
         const moved = pts.map((p, i) => {
           const [dx, dy] = dirAt(i);
           let [x, y] = p;
+          if (forced) {
+            // where it shares the other line's route, sit exactly beside that line as drawn
+            let hit = null, hd = 2;
+            for (const q of drawn) {
+              if (Math.abs(q[4] * dx + q[5] * dy) < 0.8) continue;
+              const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+              if (d < hd) { hd = d; hit = q; }
+            }
+            if (hit) {
+              const sg = Math.sign(hit[4] * dx + hit[5] * dy) * forced;
+              return [hit[2] - hit[7] * sg * gap * 0.85, hit[3] + hit[6] * sg * gap * 0.85];
+            }
+          }
           for (let pass = 0; pass < 4; pass++) {
             const best = nearest(x, y, dx, dy, p, pref);
             if (!best) break;
@@ -366,6 +387,10 @@
       }
       out.forEach((run, r) => {
         const raw = densify(runs[r]);
+        run.forEach((q, i) => {
+          const u = (a, k) => { const m = a[Math.min(i + k, a.length - 1)], n = a[Math.max(i - k, 0)], L = Math.hypot(m[0] - n[0], m[1] - n[1]) || 1; return [(m[0] - n[0]) / L, (m[1] - n[1]) / L]; };
+          drawn.push([raw[i][0], raw[i][1], q[0], q[1], ...u(raw, 1), ...u(run, 4)]);
+        });
         for (let i = 1; i < run.length; i++) addSeg(run[i - 1], run[i], gap, raw[i - 1], raw[i]);
       });
       return { l, runs: out };
@@ -616,7 +641,7 @@
         for (const r of runs) o.push(`<path d="${path(r, Q)}" fill="none" stroke="${X.river}" stroke-width="${(big ? 40 : 6) * unit}" stroke-linecap="round" stroke-linejoin="round" opacity="${big ? 1 : 0.85}"/>`);
       }
       const pl = separateLines([...posterLines].sort((a, b) => rank(a) - rank(b)).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => Q(p[0], p[1]))) })), 17 * unit,
-        ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => Q(p[0], p[1]))), gap: 29 * unit })));
+        ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => Q(p[0], p[1]))), gap: 48 * unit }))); // leaves room for an earlier line between the BVT and the river
       for (const { l, runs } of [...pl].reverse()) {
         const [cw, lw] = (l.poster_legacy_of ? [13, 8] : [16, 10]).map((v) => v * unit);
         for (const run of runs) o.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="${cw}" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -626,15 +651,18 @@
       for (const t of towns.filter((t) => inBox(t) && t.inset_label_position !== "omit")) {
         const [x, y] = Q(t.lat, t.lon), big = t.size === "large", fs = (big ? 40 : 32) * unit, r = (big ? 13 : 10) * unit;
         o.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${X.town}" stroke="${S.ink}" stroke-width="${5 * unit}"/>`);
-        const wd = t.town.length * fs * (big ? 0.6 : 0.52);
         let pos = (t.inset_label_position || t.label_position || "right").toLowerCase();
+        const wrapTwo = pos === "below in two lines";
+        if (wrapTwo) pos = "below";
+        const wd = (wrapTwo ? Math.max(...t.town.split(" ").map((v) => v.length)) : t.town.length) * fs * (big ? 0.6 : 0.52);
         const off = r + 10 * unit;
         if (pos === "left" && x - off - wd < 0) pos = "right";
         if (pos === "right" && x + off + wd > w) pos = "left";
         const [lx, ly, an] = pos === "left" ? [x - off, y + fs * 0.35, "end"] : pos === "above" ? [x, y - off - 4 * unit, "middle"] : pos === "below" ? [x, y + off + fs * 0.8, "middle"] : [x + off, y + fs * 0.35, "start"];
         // keep a centered label inside the box
         const cx = an === "middle" ? Math.min(Math.max(lx, wd / 2 + 8 * unit), w - wd / 2 - 8 * unit) : lx;
-        o.push(`<text x="${cx}" y="${ly}" text-anchor="${an}" font-family="${font}" font-size="${fs}" font-weight="${big ? 700 : 400}" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(t.town)}</text>`);
+        const lines = wrapTwo ? t.town.split(" ") : [t.town];
+        lines.forEach((ln, i) => o.push(`<text x="${cx}" y="${ly + i * fs}" text-anchor="${an}" font-family="${font}" font-size="${fs}" font-weight="${big ? 700 : 400}" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(ln)}</text>`));
       }
       for (const m of (D.landmarks || []).filter((m) => inBox(m) && onInset(m))) {
         const [x, y] = Q(m.lat, m.lon), left = (m.label_position || "right") === "left", off = (landmarkR(m.symbol) + 10) * unit;

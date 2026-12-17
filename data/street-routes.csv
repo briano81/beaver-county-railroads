@@ -6,15 +6,6 @@ bvt-bf,4,40.75796,-80.32075,,8th Ave & 17th St
 bvt-bf,5,40.75794,-80.31939,,7th Ave & 17th St
 bvt-bf,6,40.75199,-80.31953,,7th Ave & 11th St
 bvt-bf,7,40.74447,-80.31980,,7th Ave & 3rd St (toward the bridge)
-bvt-nb,1,40.74447,-80.31980,,7th Ave & 3rd St Beaver Falls
-bvt-nb,2,40.72328,-80.30489,,3rd Ave & 9th St New Brighton (approximate)
-bvt-nb,3,40.71050,-80.30000,,The Junction / Junction Park (location approximate)
-bvt-bv,1,40.71050,-80.30000,,The Junction
-bvt-bv,2,40.70186,-80.28981,,Rochester end of the bridge (today's bridge stands in for the Sharon bridge)
-bvt-bv,3,40.70275,-80.29368,,Riverside Dr Bridgewater
-bvt-bv,4,40.69425,-80.30721,,3rd St & Market St Beaver
-bvt-bv,5,40.69204,-80.31262,,3rd St & Buffalo St Beaver
-bvt-bv,6,40.68817,-80.32122,,West end of 3rd St (bluff east of Two Mile Run)
 bvt-vp,1,40.68817,-80.32122,,West end of 3rd St Beaver
 bvt-vp,2,40.68450,-80.32900,,Vanport
 bvt-fr,1,40.70273,-80.28778,,Rochester
@@ -32,26 +23,15 @@ selbv-1,2,40.64430,-80.51000,,Liberty Ave & Main St Glasgow
 selbv-1,3,40.63476,-80.44988,,Midland Ave Midland
 selbv-1,4,40.64451,-80.41618,,Industry
 selbv-1,5,40.68450,-80.32900,,Vanport (then over BVT tracks to Beaver)
-bvsr-1,1,40.77255,-80.32363,,Geneva College (College Hill)
-bvsr-1,2,40.76716,-80.32079,,Car barns near 27th St Beaver Falls
-bvsr-1,3,40.75794,-80.31939,,7th Ave & 17th St
-bvsr-1,4,40.74447,-80.31980,,7th Ave & 3rd St (toll bridge)
-bvsr-1,5,40.73099,-80.30501,,14th St New Brighton (Fort Wayne depot)
 selbv-2,1,40.68450,-80.32900,,Vanport
 selbv-2,2,40.68817,-80.32122,,West end of 3rd St Beaver
 selbv-2,3,40.69204,-80.31262,,3rd St & Buffalo St Beaver
 selbv-2,4,40.69425,-80.30721,,3rd St & Market St (east end of Beaver)
-wss-1,1,40.61430,-80.25021,,"Franklin Ave, Woodlawn (start; approximate)"
-wss-1,2,40.61950,-80.24314,,Franklin Ave & Station St
-wss-1,3,40.59630,-80.24150,,Route 51 (Constitution Blvd)
-wss-1,4,40.59210,-80.24060,,Near the Ambridge bridge (end; approximate)
 pesr-1,1,40.70273,-80.28778,,Brighton Ave Rochester
 pesr-1,2,40.68426,-80.25203,,4th Ave Freedom
 pesr-1,3,40.67800,-80.24750,,"St. Clair, south end of Freedom (approximate)"
-bvt-ro,1,40.71050,-80.30000,,The Junction
-bvt-ro,2,40.70273,-80.28778,,Brighton Ave Rochester
 rvsr-dt,1,40.73099,-80.30501,,Penn Ave & 14th St (New Brighton station)
-rvsr-dt,2,40.73360,-80.30260,,Up the hill (Harmony Rd)
+rvsr-dt,2,40.73669,-80.30530,,Up the hill in New Brighton
 rvsr-dt,3,40.74150,-80.30380,,Grove Ave & Valley Ave
 rvsr-dt,4,40.74810,-80.30270,,North end of Valley Ave
 rvsr-dt,5,40.74850,-80.30450,,North Mercer Ave
@@ -63,3 +43,31 @@ phi-1,1,40.74065,-80.32126,,Bottom: foot of Bridge St at 7th Ave
 phi-1,2,40.74160,-80.32350,straight,Along Bridge St (approximate)
 phi-1,3,40.73960,-80.32880,straight,Top of the hill (approximate)
 phi-1,4,40.73880,-80.33450,straight,"Beyond the top, into Patterson Heights (approximate)"
+bvt-nb,1,40.74447,-80.31980,,7th Ave & 3rd St Beaver Falls
+bvt-nb,2,40.72328,-80.30489,,3rd Ave New Brighton (approximate)
+bvt-nb,3,40.71610,-80.30010,,The Junction (east end of the bridge)
+bvt-bv,1,40.71610,-80.30010,,The Junction (east end of the bridge)
+bvt-bv,2,40.71410,-80.30270,,Bridgewater end of the bridge (today's bridge stands in for the Sharon bridge)
+bvt-bv,3,40.70180,-80.29440,,Bridgewater
+bvt-bv,4,40.69425,-80.30721,,3rd St & Market St Beaver
+bvt-bv,5,40.69204,-80.31262,,3rd St & Buffalo St Beaver
+bvt-bv,6,40.68817,-80.32122,,West end of 3rd St (bluff east of Two Mile Run)
+bvt-ro,1,40.71610,-80.30010,,The Junction (east end of the bridge)
+bvt-ro,2,40.70990,-80.29520,,"East bank, south of the Junction"
+bvt-ro,3,40.70590,-80.29200,,Delaware Ave Rochester
+bvt-ro,4,40.70273,-80.28778,,Brighton Ave Rochester
+bvt-rb,1,40.70273,-80.28778,,Brighton Ave Rochester
+bvt-rb,2,40.70186,-80.28981,,Rochester end of the bridge
+bvt-rb,3,40.70100,-80.29240,,Bridgewater end of the bridge
+bvt-rb,4,40.70180,-80.29440,,Bridgewater
+wss-1,1,40.61460,-80.25910,,"Franklin Ave, Aliquippa (start; approximate)"
+wss-1,2,40.61950,-80.24314,,Franklin Ave & Station St
+wss-1,3,40.59630,-80.24150,,Route 51 (Constitution Blvd)
+wss-1,4,40.59210,-80.24060,,Near the Ambridge bridge (end; approximate)
+bvsr-1,1,40.77255,-80.32363,,4th Ave & 32nd St (College Hill)
+bvsr-1,2,40.76716,-80.32079,,College Ave & 27th St
+bvsr-1,3,40.75796,-80.32075,,8th Ave & 17th St
+bvsr-1,4,40.75794,-80.31939,,7th Ave & 17th St
+bvsr-1,5,40.75199,-80.31953,,7th Ave & 11th St
+bvsr-1,6,40.74447,-80.31980,,7th Ave & 3rd St (toward the bridge)
+bvsr-1,7,40.72938,-80.30907,,14th St & 3rd Ave New Brighton (near the Fort Wayne depot)
