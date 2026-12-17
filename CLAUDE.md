@@ -116,7 +116,13 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   Yellow Car yellow (runs beside BVT Vanport–Beaver). Lines with `poster_legacy_of` = bvt (horsecars brown, Riverview
   teal, People's orange) are earlier companies: drawn thinner beside the BVT and listed in their own legend section with
   `poster_text`. An enlarged inset of Beaver Falls–Rochester sits beside the legend (bounds `INSET` in poster.js).
-  towns.csv `show_on_trolley_poster` (blank = same as show_on_poster) and `inset_label_position` serve this poster.
+  towns.csv `show_on_trolley_poster` (blank = same as show_on_poster) and `inset_label_position` (or "omit") serve this poster.
+  Round 2 (Dec 2026): the earliest lines appear only in the inset, under "Earliest lines – later part of BVTC"
+  (`poster_legacy_heading` on bvt); `poster_side` (west/east/...) keeps a line on one side of its neighbors (horsecars
+  west of the BVT); landmarks.csv `poster_where` = inset/main, `symbol` picnic = trolley park (Junction, Morado,
+  Rock Point). Green and yellow run on past the county line to the map edge (Ohio part of the Yellow Car drawn along
+  the river, approximate). People's ran Rochester – St. Clair (south end of Freedom), not to the Junction. Riverview
+  route redrawn from the Heritage Foundation's description; they have an old map that could make it exact.
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).

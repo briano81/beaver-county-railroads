@@ -297,8 +297,11 @@
       }
       return out;
     };
+    const SIDES = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] };
     return items.map(({ l, runs: pieces }) => {
       const runs = joinRuns(pieces);
+      // lines.csv "poster_side" (west/east/north/south): always keep this line on that side of the lines it runs beside
+      const force = SIDES[(l.poster_side || "").toLowerCase()];
       const out = runs.map((run) => {
         const pts = densify(run);
         const dirAt = (i) => {
@@ -325,7 +328,8 @@
               const rx = sg.rb[0] - sg.ra[0], ry = sg.rb[1] - sg.ra[1], rl = Math.hypot(rx, ry) || 1;
               const cross = (rx * (p[1] - sg.ra[1]) - ry * (p[0] - sg.ra[0])) / rl;
               const own = Math.abs(cross) < 1.5 ? null : (cross >= 0 ? 1 : -1) * Math.sign(dot);
-              const side = (own ?? pref ?? 1) * Math.sign(dot);
+              let side = (own ?? pref ?? 1) * Math.sign(dot);
+              if (force) side = (-ey * force[0] + ex * force[1]) >= 0 ? 1 : -1;
               best = { d, nx, ny, ux: -ey * side, uy: ex * side, gap: sg.gap, own };
             }
           }
@@ -384,7 +388,12 @@
     [14, 56].map((x) => `<circle cx="${x}" cy="26" r="6" fill="${ink}"/>`).join("");
 
   // map symbols for landmarks.csv: park (a tree) and power (a lightning bolt)
+  const landmarkR = (kind) => (kind === "picnic" ? 32 : 21);
   function landmarkSymbol(kind, S) {
+    // a picnic table, for trolley parks
+    if (kind === "picnic") return `<circle r="32" fill="#4f8a3a" stroke="${S.ink}" stroke-width="5"/>` +
+      `<g fill="#f6eedb"><rect x="-19" y="-12" width="38" height="6" rx="2"/><rect x="-23" y="2" width="46" height="5" rx="2"/>` +
+      `<path d="M-13 -6L-17 17h5l4 -23zM13 -6L17 17h-5l-4 -23z"/></g>`;
     if (kind === "power") return `<rect x="-20" y="-20" width="40" height="40" rx="6" fill="${S.ink}"/><path d="M4 -15L-9 3h8l-4 13 13 -19h-8z" fill="#f2c500"/>`;
     return `<circle r="21" fill="#4f8a3a" stroke="${S.ink}" stroke-width="5"/><path d="M0 -13L-10 5h20z" fill="#e9f2d8"/><rect x="-2.5" y="5" width="5" height="8" fill="#e9f2d8"/>`;
   }
@@ -469,7 +478,7 @@
     // the main lines. Where two lines run side by side (closer than a line's width), the later one is
     // nudged sideways so both colors show. The P&LE goes first because it hugs the river bank.
     const rank = (l) => (l.line_id === "ple" ? 0 : l.poster_legacy_of ? 2 : 1);
-    const placed = separateLines([...posterLines].sort((a, b) => rank(a) - rank(b)).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
+    const placed = separateLines([...posterLines].filter((l) => !(INSET && l.poster_legacy_of)).sort((a, b) => rank(a) - rank(b)).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
       ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => P(p[0], p[1]))), gap: RIVER_W / 2 + 9 })));
     const spath = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
     // railroad yards: the yard's own tracks drawn as a broad band, under the main lines
@@ -568,11 +577,13 @@
       parts.push(`<text x="${(ax + bx) / 2}" y="${by + 32}" text-anchor="middle" font-family="${font}" font-size="26" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="8" paint-order="stroke">Enlarged at right</text>`);
     }
     // landmarks (e.g. Junction Park): a symbol and a name
-    for (const m of INSET ? [] : D.landmarks || []) {
+    const onInset = (m) => INSET && (m.poster_where || "inset") === "inset";
+    for (const m of (D.landmarks || []).filter((m) => !onInset(m))) {
       const [x, y] = P(m.lat, m.lon);
       parts.push(`<g transform="translate(${x} ${y})">${landmarkSymbol(m.symbol, S)}</g>`);
-      const left = (m.label_position || "right") === "left";
-      parts.push(`<text x="${left ? x - 30 : x + 30}" y="${y + 11}" text-anchor="${left ? "end" : "start"}" font-family="${font}" font-size="30" font-weight="700" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(m.name)}</text>`);
+      const pos = m.label_position || "right", off = landmarkR(m.symbol) + 10;
+      const [tx, ty, an] = pos === "left" ? [x - off, y + 11, "end"] : pos === "below" ? [x, y + off + 24, "middle"] : pos === "above" ? [x, y - off - 6, "middle"] : [x + off, y + 11, "start"];
+      parts.push(`<text x="${tx}" y="${ty}" text-anchor="${an}" font-family="${font}" font-size="30" font-weight="700" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(m.name)}</text>`);
     }
 
     // short lines: just a lettered marker where each one ran
@@ -612,7 +623,7 @@
         for (const run of runs) o.push(`<path d="${spath(run)}" fill="none" stroke="${l.color}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`);
       }
       const inBox = (t) => t.lat > INSET.s && t.lat < INSET.n && t.lon > INSET.w && t.lon < INSET.e;
-      for (const t of towns.filter(inBox)) {
+      for (const t of towns.filter((t) => inBox(t) && t.inset_label_position !== "omit")) {
         const [x, y] = Q(t.lat, t.lon), big = t.size === "large", fs = (big ? 40 : 32) * unit, r = (big ? 13 : 10) * unit;
         o.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${X.town}" stroke="${S.ink}" stroke-width="${5 * unit}"/>`);
         const wd = t.town.length * fs * (big ? 0.6 : 0.52);
@@ -621,12 +632,14 @@
         if (pos === "left" && x - off - wd < 0) pos = "right";
         if (pos === "right" && x + off + wd > w) pos = "left";
         const [lx, ly, an] = pos === "left" ? [x - off, y + fs * 0.35, "end"] : pos === "above" ? [x, y - off - 4 * unit, "middle"] : pos === "below" ? [x, y + off + fs * 0.8, "middle"] : [x + off, y + fs * 0.35, "start"];
-        o.push(`<text x="${lx}" y="${ly}" text-anchor="${an}" font-family="${font}" font-size="${fs}" font-weight="${big ? 700 : 400}" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(t.town)}</text>`);
+        // keep a centered label inside the box
+        const cx = an === "middle" ? Math.min(Math.max(lx, wd / 2 + 8 * unit), w - wd / 2 - 8 * unit) : lx;
+        o.push(`<text x="${cx}" y="${ly}" text-anchor="${an}" font-family="${font}" font-size="${fs}" font-weight="${big ? 700 : 400}" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(t.town)}</text>`);
       }
-      for (const m of (D.landmarks || []).filter(inBox)) {
-        const [x, y] = Q(m.lat, m.lon), left = (m.label_position || "right") === "left";
+      for (const m of (D.landmarks || []).filter((m) => inBox(m) && onInset(m))) {
+        const [x, y] = Q(m.lat, m.lon), left = (m.label_position || "right") === "left", off = (landmarkR(m.symbol) + 10) * unit;
         o.push(`<g transform="translate(${x} ${y}) scale(${unit})">${landmarkSymbol(m.symbol, S)}</g>`);
-        o.push(`<text x="${left ? x - 30 * unit : x + 30 * unit}" y="${y + 11 * unit}" text-anchor="${left ? "end" : "start"}" font-family="${font}" font-size="${30 * unit}" font-weight="700" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(m.name)}</text>`);
+        o.push(`<text x="${left ? x - off : x + off}" y="${y + 11 * unit}" text-anchor="${left ? "end" : "start"}" font-family="${font}" font-size="${30 * unit}" font-weight="700" font-style="italic" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="${9 * unit}" paint-order="stroke" stroke-linejoin="round">${esc(m.name)}</text>`);
       }
       const mi = sc2 / 69;
       o.push(`<g transform="translate(${w - mi - 150 * unit} ${40 * unit})">${[0, 1].map((i) => `<rect x="${i * mi / 2}" width="${mi / 2}" height="${12 * unit}" fill="${i ? S.bg : S.ink}" stroke="${S.ink}" stroke-width="${3 * unit}"/>`).join("")}<text x="${mi + 12 * unit}" y="${12 * unit}" font-family="${font}" font-size="${26 * unit}" fill="${S.ink}">1 mile</text></g>`);
@@ -722,8 +735,9 @@
 
     // earlier lines that a main line took over, listed together under it
     for (const parent of posterLines.filter((p) => posterLines.some((l) => l.poster_legacy_of === p.line_id))) {
-      const hl = headingLines(`Earlier lines, later part of the ${parent.poster_name || parent.name}`, colW);
-      place(hl.join(""), 100 + (hl.length - 1) * 66);
+      const hl = headingLines(parent.poster_legacy_heading || `Earliest lines – later part of the ${parent.poster_name || parent.name}`, colW);
+      place(hl.join(""), 80 + (hl.length - 1) * 66);
+      if (INSET) place(T(0, 26, "Shown on the enlarged map only", 30, `font-style="italic" fill="${S.muted}"`), 54);
       for (const l of posterLines.filter((x) => x.poster_legacy_of === parent.line_id)) {
         const out = [`<path d="M8 18h84" stroke="${X.casing}" stroke-width="13" stroke-linecap="round"/><path d="M8 18h84" stroke="${l.color}" stroke-width="8" stroke-linecap="round"/>`];
         out.push(T(125, 30, l.poster_name || l.name, 40, `font-weight="700"`));

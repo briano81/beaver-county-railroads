@@ -27,16 +27,6 @@ bvt-am,4,40.59029,-80.22963,,Merchant St Ambridge
 bvt-am,5,40.56123,-80.20654,,Leetsdale (end of the line by 1912)
 bvt-mo,1,40.70186,-80.28981,,Rochester
 bvt-mo,2,40.68873,-80.27075,,Washington Ave Monaca (location approximate)
-rvsr-dt,1,40.75199,-80.31953,,11th St & 7th Ave Beaver Falls (near the PRR depot)
-rvsr-dt,2,40.75191,-80.31411,,11th St & 3rd Ave Beaver Falls
-rvsr-dt,3,40.74024,-80.31068,,12th Ave & 6th St New Brighton (via the Tenth Street Bridge)
-rvsr-dt,4,40.73955,-80.31190,,10th Ave & 6th St
-rvsr-dt,5,40.73460,-80.30721,,10th Ave & 11th St
-rvsr-dt,6,40.73501,-80.30646,,Penn Ave & 11th St
-rvsr-dt,7,40.73099,-80.30501,,Penn Ave & 14th St (New Brighton PRR station)
-phi-1,1,40.74065,-80.32126,,Bottom: foot of Bridge St at 7th Ave
-phi-1,2,40.74160,-80.32350,straight,Along Bridge St (approximate)
-phi-1,3,40.73960,-80.32880,straight,Top: Patterson Heights (approximate)
 selbv-1,1,40.64200,-80.51900,,Ohio state line
 selbv-1,2,40.64430,-80.51000,,Liberty Ave & Main St Glasgow
 selbv-1,3,40.63476,-80.44988,,Midland Ave Midland
@@ -47,9 +37,6 @@ bvsr-1,2,40.76716,-80.32079,,Car barns near 27th St Beaver Falls
 bvsr-1,3,40.75794,-80.31939,,7th Ave & 17th St
 bvsr-1,4,40.74447,-80.31980,,7th Ave & 3rd St (toll bridge)
 bvsr-1,5,40.73099,-80.30501,,14th St New Brighton (Fort Wayne depot)
-pesr-1,1,40.71050,-80.30000,,The Junction
-pesr-1,2,40.70273,-80.28778,,Brighton Ave Rochester
-pesr-1,3,40.68426,-80.25203,,4th Ave Freedom
 selbv-2,1,40.68450,-80.32900,,Vanport
 selbv-2,2,40.68817,-80.32122,,West end of 3rd St Beaver
 selbv-2,3,40.69204,-80.31262,,3rd St & Buffalo St Beaver
@@ -58,3 +45,21 @@ wss-1,1,40.61430,-80.25021,,"Franklin Ave, Woodlawn (start; approximate)"
 wss-1,2,40.61950,-80.24314,,Franklin Ave & Station St
 wss-1,3,40.59630,-80.24150,,Route 51 (Constitution Blvd)
 wss-1,4,40.59210,-80.24060,,Near the Ambridge bridge (end; approximate)
+pesr-1,1,40.70273,-80.28778,,Brighton Ave Rochester
+pesr-1,2,40.68426,-80.25203,,4th Ave Freedom
+pesr-1,3,40.67800,-80.24750,,"St. Clair, south end of Freedom (approximate)"
+bvt-ro,1,40.71050,-80.30000,,The Junction
+bvt-ro,2,40.70273,-80.28778,,Brighton Ave Rochester
+rvsr-dt,1,40.73099,-80.30501,,Penn Ave & 14th St (New Brighton station)
+rvsr-dt,2,40.73360,-80.30260,,Up the hill (Harmony Rd)
+rvsr-dt,3,40.74150,-80.30380,,Grove Ave & Valley Ave
+rvsr-dt,4,40.74810,-80.30270,,North end of Valley Ave
+rvsr-dt,5,40.74850,-80.30450,,North Mercer Ave
+rvsr-dt,6,40.75060,-80.31260,straight,"Across the river (Tenth Street bridge, approximate)"
+rvsr-dt,7,40.75191,-80.31411,,North to 11th St (east of center)
+rvsr-dt,8,40.75199,-80.31953,,"West on 11th St, over the BVT on 7th Ave"
+rvsr-dt,9,40.75200,-80.32430,straight,Pennsylvania Railroad station (approximate)
+phi-1,1,40.74065,-80.32126,,Bottom: foot of Bridge St at 7th Ave
+phi-1,2,40.74160,-80.32350,straight,Along Bridge St (approximate)
+phi-1,3,40.73960,-80.32880,straight,Top of the hill (approximate)
+phi-1,4,40.73880,-80.33450,straight,"Beyond the top, into Patterson Heights (approximate)"

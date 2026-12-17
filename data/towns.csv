@@ -42,6 +42,6 @@ Wampum,PA,40.8881,-80.3381,small,right,no,Outside Beaver County,OpenStreetMap (N
 Chester,WV,40.6131,-80.5628,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
 Wellsville,OH,40.6100,-80.6419,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,,
 Leetsdale,PA,40.5631,-80.2084,small,right,no,Outside Beaver County,OpenStreetMap (Nominatim) town center,yes,
-Morado,PA,40.7881,-80.3328,small,right,no,North end of the Beaver Valley Traction (Morado Park),places.csv,yes,
+Morado,PA,40.7881,-80.3328,small,right,no,North end of the Beaver Valley Traction (Morado Park),places.csv,yes,omit
 College Hill,PA,40.7726,-80.3236,small,left,no,Geneva College,places.csv,yes,
-Patterson Heights,PA,40.7396,-80.3288,small,left,no,Top of the incline,"street-routes.csv (top of the incline, approximate)",yes,below
+Patterson Heights,PA,40.7388,-80.3345,small,left,no,Top of the incline,"street-routes.csv (top of the incline, approximate)",yes,below
