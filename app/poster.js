@@ -445,6 +445,14 @@
     const placed = separateLines([...posterLines].sort((a, b) => (b.line_id === "ple") - (a.line_id === "ple")).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
       ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => P(p[0], p[1]))), gap: RIVER_W / 2 + 9 })));
     const spath = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+    // railroad yards: the yard's own tracks drawn as a broad band, under the main lines
+    const YARD = { fill: "#8a8178", edge: S.ink };
+    for (const yd of D.yards || []) {
+      const ds = yd.runs.map((r) => path(r, P));
+      for (const d of ds) parts.push(`<path d="${d}" fill="none" stroke="${YARD.edge}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`);
+      for (const d of ds) parts.push(`<path d="${d}" fill="none" stroke="${YARD.fill}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`);
+      for (const d of ds) parts.push(`<path d="${d}" fill="none" stroke="${S.bg}" stroke-width="2" opacity="0.6"/>`);
+    }
     for (const { l, runs } of [...placed].reverse()) {
       for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${X.casing}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
       for (const run of runs) parts.push(`<path d="${spath(run)}" fill="none" stroke="${l.color}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -513,6 +521,16 @@
         pos === "left" ? [x - off, y + fs * 0.35, "end"] : pos === "above" ? [x, y - off - 4, "middle"] : pos === "below" ? [x, y + off + fs * 0.8, "middle"] : [x + off, y + fs * 0.35, "start"];
       const label = t.state && t.state !== "PA" ? `${t.town}, ${t.state === "OH" ? "Ohio" : t.state}` : t.town;
       parts.push(`<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-family="${font}" font-size="${fs}" font-weight="${big ? 700 : 400}" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(label)}</text>`);
+    }
+
+    for (const yd of D.yards || []) {
+      const pts = yd.runs.flat();
+      if (!pts.length) continue;
+      const ys = pts.map((p) => P(p[0], p[1]));
+      const right = Math.max(...ys.map((q) => q[0])), left = Math.min(...ys.map((q) => q[0]));
+      const cy = ys.reduce((t, q) => t + q[1], 0) / ys.length;
+      const onLeft = (yd.label_position || "right") === "left";
+      parts.push(`<text x="${onLeft ? left - 26 : right + 26}" y="${cy + 12}" text-anchor="${onLeft ? "end" : "start"}" font-family="${S.titleFont}" font-size="34" font-weight="700" letter-spacing="3" fill="${S.ink}" stroke="${S.countyFill}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(yd.name.toUpperCase())}</text>`);
     }
 
     // short lines: just a lettered marker where each one ran
@@ -606,6 +624,18 @@
       });
       const n = Math.ceil(cells.length / 2), colA = cells.slice(0, n), colB = cells.slice(n);
       place(`${colsvg(colA)}<g transform="translate(${half + 70} 0)">${colsvg(colB)}</g>`, Math.max(sum(colA), sum(colB)));
+    }
+
+    if ((D.yards || []).length) {
+      place(heading("Railroad yards"), 100);
+      for (const yd of D.yards) {
+        const out = [`<path d="M8 18h84" stroke="${S.ink}" stroke-width="30" stroke-linecap="round"/><path d="M8 18h84" stroke="#8a8178" stroke-width="24" stroke-linecap="round"/>` +
+          [12, 18, 24].map((yy) => `<path d="M4 ${yy}h92" stroke="${S.bg}" stroke-width="2" opacity="0.6"/>`).join("")];
+        out.push(T(125, 30, `${yd.name}${yd.opened ? `, opened ${yd.opened}` : ""}${!yd.source || /guess/i.test(yd.source) ? " ?" : ""}`, 40, `font-weight="700"`));
+        let by = 76;
+        for (const ln of wrap(yd.legend_text || "", 32, colW - 125)) { out.push(T(125, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
+        place(out.join(""), by + 10);
+      }
     }
 
     if (trains.length) {

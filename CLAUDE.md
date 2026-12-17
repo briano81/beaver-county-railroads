@@ -104,6 +104,10 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   `passenger_years`, `passenger_source` (the coach symbol in the legend; blank = treated as freight only).
 - **special-trains.csv**: notable trains marked with symbols along the track (Lincoln, Feb 14, 1861). One row per
   stretch of line; the build follows that line's track between `from_place` and `to_place`. `symbol` = star or dot.
+- **yards.csv**: railroad yards drawn on the exhibit poster as a gray band of their own tracks (OSM ways whose name
+  matches `match_osm_name`), with a "Railroad yards" legend entry (`name`, `opened`, `legend_text`, `source`).
+  Conway Yard: opened 1884, hump-yard rebuild 1953–58, largest freight yard in the world 1956–80 (Wikipedia citing
+  Schafer & Solomon 2009 and the PRR's 1957 inspection report).
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).

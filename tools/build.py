@@ -406,6 +406,19 @@ if os.path.exists(os.path.join(DATA, "special-trains.csv")):
         t = special_trains.setdefault(r["route_id"], {k: r[k] for k in ("route_id", "name", "text", "symbol", "color", "source", "verified")} | {"steps": []})
         t["steps"].append({"line_id": r["line_id"], "path": [[round(a, 5), round(b, 5)] for a, b in simplify(path, 0.0001)]})
 
+# railroad yards (drawn on the exhibit poster from their OpenStreetMap tracks, e.g. Conway Yard)
+yards = []
+if os.path.exists(os.path.join(DATA, "yards.csv")):
+    for r in read_csv("yards.csv"):
+        runs = []
+        for w in osm:
+            if w["type"] == "way" and "geometry" in w and r["match_osm_name"] and re.search(r["match_osm_name"], w["tags"].get("name", "")):
+                runs.append([[round(p["lat"], 5), round(p["lon"], 5)] for p in w["geometry"]])
+        if not runs:
+            warn(f"yards.csv '{r['yard_id']}': no tracks named '{r['match_osm_name']}' were found")
+        r["opened"] = year(r.get("opened", ""), f"yards.csv '{r['yard_id']}'")
+        yards.append(dict(r, runs=runs))
+
 # towns shown on the poster
 towns = []
 if os.path.exists(os.path.join(DATA, "towns.csv")):
@@ -513,6 +526,7 @@ out = {
     "rivers": river_lines,
     "posterRoutes": poster_runs,
     "towns": towns,
+    "yards": yards,
     "specialTrains": list(special_trains.values()),
     "historicMaps": historic,
     "stories": stories,
