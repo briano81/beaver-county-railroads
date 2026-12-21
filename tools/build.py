@@ -357,7 +357,9 @@ for w in osm:
 for s in segments:
     l = line_by_id.get(s["line_id"]) or {}
     lid = poster_parent.get(s["line_id"], s["line_id"])
-    if l.get("network") == "trolley" and lid in poster_line_ids:
+    # (railroads normally come from OpenStreetMap; a hand-drawn stretch such as Darlington–New Galilee is added too)
+    hand = (s.get("map_route") or "").startswith("hand-drawn")
+    if (l.get("network") == "trolley" or hand) and lid in poster_line_ids:
         for r in seg_geo.get(s["segment_id"], []):
             if len(r) > 1:
                 poster_runs[lid].append(r)
@@ -380,27 +382,28 @@ for l in lines:
 
 
 def route_along(line_id, start, end):
-    """Shortest path along a line's track between the track points nearest two places."""
+    """Shortest path along a line's track between the track points nearest two places.
+    (Double track can be two separate pieces, so the end is the nearest point that can be reached from the start.)"""
     g = track_graph[line_id]
     if not g:
         return None
     a = min(g, key=lambda n: math.dist(xy(*n), xy(*start)))
-    z = min(g, key=lambda n: math.dist(xy(*n), xy(*end)))
     best, prev, heap = {a: 0}, {}, [(0, a)]
     while heap:
         d, n = heapq.heappop(heap)
-        if n == z:
-            path = [z]
-            while path[-1] != a:
-                path.append(prev[path[-1]])
-            return path[::-1]
         if d > best[n]:
             continue
         for m, step in g[n].items():
             if d + step < best.get(m, 1e9):
                 best[m], prev[m] = d + step, n
                 heapq.heappush(heap, (d + step, m))
-    return None
+    z = min(best, key=lambda n: math.dist(xy(*n), xy(*end)))
+    if math.dist(xy(*z), xy(*end)) > 0.03:  # about 3 km
+        return None
+    path = [z]
+    while path[-1] != a:
+        path.append(prev[path[-1]])
+    return path[::-1]
 
 
 # notable trains marked along the track (e.g. Lincoln's inaugural train); one row per stretch of line

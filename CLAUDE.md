@@ -102,8 +102,10 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   More poster columns in lines.csv: `poster_part_of` (a branch drawn and listed under its parent line, e.g. `ors`
   under `ple`), `poster_area` (polygon limiting which part the poster draws), and `passenger_service` (yes/no),
   `passenger_years`, `passenger_source` (the coach symbol in the legend; blank = treated as freight only).
-- **special-trains.csv**: notable trains marked with symbols along the track (Lincoln, Feb 14, 1861). One row per
-  stretch of line; the build follows that line's track between `from_place` and `to_place`. `symbol` = star or dot.
+- **special-trains.csv**: notable trains marked with symbols along the track: Lincoln, Feb 14, 1861 (blue arrowheads,
+  east) and McKinley's funeral train, Sept 17, 1901 (black arrowheads, northwest toward Canton). One row per stretch
+  of line, in the order the train went; the build follows that line's track between `from_place` and `to_place`.
+  `symbol` = arrow (points the way the train went), star or dot. Where two trains share track their arrows alternate.
 - **yards.csv**: railroad yards drawn on the exhibit poster as a gray band of their own tracks (OSM ways whose name
   matches `match_osm_name`), with a "Railroad yards" legend entry (`name`, `opened`, `legend_text`, `source`).
   Conway Yard: opened 1884, hump-yard rebuild 1953–58, largest freight yard in the world 1956–80 (Wikipedia citing
@@ -147,9 +149,15 @@ Never mark something verified yourself. The app shows a "Research progress" box 
   Not the same company as the Beaver Valley *Traction* Co. (trolleys).
 - `nsr`: North Shore Railroad, a brick-works line up Crows Run from Conway (~5 mi). Ousted by court in 1916.
   Route hand-drawn along the creek.
-- `rbfw`: Rochester, Beaver Falls & Western Ry. Opened Dec 1, 1890 (Pennsylvania Co.). Route unknown, possibly
+- `rbfw`: Rochester, Beaver Falls & Western Ry. Left OFF the exhibit poster (Heritage Foundation, Dec 2026: too little info). Opened Dec 1, 1890 (Pennsylvania Co.). Route unknown, possibly
   the Beaver Falls "Marginal Branch" street trackage (OSM).
-- `pswr`: Midland mill railroad (Midland Terminal Co., then Watco's Pennsylvania Southwestern from 2003).
+- `pswr` (letter D): legend name "Crucible Steel Short Line"; Crucible Steel Short Line 1912–1982, Midland Railway
+  1982–2003 (Heritage Foundation, Dec 2026), then Watco's Pennsylvania Southwestern from 2003.
+- `bell` (letter E): Beaver & Ellwood Railroad, between Koppel and Ellwood City (Heritage Foundation, Dec 2026); route
+  and dates unknown.
+- `sfb`: Smith's Ferry Branch (pink, a main-line color): north from Smiths Ferry up Little Beaver Creek (mostly in Ohio)
+  to Negley, Ohio. Track from OSM way ids; builder and dates unknown. Darlington line (`dar-2`) runs on east to New
+  Galilee (hand-drawn stretch; hand-drawn segments of railroad lines are drawn on the poster too).
 - `prr_sb`: abandoned south-bank line Georgetown–Shippingport (found in OSM, history unknown).
 Research leads: Wayne A. Cole's books (*Ghost Rails*, *Beaver Valley Railroad Company*), *Milestones* articles at
 bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&LE timetables.

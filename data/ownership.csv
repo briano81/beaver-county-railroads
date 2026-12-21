@@ -52,7 +52,6 @@ rbfw,rbfw,owner,1890,1904,"Organized 1889, opened Dec 1, 1890","Milestones Vol. 
 rbfw,pennco,operator,1890,1916,"Built with Pennsylvania Co. money; deeded to it Jan 18, 1904","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
 rbfw,pennco,owner,1904,1916,,"Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
 rbfw,pftwc,owner,1916,,"Deeded to PFtW&C June 30, 1916; later history unknown","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
-pswr,mtc,owner+operator,,2003,Earlier history unknown,"Progressive Railroading, 25 Apr 2003; american-rails.com",no
 pswr,pswr,operator,2003,,"Leased from J&L Specialty Steel; Watco began April 1, 2003","Progressive Railroading, 25 Apr 2003; american-rails.com",no
 phb,phbnc,owner+operator,1908,1931,,"Heritage Foundation (Dec 2026); Wikipedia: Pittsburgh, Harmony, Butler and New Castle Railway",no
 bvsr,bvsr,owner+operator,1885,1891,,"Milestones Vol. 26 No. 1 (2001), 'The Trolley Trail' (James T. Reidel series)",no
@@ -83,3 +82,6 @@ kop,ncbv,owner,1871,1906,,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry 
 kop,pennco,operator,1871,1918,Lease to the Pennsylvania Company from 1871 comes from an unconfirmed summary; end year is a guess,Starter guess (Claude) - needs verification,no
 kop,pyaw,owner,1906,1976,End year (Conrail) is a guess,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations); end year: Starter guess (Claude) - needs verification",no
 kop,prr,operator,1918,1968,,Starter guess (Claude) - needs verification,no
+pswr,crucible,owner+operator,1912,1982,,Heritage Foundation (Dec 2026),no
+pswr,midrw,owner+operator,1982,2003,,Heritage Foundation (Dec 2026),no
+bell,bell,owner+operator,,,Dates not yet known,Heritage Foundation (Dec 2026),no

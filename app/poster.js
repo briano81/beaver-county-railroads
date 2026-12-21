@@ -210,13 +210,13 @@
     const parents = D.ownership.filter((o) => o.applies_to === lineId && o.role === "parent company");
     return {
       items: list.map((c) => {
-        const st = c.startUnknown ? "?" : c.start, en = c.open ? "today" : c.end;
+        const st = c.startUnknown ? "?" : c.start, en = c.open ? (c.startUnknown ? "?" : "today") : c.end;
         let tag = "";
         if (!c.roles.has("owner+operator")) {
           if (c.roles.has("operator") && !c.roles.has("owner") && overlaps(c, "owner")) tag = " (leased)";
           else if (c.roles.has("owner") && !c.roles.has("operator") && overlaps(c, "operator")) tag = " (owner)";
         }
-        return { years: st === en ? `${st}` : `${st}–${en}`, name: name(c.company) + tag, guess: c.guess };
+        return { years: st === "?" && en === "?" ? "dates not known" : st === en ? `${st}` : `${st}–${en}`, name: name(c.company) + tag, guess: c.guess };
       }),
       parents: parents.map((p) => `${name(p.company_id)} ${p.start_year ?? "?"}–${p.end_year ?? "today"}${!p.source || /guess/i.test(p.source) ? " ?" : ""}`),
     };
@@ -398,7 +398,9 @@
   }
 
   // symbols for special trains, centered on 0,0
-  function trainSymbol(kind, color, r) {
+  function trainSymbol(kind, color, r, angle = 0) {
+    // an arrowhead pointing the way the train went (angle in degrees, 0 = east)
+    if (kind === "arrow") return `<polygon points="${r},0 ${-r * 0.8},${-r * 0.75} ${-r * 0.35},0 ${-r * 0.8},${r * 0.75}" transform="rotate(${angle.toFixed(1)})" fill="${color}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/>`;
     if (kind !== "star") return `<circle r="${r * 0.7}" fill="${color}" stroke="#fff" stroke-width="3"/>`;
     const pts = Array.from({ length: 10 }, (_, i) => {
       const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r;
@@ -541,9 +543,10 @@
     const trains = D.specialTrains || [];
     // Stars are spaced evenly along the route as drawn. Where a star would land on a town's dot or name it is
     // left out, but the rest keep the same even spacing.
-    const STAR_GAP = 64;
+    const STAR_GAP = 72;
+    const placedSymbols = [];
     for (const tr of trains) {
-      const drawn = [];
+      const drawn = [], mine = [];
       for (const step of tr.steps) {
         const runs = (placed.find((x) => x.l.line_id === step.line_id) || { runs: [] }).runs;
         const pts = step.path.map((p) => P(p[0], p[1]));
@@ -558,17 +561,30 @@
           }
         }
       }
-      let next = STAR_GAP / 2, walked = 0;
-      for (let i = 1; i < drawn.length; i++) {
-        const [a, b] = [drawn[i - 1], drawn[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        while (walked + len >= next) {
-          const t = (next - walked) / len, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-          next += STAR_GAP;
-          if (townPts.some((tp) => Math.hypot(tp[0] - q[0], tp[1] - q[1]) < 28) || underLabel(q)) continue;
-          parts.push(`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})">${trainSymbol(tr.symbol, tr.color, 15)}</g>`);
-        }
-        walked += len;
+      // walk along the route; each symbol points the way the train went. Where an earlier train's symbols are
+      // already on the same track (Lincoln and McKinley, Rochester–Pittsburgh), this one goes halfway between them.
+      const cum = [0];
+      for (let i = 1; i < drawn.length; i++) cum.push(cum[i - 1] + Math.hypot(drawn[i][0] - drawn[i - 1][0], drawn[i][1] - drawn[i - 1][1]));
+      const at = (dd) => {
+        let i = 1;
+        while (i < drawn.length - 1 && cum[i] < dd) i++;
+        const [a, b] = [drawn[i - 1], drawn[i]], len = cum[i] - cum[i - 1] || 1, t = Math.min(1, Math.max(0, (dd - cum[i - 1]) / len));
+        return { q: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], ang: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI };
+      };
+      const total = cum[cum.length - 1];
+      const busy = (q) => placedSymbols.some((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) < STAR_GAP * 0.46);
+      for (let dd = STAR_GAP / 2; dd < total; dd += STAR_GAP) {
+        // slide forward into the gap between the other train's symbols
+        let k = 0;
+        while (k < STAR_GAP && busy(at(dd + k).q)) k += 2;
+        if (k >= STAR_GAP) continue;
+        dd += k;
+        const { q, ang } = at(dd);
+        if (townPts.some((tp) => Math.hypot(tp[0] - q[0], tp[1] - q[1]) < 28) || underLabel(q)) continue;
+        mine.push(q);
+        parts.push(`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})">${trainSymbol(tr.symbol, tr.color, 13, ang)}</g>`);
       }
+      placedSymbols.push(...mine);
     }
 
     // towns
@@ -705,6 +721,7 @@
         if (isGuess(l.passenger_source)) mark();
         by += 46;
       }
+      if (!ch.items.length) { mark(); out.push(T(205, by, "Builder, owners and dates not yet known", 32, `font-style="italic"`)); by += 44; }
       for (const it of ch.items) {
         out.push(T(190, by, it.years, 32, `text-anchor="end" fill="${S.muted}"`));
         if (it.guess) out.push(T(0, by, "?", 32, `font-weight="700" fill="${GUESS_COLOR}"`));
@@ -804,7 +821,9 @@
     if (trains.length) {
       place(heading("Special trains"), 100);
       for (const tr of trains) {
-        const out = [0, 1, 2].map((i) => `<g transform="translate(${14 + i * 34} 18)">${trainSymbol(tr.symbol, tr.color, 15)}</g>`);
+        const first = tr.steps[0].path[0], lastStep = tr.steps[tr.steps.length - 1], last = lastStep.path[lastStep.path.length - 1];
+        const ang = last[1] >= first[1] ? 0 : 180;
+        const out = [0, 1, 2].map((i) => `<g transform="translate(${14 + i * 34} 18)">${trainSymbol(tr.symbol, tr.color, 15, ang)}</g>`);
         out.push(T(125, 30, tr.name, 40, `font-weight="700"`));
         let by = 76;
         for (const ln of wrap(tr.text, 32, colW - 125)) { out.push(T(125, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
