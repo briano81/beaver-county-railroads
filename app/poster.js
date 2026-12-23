@@ -711,7 +711,7 @@
     // one block per main line: color swatch, name, then every company name with its years
     const block = (l) => {
       const out = [`<rect x="0" y="4" width="90" height="26" rx="6" fill="${l.color}" stroke="${X.casing}" stroke-width="4"/>`];
-      const nm = wrap(l.poster_name || l.name, 40, cw - 110);
+      const nm = wrap(l.poster_name || l.name, trolley ? 45 : 40, cw - 110); // trolley columns are tight, so wrap a little sooner
       nm.forEach((ln, i) => out.push(T(110, 30 + i * 48, ln, 40, `font-weight="700"`)));
       let by = 30 + (nm.length - 1) * 48 + 52;
       if (l.poster_text) { for (const ln of wrap(l.poster_text, 30, cw - 110)) { out.push(T(110, by - 4, ln, 30, `font-style="italic" fill="${S.muted}"`)); by += 38; } by += 8; }

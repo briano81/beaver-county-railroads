@@ -136,6 +136,11 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   runs on past the PRR station in a ~2-mile S curve up the hill (`rvsr-hill`, approximate). Yellow Car ends at the P&LE
   station in Beaver. Bridge dates from the Heritage Foundation: Bridgewater-Rochester 1884, Sharon bridge to Junction
   Park 1888 (bridges, not trolley openings). Monaca line opened 1912.
+  Round 5 (Dec 2026): Riverview redrawn from the Heritage Foundation's picture map and the street names in Warren's
+  article (Milestones 26:4): 14th St, Penn, 11th St, 10th Ave, 6th St, 12th Ave in New Brighton; the Tenth Street bridge
+  landed at 4th St in Beaver Falls (south of today's 10th St); then 3rd Ave and 11th St to the PRR depot. The hill S curve
+  is still a sketch. Riverview start is shown as 1892 (his note said 1882, taken as a typo: company organized 1892, and he
+  approved 1892 earlier). Horsecars 1885-1892. Yellow Car 42 miles.
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).
