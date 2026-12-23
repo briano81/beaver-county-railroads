@@ -42,9 +42,9 @@ bvrr,bvrr,owner+operator,1899,1970,,"Beaver Life Magazine, 'Beaver's Forgotten R
 bvrr,pew,parent company,1899,1941,End year assumed (see PRR/P&LE row),"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",no
 bvrr,prr,parent company,1941,1968,A catalog listing says PRR and P&LE bought it equally by 1941 (unconfirmed),WorthPoint catalog listing (summary only; page not readable),no
 bvrr,ple,parent company,1941,1970,A catalog listing says PRR and P&LE bought it equally by 1941 (unconfirmed),WorthPoint catalog listing (summary only; page not readable),no
-nsr,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org) (start year is a guess)",no
 nsr,park,parent company,1875,1918,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
-nsr-1,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr-1,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org) (start year is a guess)",no
 nsr-1,prr,owner+operator,1916,1955,Lower part became the PRR Crows Run Branch; dates approximate,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
 nsr-2,nsr,owner+operator,1875,1916,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
 nsr-2,park,owner,1916,1918,Land and track passed to William H. Park in May 1916; track lifted May 1918,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
@@ -82,6 +82,5 @@ kop,ncbv,owner,1871,1906,,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry 
 kop,pennco,operator,1871,1918,Lease to the Pennsylvania Company from 1871 comes from an unconfirmed summary; end year is a guess,Starter guess (Claude) - needs verification,no
 kop,pyaw,owner,1906,1976,End year (Conrail) is a guess,"ICC Valuation, Pittsburgh, Youngstown & Ashtabula Ry (summary on Wikipedia: WikiProject Trains/ICC valuations); end year: Starter guess (Claude) - needs verification",no
 kop,prr,operator,1918,1968,,Starter guess (Claude) - needs verification,no
-pswr,crucible,owner+operator,1912,1982,,Heritage Foundation (Dec 2026),no
+pswr,crucible,owner+operator,1911,1982,,Heritage Foundation (Dec 2026),no
 pswr,midrw,owner+operator,1982,2003,,Heritage Foundation (Dec 2026),no
-bell,bell,owner+operator,,,Dates not yet known,Heritage Foundation (Dec 2026),no

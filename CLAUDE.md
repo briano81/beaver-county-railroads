@@ -102,7 +102,7 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   More poster columns in lines.csv: `poster_part_of` (a branch drawn and listed under its parent line, e.g. `ors`
   under `ple`), `poster_area` (polygon limiting which part the poster draws), and `passenger_service` (yes/no),
   `passenger_years`, `passenger_source` (the coach symbol in the legend; blank = treated as freight only).
-- **special-trains.csv**: notable trains marked with symbols along the track: Lincoln, Feb 14, 1861 (blue arrowheads,
+- **special-trains.csv**: notable trains marked with symbols along the track: Lincoln, Feb 14, 1861 (white arrowheads,
   east) and McKinley's funeral train, Sept 17, 1901 (black arrowheads, northwest toward Canton). One row per stretch
   of line, in the order the train went; the build follows that line's track between `from_place` and `to_place`.
   `symbol` = arrow (points the way the train went), star or dot. Where two trains share track their arrows alternate.
@@ -151,10 +151,11 @@ Never mark something verified yourself. The app shows a "Research progress" box 
   Route hand-drawn along the creek.
 - `rbfw`: Rochester, Beaver Falls & Western Ry. Left OFF the exhibit poster (Heritage Foundation, Dec 2026: too little info). Opened Dec 1, 1890 (Pennsylvania Co.). Route unknown, possibly
   the Beaver Falls "Marginal Branch" street trackage (OSM).
-- `pswr` (letter D): legend name "Crucible Steel Short Line"; Crucible Steel Short Line 1912–1982, Midland Railway
-  1982–2003 (Heritage Foundation, Dec 2026), then Watco's Pennsylvania Southwestern from 2003.
-- `bell` (letter E): Beaver & Ellwood Railroad, between Koppel and Ellwood City (Heritage Foundation, Dec 2026); route
-  and dates unknown.
+- `pswr` (letter D): legend reads "Pittsburgh Crucible Steel Railroad, 1911" plus one descriptive line, as the Heritage
+  Foundation asked (Dec 2026). Later names (Midland Railway 1982–2003, then Watco's Pennsylvania Southwestern) stay in
+  ownership.csv but are kept off the poster with `poster_hide_names` = yes in lines.csv.
+- For short lines, `poster_text` is a sentence shown under the names in the poster legend.
+- Beaver & Ellwood Railroad (was letter E, Koppel–Ellwood City): dropped altogether at the Heritage Foundation's request.
 - `sfb`: Smith's Ferry Branch (pink, a main-line color): north from Smiths Ferry up Little Beaver Creek (mostly in Ohio)
   to Negley, Ohio. Track from OSM way ids; builder and dates unknown. Darlington line (`dar-2`) runs on east to New
   Galilee (hand-drawn stretch; hand-drawn segments of railroad lines are drawn on the poster too).
@@ -173,7 +174,7 @@ bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&
 - The exhibit legend is in chronological order (`poster_order`), as the Heritage Foundation asked. Re-check the order
   if a line's first year changes. Shippingport branch: "think it was 1956".
 - Decided by the Heritage Foundation (Dec 2026): show only Lincoln's Feb 14 trip, not the Feb 15 return; short lines
-  A-E were freight only. Get the visuals right first; then outside reviewers will check names and dates (the "?" marks).
+  were freight only. Get the visuals right first; then outside reviewers will check names and dates (the "?" marks).
 - Left off the exhibit poster: the south-bank Georgetown–Shippingport line (history unknown) and minor PRR spurs.
 
 ## Known gaps / research questions (as of Dec 2026)

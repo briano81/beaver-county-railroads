@@ -400,7 +400,9 @@
   // symbols for special trains, centered on 0,0
   function trainSymbol(kind, color, r, angle = 0) {
     // an arrowhead pointing the way the train went (angle in degrees, 0 = east)
-    if (kind === "arrow") return `<polygon points="${r},0 ${-r * 0.8},${-r * 0.75} ${-r * 0.35},0 ${-r * 0.8},${r * 0.75}" transform="rotate(${angle.toFixed(1)})" fill="${color}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/>`;
+    // white arrowheads get a dark outline so they show on the tracks and on the legend's pale background
+    const edge = /^#fff(fff)?$/i.test(color) ? "#1b1b1b" : "#fff";
+    if (kind === "arrow") return `<polygon points="${r},0 ${-r * 0.8},${-r * 0.75} ${-r * 0.35},0 ${-r * 0.8},${r * 0.75}" transform="rotate(${angle.toFixed(1)})" fill="${color}" stroke="${edge}" stroke-width="4" paint-order="stroke" stroke-linejoin="round"/>`;
     if (kind !== "star") return `<circle r="${r * 0.7}" fill="${color}" stroke="#fff" stroke-width="3"/>`;
     const pts = Array.from({ length: 10 }, (_, i) => {
       const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r;
@@ -771,7 +773,8 @@
         nm.forEach((ln, i) => out.push(T(105, 30 + i * 48, ln, 40, `font-weight="700"`)));
         let by = 30 + (nm.length - 1) * 48 + 48;
         const ch = nameChain(l.line_id);
-        for (const ln of wrap(ch.items.map((it) => `${it.name} ${it.years}${it.guess ? " ?" : ""}`).join("  →  "), 32, half - 105)) { out.push(T(105, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
+        const names = l.poster_hide_names === "yes" ? "" : ch.items.map((it) => `${it.name} ${it.years}${it.guess ? " ?" : ""}`).join("  →  ");
+        for (const ln of [names, l.poster_text || ""].filter(Boolean).flatMap((t) => wrap(t, 32, half - 105))) { out.push(T(105, by, ln, 32, `fill="${S.muted}"`)); by += 42; }
         return { svg: out.join(""), h: by + 28 };
       });
       const n = Math.ceil(cells.length / 2), colA = cells.slice(0, n), colB = cells.slice(n);
