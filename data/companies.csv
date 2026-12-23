@@ -25,7 +25,7 @@ ocrs,Ohio Central Railroad System,Ohio Central,#8f7a3a,,,,,Bought the A&S from L
 gw,Genesee & Wyoming,G&W,#b06a2a,,,,,Bought Ohio Central in 2008,"Wikipedia: Aliquippa and Ohio River Railroad (cites ICC Valuation Docket 815, 1927)",
 bvrr,Beaver Valley Railroad Company,BVRR,#c23b6e,1899,1970,,,Not the same as the Beaver Valley Traction (trolley) company,"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",
 pew,Joseph Newton Pew (Sun Oil Company),Pew / Sun Oil,#d4a017,,,,,Built the Beaver Valley Railroad,"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",
-nsr,North Shore Railroad,North Shore,#8a5a44,,1916,,,Tied to the Park family brick works on Crows Run,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",
+nsr,North Shore Railroad,North Shore,#8a5a44,1884,1916,,,Tied to the Park family brick works on Crows Run,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",
 park,Park family brick works,Park brick works,#a0522d,,,,,"James I. Park (d. 1912), William H. and Mary J. Park","Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",
 rbfw,"Rochester, Beaver Falls & Western Railway",RBF&W,#cc5a50,1889,1904,,pennco,,"Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",
 pennco,Pennsylvania Company (PRR subsidiary),Penna. Co.,#9c2a2a,,,,,PRR subsidiary that ran PRR lines west of Pittsburgh,"Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",
@@ -50,3 +50,5 @@ pyaw,"Pittsburgh, Youngstown & Ashtabula Railway",PY&A,#a05d56,1906,,pyar,,"Form
 unknown,Unknown / needs research,?,#999999,,,,,,,
 crucible,Pittsburgh Crucible Steel Railroad,Crucible,#4f7f8f,1911,1982,,,Midland mill railroad,Heritage Foundation (Dec 2026),no
 midrw,Midland Railway,Midland Ry,#3f6f7f,1982,2003,,,,Heritage Foundation (Dec 2026),no
+pghcoal,Pittsburgh Coal Company,Pittsburgh Coal,#5a5a5a,,,,,Built the Smith's Ferry Branch,Heritage Foundation (Dec 2026),no
+ysr,Youngstown & Southern Railroad,Y&S,#e377c2,,,,,Operated the Smith's Ferry Branch,Heritage Foundation (Dec 2026),no

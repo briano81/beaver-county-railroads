@@ -157,7 +157,8 @@ Never mark something verified yourself. The app shows a "Research progress" box 
 - `bvrr`: Beaver Valley Railroad, the "Fifth Street" freight line from the P&LE at Bridgewater through Beaver and
   Vanport to the PRR. Built by J.N. Pew (Sun Oil), incorporated 1899, gone by 1970. OSM way 1116087396.
   Not the same company as the Beaver Valley *Traction* Co. (trolleys).
-- `nsr`: North Shore Railroad, a brick-works line up Crows Run from Conway (~5 mi). Ousted by court in 1916.
+- `nsr`: North Shore Railroad, a brick-works line up Crows Run from Conway (~5 mi). 1884–1916 (start year from the
+  Heritage Foundation, Dec 2026). Ousted by court in 1916.
   Route hand-drawn along the creek.
 - `rbfw`: Rochester, Beaver Falls & Western Ry. Left OFF the exhibit poster (Heritage Foundation, Dec 2026: too little info). Opened Dec 1, 1890 (Pennsylvania Co.). Route unknown, possibly
   the Beaver Falls "Marginal Branch" street trackage (OSM).
@@ -167,7 +168,8 @@ Never mark something verified yourself. The app shows a "Research progress" box 
 - For short lines, `poster_text` is a sentence shown under the names in the poster legend.
 - Beaver & Ellwood Railroad (was letter E, Koppel–Ellwood City): dropped altogether at the Heritage Foundation's request.
 - `sfb`: Smith's Ferry Branch (pink, a main-line color): north from Smiths Ferry up Little Beaver Creek (mostly in Ohio)
-  to Negley, Ohio. Track from OSM way ids; builder and dates unknown. Darlington line (`dar-2`) runs on east to New
+  to Negley, Ohio. Track from OSM way ids. 1932–1967, built by the Pittsburgh Coal Co., operated by the
+  Youngstown & Southern; later a tourist line, last the Little Beaver Creek Valley RR in the 1990s (Heritage Foundation). Darlington line (`dar-2`) runs on east to New
   Galilee (hand-drawn stretch; hand-drawn segments of railroad lines are drawn on the poster too).
 - `prr_sb`: abandoned south-bank line Georgetown–Shippingport (found in OSM, history unknown).
 Research leads: Wayne A. Cole's books (*Ghost Rails*, *Beaver Valley Railroad Company*), *Milestones* articles at

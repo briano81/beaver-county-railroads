@@ -42,11 +42,11 @@ bvrr,bvrr,owner+operator,1899,1970,,"Beaver Life Magazine, 'Beaver's Forgotten R
 bvrr,pew,parent company,1899,1941,End year assumed (see PRR/P&LE row),"Beaver Life Magazine, 'Beaver's Forgotten Railroad' (from Wayne A. Cole, Beaver Valley Railroad Company, 2004)",no
 bvrr,prr,parent company,1941,1968,A catalog listing says PRR and P&LE bought it equally by 1941 (unconfirmed),WorthPoint catalog listing (summary only; page not readable),no
 bvrr,ple,parent company,1941,1970,A catalog listing says PRR and P&LE bought it equally by 1941 (unconfirmed),WorthPoint catalog listing (summary only; page not readable),no
-nsr,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org) (start year is a guess)",no
-nsr,park,parent company,1875,1918,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
-nsr-1,nsr,owner+operator,1875,1916,Start year is a placeholder,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org) (start year is a guess)",no
+nsr,nsr,owner+operator,1884,1916,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org); start year: Heritage Foundation (Dec 2026)",no
+nsr,park,parent company,1884,1918,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org); start year: Heritage Foundation (Dec 2026)",no
+nsr-1,nsr,owner+operator,1884,1916,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org); start year: Heritage Foundation (Dec 2026)",no
 nsr-1,prr,owner+operator,1916,1955,Lower part became the PRR Crows Run Branch; dates approximate,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
-nsr-2,nsr,owner+operator,1875,1916,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
+nsr-2,nsr,owner+operator,1884,1916,,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org); start year: Heritage Foundation (Dec 2026)",no
 nsr-2,park,owner,1916,1918,Land and track passed to William H. Park in May 1916; track lifted May 1918,"Milestones Vol. 30 No. 3 (2005), 'The North Shore Railroad Controversy', Wayne Cole (bcpahistory.org)",no
 rbfw,rbfw,owner,1890,1904,"Organized 1889, opened Dec 1, 1890","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
 rbfw,pennco,operator,1890,1916,"Built with Pennsylvania Co. money; deeded to it Jan 18, 1904","Milestones Vol. 24 No. 4 (1999), 'Rochester, Beaver Falls & Western Railroad' (bcpahistory.org)",no
@@ -85,3 +85,5 @@ kop,pyaw,owner,1906,1976,End year (Conrail) is a guess,"ICC Valuation, Pittsburg
 kop,prr,operator,1918,1968,,Starter guess (Claude) - needs verification,no
 pswr,crucible,owner+operator,1911,1982,,Heritage Foundation (Dec 2026),no
 pswr,midrw,owner+operator,1982,2003,,Heritage Foundation (Dec 2026),no
+sfb,pghcoal,owner,1932,1967,,Heritage Foundation (Dec 2026),no
+sfb,ysr,operator,1932,1967,,Heritage Foundation (Dec 2026),no
