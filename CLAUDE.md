@@ -140,7 +140,9 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   article (Milestones 26:4): 14th St, Penn, 11th St, 10th Ave, 6th St, 12th Ave in New Brighton; the Tenth Street bridge
   landed at 4th St in Beaver Falls (south of today's 10th St); then 3rd Ave and 11th St to the PRR depot. The hill S curve
   is still a sketch. Riverview start is shown as 1892 (his note said 1882, taken as a typo: company organized 1892, and he
-  approved 1892 earlier). Horsecars 1885-1892. Yellow Car 42 miles.
+  approved 1892 earlier). Horsecars 1885-1891. Yellow Car 42 miles.
+  Round 6 (Dec 2026): French Point Street Railway (`fpsr`, light blue), Ambridge-Baden, 1905, acquired by BVT 1908. It is
+  the one earliest line drawn on the large map (lines.csv `poster_where` = main; blank = enlarged map only).
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).

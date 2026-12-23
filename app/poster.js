@@ -507,7 +507,7 @@
     // the main lines. Where two lines run side by side (closer than a line's width), the later one is
     // nudged sideways so both colors show. The P&LE goes first because it hugs the river bank.
     const rank = (l) => (l.line_id === "ple" ? 0 : l.poster_legacy_of ? 2 : 1);
-    const placed = separateLines([...posterLines].filter((l) => !(INSET && l.poster_legacy_of)).sort((a, b) => rank(a) - rank(b)).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
+    const placed = separateLines([...posterLines].filter((l) => !(INSET && l.poster_legacy_of && l.poster_where !== "main")).sort((a, b) => rank(a) - rank(b)).map((l) => ({ l, runs: (D.posterRoutes[l.line_id] || []).map((r) => r.map((p) => P(p[0], p[1]))) })), 17,
       ["Beaver River", "Ohio River"].map((nm) => ({ runs: (D.rivers[nm] || []).map((r) => r.map((p) => P(p[0], p[1]))), gap: RIVER_W / 2 + 9 })));
     const spath = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
     // railroad yards: the yard's own tracks drawn as a broad band, under the main lines
@@ -787,7 +787,8 @@
     for (const parent of posterLines.filter((p) => posterLines.some((l) => l.poster_legacy_of === p.line_id))) {
       const hl = headingLines(parent.poster_legacy_heading || `Earliest lines – later part of the ${parent.poster_name || parent.name}`, colW);
       place(hl.join(""), 80 + (hl.length - 1) * 66);
-      if (INSET) place(T(0, 26, "Shown on the enlarged map only", 30, `font-style="italic" fill="${S.muted}"`), 54);
+      const onMain = posterLines.filter((l) => l.poster_legacy_of === parent.line_id && l.poster_where === "main").map((l) => l.short_name || l.name);
+      if (INSET) place(T(0, 26, onMain.length ? `Shown on the enlarged map (${onMain.join(", ")}: on the large map)` : "Shown on the enlarged map only", 30, `font-style="italic" fill="${S.muted}"`), 54);
       for (const l of posterLines.filter((x) => x.poster_legacy_of === parent.line_id)) {
         const out = [`<path d="M8 18h84" stroke="${X.casing}" stroke-width="13" stroke-linecap="round"/><path d="M8 18h84" stroke="${l.color}" stroke-width="8" stroke-linecap="round"/>`];
         out.push(T(125, 30, l.poster_name || l.name, 40, `font-weight="700"`));
