@@ -26,7 +26,8 @@ selbv-1,5,40.68450,-80.32900,,Vanport (then over BVT tracks to Beaver)
 selbv-2,1,40.68450,-80.32900,,Vanport
 selbv-2,2,40.68817,-80.32122,,West end of 3rd St Beaver
 selbv-2,3,40.69204,-80.31262,,3rd St & Buffalo St Beaver
-selbv-2,4,40.69425,-80.30721,,3rd St & Market St (east end of Beaver)
+selbv-2,4,40.69425,-80.30721,,3rd St & Market St Beaver
+selbv-2,5,40.69765,-80.29891,,3rd St just short of the P&LE station (east end of Beaver)
 pesr-1,1,40.70273,-80.28778,,Brighton Ave Rochester
 pesr-1,2,40.68426,-80.25203,,4th Ave Freedom
 pesr-1,3,40.67800,-80.24750,,"St. Clair, south end of Freedom (approximate)"
@@ -71,3 +72,16 @@ bvsr-1,4,40.75794,-80.31939,,7th Ave & 17th St
 bvsr-1,5,40.75199,-80.31953,,7th Ave & 11th St
 bvsr-1,6,40.74447,-80.31980,,7th Ave & 3rd St (toward the bridge)
 bvsr-1,7,40.72938,-80.30907,,14th St & 3rd Ave New Brighton (near the Fort Wayne depot)
+rvsr-hill,1,40.75200,-80.32430,,"Riverview hilltop line, S curve (approximate)"
+rvsr-hill,2,40.75000,-80.32520,straight,
+rvsr-hill,3,40.74780,-80.32640,straight,
+rvsr-hill,4,40.74570,-80.32810,straight,
+rvsr-hill,5,40.74420,-80.33040,straight,
+rvsr-hill,6,40.74370,-80.33300,straight,
+rvsr-hill,7,40.74450,-80.33550,straight,
+rvsr-hill,8,40.74630,-80.33720,straight,
+rvsr-hill,9,40.74850,-80.33820,straight,
+rvsr-hill,10,40.75080,-80.33900,straight,
+rvsr-hill,11,40.75300,-80.34030,straight,
+rvsr-hill,12,40.75470,-80.34240,straight,
+rvsr-hill,13,40.75560,-80.34520,straight,

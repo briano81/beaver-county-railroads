@@ -723,6 +723,8 @@
         if (isGuess(l.passenger_source)) mark();
         by += 46;
       }
+      // poster_hide_names = yes: the short description says it all, so no list of company names
+      if (l.poster_hide_names === "yes") return { svg: out.join(""), h: by + 34 };
       if (!ch.items.length) { mark(); out.push(T(205, by, "Builder, owners and dates not yet known", 32, `font-style="italic"`)); by += 44; }
       for (const it of ch.items) {
         out.push(T(190, by, it.years, 32, `text-anchor="end" fill="${S.muted}"`));
@@ -738,7 +740,7 @@
       }
       return { svg: out.join(""), h: by + 34 };
     };
-    place(heading(trolley ? "The trolley lines and their names through the years" : "The railroad lines and their names through the years"), 105);
+    place(heading(trolley ? "The trolley lines" : "The railroad lines and their names through the years"), 105);
     const blocks = posterLines.filter((l) => !l.poster_legacy_of).map(block);
     // split into columns of about equal height, keeping the order
     const sum = (bs) => bs.reduce((a, b) => a + b.h, 0);
@@ -834,7 +836,7 @@
       }
     }
 
-    place(T(0, 30, "?  = name or dates not yet confirmed (a best guess, for checking)", 30, `font-style="italic" fill="${S.muted}"`).replace(">?  =", `><tspan font-weight="700" font-style="normal" fill="${GUESS_COLOR}">?</tspan>  =`), 44);
+    if (L.some((g) => g.includes(GUESS_COLOR))) place(T(0, 30, "?  = name or dates not yet confirmed (a best guess, for checking)", 30, `font-style="italic" fill="${S.muted}"`).replace(">?  =", `><tspan font-weight="700" font-style="normal" fill="${GUESS_COLOR}">?</tspan>  =`), 44);
     if (!trolley) place(T(0, 30, "(leased) = rented the line and ran its trains     (owner) = owned the track while another company ran the trains", 30, `font-style="italic" fill="${S.muted}"`), 60);
 
     // map key, in two columns

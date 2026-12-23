@@ -131,6 +131,11 @@ donor information, etc.). Ask first if a photo or document might have copyright 
   both on the east side (landmark symbols are set back from the line so they don't cover it). The horsecars used the
   same route as the BVT (a line with `poster_side` is drawn exactly beside the line it shares a route with). Rock Point
   Park was in Lawrence County. Aliquippa's dot is at the old downtown on Franklin Avenue, where the orange line starts.
+  Round 4 (Dec 2026): simplified legend: main trolley lines show only `poster_text` (`poster_hide_names` = yes), and the
+  "?" note is left out when no "?" appears. Earliest lines in date order (horsecars, People's, Riverview). Riverview now
+  runs on past the PRR station in a ~2-mile S curve up the hill (`rvsr-hill`, approximate). Yellow Car ends at the P&LE
+  station in Beaver. Bridge dates from the Heritage Foundation: Bridgewater-Rochester 1884, Sharon bridge to Junction
+  Park 1888 (bridges, not trolley openings). Monaca line opened 1912.
 - **places.csv**: named points used for segment ends and station locations.
 - **towns.csv**: towns labeled on the exhibit poster (`size` large/small, `label_position`, `show_on_poster` yes/no).
 - **historic-maps.csv**: scanned maps placed as north-up rectangles (south/west/north/east bounds).
@@ -184,9 +189,9 @@ bcpahistory.org (Railroads and Trolleys sections), ICC valuation reports, PRR/P&
 - Station locations marked "Location is a rough guess" in places.csv.
 - Trolleys (added Dec 2026, all unverified): routes come mainly from Milestones articles (BVT 1968 centennial
   history, Walter W. Warren's Riverview article, the "Trolley Trail" series, Patterson Heights Incline by
-  Edwin R. Weeber) and are traced along today's streets, so they're approximate. Open questions: Monaca line,
+  Edwin R. Weeber) and are traced along today's streets, so they're approximate. Open questions: Monaca streets,
   People's Electric (St. Clair, Bolesville), Woodlawn & Southern, Central Electric and College & Grandview lines,
-  the Riverview hilltop line, opening dates for the river line to Ambridge/Leetsdale, the Junction Park location,
+  the exact Riverview hilltop route, opening dates for the river line to Ambridge/Leetsdale, the Junction Park location,
   and who ran the "yellow car" before 1917.
 - The 1895 map placement is a straight north-up fit and is off by up to ~2 km in places.
 
